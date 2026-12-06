@@ -2,7 +2,7 @@
 
 A concept website for Zivelle, a unisex salon on Cunningham Road, Bengaluru, rated 4.8 on Google.
 
-- Animated hero with one-tap call and WhatsApp buttons
+- one-tap call and WhatsApp buttons
 - Services for hair, colour, skin, nails and bridal
 - Highlights from the salon's public Google reviews
 - A booking form that sends the name, service, date and time straight to WhatsApp
