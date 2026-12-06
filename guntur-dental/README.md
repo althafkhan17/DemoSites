@@ -2,7 +2,6 @@
 
 A concept website for Sree Sai Swaraj Dental Clinic, Kothapeta, Guntur, rated 5.0 on Google from over 1,200 reviews.
 
-- Animated hero with an implant and crown illustration, plus call and WhatsApp buttons
 - Treatments: root canals, implants, crowns, wisdom tooth removal and replacing missing teeth
 - A section on the dentist, Dr. K. Sampath Kumar, MDS
 - Google rating breakdown and the topics patients mention most

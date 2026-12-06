@@ -2,7 +2,6 @@
 
 A concept website for Vijetha Competitions, a Bank, Railway, SSC and Police exam coaching centre in Brodipet, Guntur, rated 4.8 on Google from over 500 reviews.
 
-- Animated hero with a practice OMR sheet that fills itself in
 - Courses for Banking, Railways, SSC, LIC, Police and interview guidance
 - How the centre prepares students, based on what reviews mention most
 - Google rating breakdown and student review highlights

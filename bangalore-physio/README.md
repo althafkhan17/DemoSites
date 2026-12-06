@@ -2,7 +2,6 @@
 
 A concept website for PHYOG Physiotherapy and Fitness Clinic, Banjara Layout, Horamavu, Bangalore, rated 5.0 on Google.
 
-- Animated hero with a spine that straightens as the page loads, plus call and WhatsApp booking
 - Treatments for back and neck pain, joints, sports injuries, neuro rehab, home visits and yoga therapy
 - A focus section on Bell's palsy treatment
 - What patients say most in Google reviews

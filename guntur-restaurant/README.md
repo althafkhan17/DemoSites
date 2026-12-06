@@ -2,7 +2,6 @@
 
 A concept website for Naidu Gari Military Hotel, an Andhra non-veg restaurant in Krishna Nagar, Guntur, rated 4.3 on Google.
 
-- Hero with an animated banana leaf meal illustration and call, WhatsApp and directions buttons
 - A tap-through menu of the dishes reviewers name most, with Telugu names
 - An illustrated village mural section
 - Rating, what diners praise most and a few Google review lines
