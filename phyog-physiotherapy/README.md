@@ -7,7 +7,8 @@ A concept website for PHYOG Physiotherapy and Fitness Clinic, Banjara Layout, Ho
 - What patients say most in Google reviews
 - A step by step guide to the first visit
 - Opening hours, directions and a call and WhatsApp bar that stays on screen on phones
+- Free stock photos from Pexels, with the photographers credited in the footer
 
 Built as a single HTML file with plain CSS and JavaScript, and hosted on GitHub Pages. This is not the clinic's official website.
 
-Live: https://althafkhan17.github.io/DemoSites/bangalore-physio/
+Live: https://althafkhan17.github.io/DemoSites/phyog-physiotherapy/

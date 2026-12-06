@@ -99,7 +99,9 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 /* gallery */
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .look{flex:0 0 min(78vw,320px);scroll-snap-align:start;aspect-ratio:3/4;border-radius:24px;position:relative;overflow:hidden;color:#fff}
-.look svg{position:absolute;inset:0;width:100%;height:100%}
+.look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.credits{flex-basis:100%;font-size:12.5px;line-height:1.6;opacity:.85}
+.credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .look figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px;background:linear-gradient(transparent,rgba(30,8,14,.7))}
 .look b{font:400 28px Italiana,serif;display:block}
 .look small{opacity:.8;font-size:13px}
@@ -168,9 +170,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <div><b>11–8</b><small>Open every day</small></div>
     </div>
   </div>
-  <div class="mirror" aria-hidden="true">
-    <svg id="mirror" viewBox="0 0 400 500"></svg>
-    <svg class="snip" viewBox="0 0 100 100" fill="none" stroke="#221514" stroke-width="3" stroke-linecap="round">
+  <div class="mirror">
+    <svg id="mirror" viewBox="0 0 400 500" role="img" aria-label="Salon interior with round mirrors and leather chairs, framed in an arched mirror (stock photo)"></svg>
+    <svg aria-hidden="true" class="snip" viewBox="0 0 100 100" fill="none" stroke="#221514" stroke-width="3" stroke-linecap="round">
       <g><circle cx="28" cy="74" r="12"/><path d="M36 66 82 18"><animateTransform attributeName="transform" type="rotate" values="0 50 52;-9 50 52;0 50 52" dur="1.6s" repeatCount="indefinite"/></path></g>
       <g><circle cx="72" cy="74" r="12"/><path d="M64 66 18 18"><animateTransform attributeName="transform" type="rotate" values="0 50 52;9 50 52;0 50 52" dur="1.6s" repeatCount="indefinite"/></path></g>
       <circle cx="50" cy="52" r="3" fill="#b4552d" stroke="none"/>
@@ -199,7 +201,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <section class="band" id="looks"><div class="wrap">
   <div class="head rv" style="grid-template-columns:1fr auto"><h2>Looks we love</h2><div class="galnav"><button id="prev" aria-label="Previous look">←</button><button id="next" aria-label="Next look">→</button></div></div>
   <div class="gal rv" id="gal" tabindex="0"></div>
-  <p class="note">Illustrated placeholders. The final site would show the salon's own work.</p>
+  <p class="note">Free stock photos from Pexels, not the salon's own work. The final site would show Zivelle's own photos.</p>
 </div></section>
 
 <section class="band" id="visit" style="background:var(--bg2)"><div class="wrap visit">
@@ -234,6 +236,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <footer><div class="wrap">
   <span>Zivelle Unisex Salon · Cunningham Road, Bengaluru · 077956 98196</span>
   <span>Concept design by Althaf. Not affiliated with or endorsed by the salon.</span>
+  <p class="credits">Photo credits: <a href="https://www.pexels.com/photo/7750124/">Max Vakhtbovych</a> (salon interior), <a href="https://www.pexels.com/photo/3356170/">Engin Akyurt</a> (haircut), <a href="https://www.pexels.com/photo/19239100/">Farhad Ibrahimzade</a> (manicure), <a href="https://www.pexels.com/photo/19301315/">Marcus Queiroga Silva</a> (makeup), <a href="https://www.pexels.com/photo/7755222/">RDNE Stock project</a> (styling), <a href="https://www.pexels.com/photo/7750099/">Max Vakhtbovych</a> (salon lounge). All from <a href="https://www.pexels.com">Pexels</a>, used under the <a href="https://www.pexels.com/license/">Pexels licence</a>. These are stock photos, not photos of Zivelle.</p>
 </div></footer>
 
 <div class="dock"><a class="btn solid" href="tel:+917795698196">Call</a><a class="btn wa" href="https://wa.me/917795698196?text=Hi%20Zivelle%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">WhatsApp</a></div>
@@ -279,15 +282,15 @@ const themes = [
 ];
 $('#themes').innerHTML = themes.map((t,i)=>`<div class="theme rv" style="--d:${i*.07}s"><h3>${t[0]}</h3><div class="bar"><i style="--w:${t[2]}%"></i></div><p>${t[1]}</p></div>`).join('');
 
-/* gallery: CSS/SVG art placeholders */
+/* gallery: stock photos from Pexels (credited in the footer) */
 const looks = [
-  ['Balayage','Honey melt',(g)=>`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1612"/><stop offset=".55" stop-color="#8a4a2a"/><stop offset="1" stop-color="#e9b36b"/></linearGradient></defs><rect width="300" height="400" fill="#4a1626"/>${Array.from({length:14},(_,k)=>`<path d="M${40+k*16} -10 C ${20+k*18} 140, ${80+k*14} 240, ${50+k*17} 420" stroke="url(#${g})" stroke-width="18" fill="none" stroke-linecap="round" opacity=".9"/>`).join('')}`],
-  ['Acrylic nails','Soft almond',(g)=>`<rect width="300" height="400" fill="#f1c7bd"/>${[0,1,2,3,4].map(k=>`<g transform="translate(${48+k*50} ${120+Math.abs(2-k)*26})"><rect width="34" height="120" rx="17" fill="#e7a99a"/><path d="M0 40 Q17 -14 34 40 V54 H0Z" fill="${['#b4552d','#4a1626','#e9b36b','#b4552d','#4a1626'][k]}"/><ellipse cx="11" cy="22" rx="3" ry="10" fill="#fff" opacity=".5"/></g>`).join('')}`],
-  ['Bridal','Morning glow',(g)=>`<defs><radialGradient id="${g}"><stop offset="0" stop-color="#e9b36b"/><stop offset="1" stop-color="#4a1626"/></radialGradient></defs><rect width="300" height="400" fill="url(#${g})"/>${Array.from({length:8},(_,k)=>`<ellipse cx="150" cy="170" rx="26" ry="80" fill="#f7d9cf" opacity=".55" transform="rotate(${k*22.5} 150 170)"/>`).join('')}<circle cx="150" cy="170" r="18" fill="#b4552d"/>`],
-  ['Keratin spa','Glass smooth',(g)=>`<rect width="300" height="400" fill="#2e0d18"/>${Array.from({length:22},(_,k)=>`<path d="M-10 ${20+k*17} C 80 ${k*17}, 200 ${40+k*17}, 310 ${18+k*17}" stroke="${k%3?'#8a4a2a':'#e9b36b'}" stroke-width="5" fill="none" opacity="${.35+k/40}"/>`).join('')}`],
-  ['Men’s cut','Clean fade',(g)=>`<defs><linearGradient id="${g}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f4dcd4"/><stop offset="1" stop-color="#221514"/></linearGradient></defs><rect width="300" height="400" fill="#b4552d"/><path d="M60 400 V210 C60 110 110 70 150 70 C200 70 240 110 240 210 V400Z" fill="#e7a99a"/><path d="M58 220 C58 110 110 64 150 64 C204 64 242 110 242 220 L242 180 C230 150 200 140 150 140 C100 140 70 150 58 180Z" fill="url(#${g})"/>`]
+  ['Haircuts','Precision cuts','https://images.pexels.com/photos/3356170/pexels-photo-3356170.jpeg?auto=compress&cs=tinysrgb&w=1200','Hairstylist cutting a client’s hair with scissors and comb'],
+  ['Nails','Manicure and nail care','https://images.pexels.com/photos/19239100/pexels-photo-19239100.jpeg?auto=compress&cs=tinysrgb&w=1200','Beautician giving a woman a manicure with a nail file'],
+  ['Makeup','Party and bridal looks','https://images.pexels.com/photos/19301315/pexels-photo-19301315.jpeg?auto=compress&cs=tinysrgb&w=1200','Makeup artist doing a model’s makeup'],
+  ['Styling','Cut and finish','https://images.pexels.com/photos/7755222/pexels-photo-7755222.jpeg?auto=compress&cs=tinysrgb&w=1200','Hairdresser cutting and styling hair in a salon'],
+  ['The space','Calm and comfortable','https://images.pexels.com/photos/7750099/pexels-photo-7750099.jpeg?auto=compress&cs=tinysrgb&w=1200','Modern salon interior with leather seating and a marble floor']
 ];
-$('#gal').innerHTML = looks.map((l,i)=>`<figure class="look" style="margin:0"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">${l[2]('lg'+i)}</svg><figcaption><b>${l[0]}</b><small>${l[1]} · illustration</small></figcaption></figure>`).join('');
+$('#gal').innerHTML = looks.map(l=>`<figure class="look" style="margin:0"><img src="${l[2]}" alt="${l[3]}" loading="lazy" decoding="async"><figcaption><b>${l[0]}</b><small>${l[1]} · stock photo</small></figcaption></figure>`).join('');
 const gal = $('#gal');
 const step = d => { const f = gal.querySelector('.look'); gal.scrollBy({left:d*(f.offsetWidth+16),behavior:reduce?'auto':'smooth'}); };
 $('#prev').onclick = () => step(-1);
@@ -343,8 +346,8 @@ svg.innerHTML = `
 <path d="M52 494 V170 A148 148 0 0 1 348 170 V494 Z" fill="none" stroke="#e9b36b" stroke-width="2"/>
 <g clip-path="url(#glass)">
   <path d="${arch}" fill="url(#glassFill)"/>
-  <circle cx="200" cy="150" r="70" fill="#e7a99a" opacity=".55"/>
-  <g id="strands"></g>
+  <image href="https://images.pexels.com/photos/7750124/pexels-photo-7750124.jpeg?auto=compress&cs=tinysrgb&w=1200" x="60" y="30" width="280" height="460" preserveAspectRatio="xMidYMid slice"/>
+  <g id="strands" visibility="hidden"></g>
   <rect id="sw" x="-200" y="0" width="120" height="520" fill="url(#sweep)" transform="skewX(-18)"/>
 </g>
 <rect x="20" y="486" width="360" height="14" rx="7" fill="#221514"/>

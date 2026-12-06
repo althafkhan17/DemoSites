@@ -98,7 +98,10 @@ h1 .line>span{display:inline-block;transform:translateY(105%);transition:transfo
 .ring{position:absolute;inset:6%;animation:spin 38s linear infinite}
 .ring text{font:600 10.5px var(--sans);letter-spacing:.42em;fill:var(--teal);text-transform:uppercase}
 @keyframes spin{to{transform:rotate(360deg)}}
-.spine{position:absolute;inset:0;overflow:visible}
+.spine{position:absolute;inset:0;overflow:visible;visibility:hidden}
+.art-photo{position:absolute;left:12%;top:10%;width:76%;height:80%;object-fit:cover;border-radius:999px 999px 30px 30px;box-shadow:0 40px 70px -40px rgba(16,48,47,.6)}
+.credits{font-size:12.5px;line-height:1.6;color:var(--ink-soft)}
+.credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .vert{transition:transform 1.4s var(--ease);transform-box:fill-box;transform-origin:center}
 .disc{transition:opacity 1s var(--ease)}
 .aligned .vert{transform:none!important}
@@ -337,15 +340,16 @@ footer{padding:48px 0 120px;font-size:14px;color:var(--ink-soft)}
       </a>
     </div>
 
-    <div class="art" id="art" aria-hidden="true">
-      <div class="blob a" data-par="0.06"></div>
-      <div class="blob b" data-par="-0.12"></div>
-      <div class="blob c" data-par="0.16"></div>
-      <svg class="ring" viewBox="0 0 400 400">
+    <div class="art" id="art">
+      <div class="blob a" data-par="0.06" aria-hidden="true"></div>
+      <div class="blob b" data-par="-0.12" aria-hidden="true"></div>
+      <div class="blob c" data-par="0.16" aria-hidden="true"></div>
+      <img class="art-photo" src="https://images.pexels.com/photos/7339493/pexels-photo-7339493.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Therapist applying kinesiology tape to a patient's knee (stock photo)" decoding="async">
+      <svg aria-hidden="true" class="ring" viewBox="0 0 400 400">
         <defs><path id="circ" d="M200,200 m-182,0 a182,182 0 1,1 364,0 a182,182 0 1,1 -364,0"/></defs>
         <text><textPath href="#circ">physio · yoga · strength · balance · mobility · recovery · </textPath></text>
       </svg>
-      <svg class="spine" id="spine" viewBox="0 0 400 420">
+      <svg aria-hidden="true" class="spine" id="spine" viewBox="0 0 400 420">
         <g class="breathe">
           <path d="M200 40 C 232 110, 172 170, 196 230 S 214 330, 200 392" stroke="#0f3b3a" stroke-opacity=".18" stroke-width="22" fill="none" stroke-linecap="round"/>
           <path class="glow" d="M200 40 C 232 110, 172 170, 196 230 S 214 330, 200 392" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
@@ -584,6 +588,7 @@ footer{padding:48px 0 120px;font-size:14px;color:var(--ink-soft)}
       <a href="tel:+919620183764">096201 83764</a> · Open daily 9 AM to 9 PM
     </div>
     <p class="demo-note"><strong>Concept demo.</strong> This page is a design concept made for PHYOG Physiotherapy and Fitness Clinic to preview a possible website. It is not the clinic's official site. Details come from the clinic's public Google Business listing, and review themes are paraphrased, not quoted.</p>
+    <p class="credits">Photo credits: <a href="https://www.pexels.com/photo/7339493/">cottonbro studio</a> (knee taping). All from <a href="https://www.pexels.com">Pexels</a>, used under the <a href="https://www.pexels.com/license/">Pexels licence</a>. These are stock photos, not photos of PHYOG or its patients.</p>
   </div>
 </footer>
 

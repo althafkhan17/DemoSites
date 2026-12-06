@@ -169,6 +169,10 @@ section{position:relative}
 .method{display:grid;gap:40px}
 @media(min-width:980px){.method{grid-template-columns:.9fr 1.1fr;align-items:start}}
 @media(min-width:980px){.method-sticky{position:sticky;top:110px}}
+.method-photo{margin:28px 0 0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -36px rgba(20,33,61,.55)}
+.method-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.credits{flex-basis:100%;font-size:.75rem;opacity:.7;max-width:80ch;margin:0}
+.credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .timeline{position:relative;padding-left:44px}
 .timeline .rail{position:absolute;left:14px;top:8px;bottom:8px;width:2px;background:var(--line)}
 .timeline .rail i{position:absolute;inset:0;background:linear-gradient(var(--marigold),var(--vermilion));transform-origin:top;transform:scaleY(0)}
@@ -422,6 +426,7 @@ footer .big{font-family:var(--telugu);font-weight:800;font-size:2.2rem;color:var
         <h2 class="split" data-split>Test. Clear doubts. <em>Repeat</em> until you're selected.</h2>
         <p class="reveal" data-d="1">This rhythm comes straight from what our students write about most in their Google reviews.</p>
       </div>
+      <figure class="method-photo"><img src="https://images.pexels.com/photos/33745692/pexels-photo-33745692.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Students in school uniforms studying together at a library table (stock photo)" loading="lazy" decoding="async"></figure>
     </div>
     <div class="timeline" id="timeline">
       <div class="rail"><i id="railFill"></i></div>
@@ -590,6 +595,7 @@ footer .big{font-family:var(--telugu);font-weight:800;font-size:2.2rem;color:var
       <div>Vijetha Competitions · Brodipet, Guntur</div>
     </div>
     <p class="demo-note">Demo concept prepared to show what a website for Vijetha Competitions could look like. Rating and review details are from the public Google Maps listing; sections marked placeholder are for the owner to fill in.</p>
+    <p class="credits">Photo credits: <a href="https://www.pexels.com/photo/33745692/">Gokuldham Nar</a> (students studying). All from <a href="https://www.pexels.com">Pexels</a>, used under the <a href="https://www.pexels.com/license/">Pexels licence</a>. These are stock photos, not photos of Vijetha Competitions or its students.</p>
   </div>
 </footer>
 

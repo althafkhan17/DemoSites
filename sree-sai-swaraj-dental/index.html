@@ -95,6 +95,9 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .orb.b{width:38%;aspect-ratio:1;right:-4%;bottom:6%;background:radial-gradient(circle,#efe0c8 0%,rgba(239,224,200,0) 70%)}
 .ring{position:absolute;inset:4%;border:1px dashed rgba(47,111,98,.28);border-radius:50%}
 .hero-svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-photo{position:absolute;left:9%;top:8%;width:82%;height:84%;object-fit:cover;border-radius:999px 999px 28px 28px;box-shadow:0 40px 70px -40px rgba(16,35,30,.55)}
+.credits{margin-top:10px;font-size:.75rem;opacity:.8;max-width:80ch}
+.credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .hero-svg .draw{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .hero-svg .thread{stroke:var(--sage);stroke-width:2}
 .tag{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.8rem;box-shadow:0 18px 40px -24px rgba(16,35,30,.45);display:flex;align-items:center;gap:10px;white-space:nowrap}
@@ -290,38 +293,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;font-size:.85rem;co
       </div>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="orb a"></div><div class="orb b"></div><div class="ring"></div>
-      <svg class="hero-svg" viewBox="0 0 400 500">
-        <defs>
-          <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9efe9"/></linearGradient>
-          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fb3ad"/><stop offset=".5" stop-color="#e6eeeb"/><stop offset="1" stop-color="#8aa19a"/></linearGradient>
-        </defs>
-        <path class="draw gum" d="M58 262 C 120 240, 280 240, 342 262" stroke="#b98a4e" opacity=".7"/>
-        <g class="implant">
-          <path class="body" d="M170 270 L230 270 L221 410 C219 428,181 428,179 410 Z" fill="url(#metal)" opacity="0"/>
-          <path class="draw" d="M170 270 L230 270 L221 410 C219 428,181 428,179 410 Z"/>
-          <g class="threads">
-            <path class="draw thread" d="M168 292 L232 284"/>
-            <path class="draw thread" d="M169 310 L231 302"/>
-            <path class="draw thread" d="M171 328 L229 320"/>
-            <path class="draw thread" d="M172 346 L228 338"/>
-            <path class="draw thread" d="M173 364 L227 356"/>
-            <path class="draw thread" d="M175 382 L225 374"/>
-            <path class="draw thread" d="M177 400 L223 393"/>
-          </g>
-          <path class="draw abut" d="M182 238 L218 238 L222 270 L178 270 Z"/>
-        </g>
-        <g class="crown">
-          <path class="fill" d="M120 150 C 110 88,160 58,200 84 C 240 58,290 88,280 150 C 276 190,262 214,250 228 L150 228 C 138 214,124 190,120 150 Z" fill="url(#enamel)" opacity="0"/>
-          <path class="draw" d="M120 150 C 110 88,160 58,200 84 C 240 58,290 88,280 150 C 276 190,262 214,250 228 L150 228 C 138 214,124 190,120 150 Z"/>
-          <path class="draw" d="M158 118 C 175 130, 188 128, 200 112 C 212 128, 226 130, 242 118" stroke="#4f8f80" opacity=".8"/>
-          <path class="draw shine" d="M140 120 C 140 104, 150 94, 162 92" stroke="#4f8f80" opacity=".6"/>
-        </g>
-        <g class="sparks" fill="#b98a4e">
-          <circle cx="306" cy="96" r="4"/><circle cx="96" cy="196" r="3"/><circle cx="318" cy="330" r="3.5"/><circle cx="84" cy="388" r="2.5"/>
-        </g>
-      </svg>
+    <div class="hero-art">
+      <div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
+      <img class="hero-photo" src="https://images.pexels.com/photos/6812453/pexels-photo-6812453.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Modern dental clinic with a dental chair and equipment (stock photo)" decoding="async">
       <div class="tag t1"><i></i>Root canal treatment</div>
       <div class="tag t2"><i></i>Dental implants</div>
       <div class="tag t3"><i></i>Zirconia crowns</div>
@@ -482,6 +456,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;font-size:.85rem;co
       <span>+91 78933 52679</span>
     </div>
     <p class="demo-note">Demo concept prepared for Sree Sai Swaraj Dental Clinic. This is not the clinic's official website. Rating, review counts, hours and address are taken from the clinic's public Google Maps listing on 5 December 2026; the doctor's name and title are from the clinic's signboard.</p>
+    <p class="credits">Photo credits: <a href="https://www.pexels.com/photo/6812453/">Pavel Danilyuk</a> (dental clinic). All from <a href="https://www.pexels.com">Pexels</a>, used under the <a href="https://www.pexels.com/license/">Pexels licence</a>. These are stock photos, not photos of Sree Sai Swaraj Dental Clinic.</p>
   </div>
 </footer>
 
