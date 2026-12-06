@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Vijetha Competitions · Guntur</title>
+<meta name="description" content="Coaching for Bank, Railway, SSC, LIC and Police exams at Brodipet, Guntur. Rated 4.8 on Google by 537 students.">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213d;
+  --ink-2:#1d2d52;
+  --paper:#fbf6ec;
+  --paper-2:#f3ead8;
+  --marigold:#f2a516;
+  --marigold-deep:#d9870a;
+  --vermilion:#d9482b;
+  --leaf:#2f7d5b;
+  --muted:#5d6577;
+  --line:rgba(20,33,61,.12);
+  --radius:22px;
+  --shadow:0 18px 50px -20px rgba(20,33,61,.35);
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --telugu:"Noto Sans Telugu", "Nirmala UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+::selection{background:var(--marigold);color:var(--ink)}
+
+/* paper grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* progress */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--marigold),var(--vermilion));z-index:60}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,transform .35s}
+.nav.scrolled{background:rgba(251,246,236,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.01em}
+.brand-mark{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;position:relative}
+.brand-mark::after{content:"";width:22px;height:22px;border-radius:50%;background:var(--ink);transform:scale(0);animation:fill .6s .4s cubic-bezier(.2,.8,.2,1.2) forwards}
+@keyframes fill{to{transform:scale(1)}}
+.brand small{display:block;font-family:var(--telugu);font-weight:500;font-size:.78rem;color:var(--muted);line-height:1}
+.nav-links{display:none;gap:28px;font-weight:600;font-size:.95rem}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--marigold);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:.98rem;transition:transform .25s,box-shadow .25s,background .25s;will-change:transform;white-space:nowrap}
+.btn-ink{background:var(--ink);color:var(--paper);box-shadow:0 10px 30px -12px rgba(20,33,61,.6)}
+.btn-ink:hover{background:var(--ink-2)}
+.btn-gold{background:var(--marigold);color:var(--ink);box-shadow:0 10px 30px -12px rgba(217,135,10,.8)}
+.btn-ghost{border:1.5px solid var(--ink)}
+.btn svg{width:18px;height:18px}
+.nav .btn{padding:10px 18px;font-size:.9rem}
+@media(min-width:900px){.nav-links{display:flex}}
+
+/* hero */
+.hero{position:relative;padding:120px 0 40px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero-grid{display:grid;gap:48px;align-items:center}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 0 rgba(47,125,91,.6);animation:pulse 2s infinite}
+.eyebrow .dot.closed{background:var(--vermilion);box-shadow:0 0 0 0 rgba(217,72,43,.6)}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,125,91,0)}100%{box-shadow:0 0 0 0 rgba(47,125,91,0)}}
+.telugu-big{font-family:var(--telugu);font-weight:800;font-size:clamp(4.2rem,15vw,9.5rem);line-height:1;letter-spacing:-.02em;margin:18px 0 6px;color:var(--ink);position:relative;display:inline-block}
+.telugu-big .ul{position:absolute;left:0;right:0;bottom:-6px;height:14px}
+.telugu-big .ul path{stroke:var(--marigold);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.4s 1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.4vw,3.3rem);line-height:1.08;letter-spacing:-.02em;max-width:17ch}
+.hero h1 em{font-style:italic;color:var(--vermilion)}
+.hero p.lead{font-size:clamp(1.02rem,1.6vw,1.18rem);color:var(--muted);max-width:52ch;margin-top:18px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.rating-chip{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:10px 16px 10px 10px;border-radius:999px;background:#fff;box-shadow:var(--shadow)}
+.rating-chip .g{width:34px;height:34px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-weight:800;font-family:var(--serif)}
+.stars{color:var(--marigold);letter-spacing:2px}
+.rating-chip b{font-size:1.05rem}
+.rating-chip span{font-size:.86rem;color:var(--muted)}
+
+/* split letters */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.split .w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.split.in .w>span{transform:none}
+
+/* OMR card */
+.omr{position:relative;background:#fff;border-radius:26px;padding:26px 24px 22px;box-shadow:0 40px 80px -30px rgba(20,33,61,.45);transform:rotate(-2.2deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.omr:hover{transform:rotate(0) translateY(-6px)}
+.omr::before{content:"";position:absolute;inset:-14px 18px auto;height:40px;border-radius:12px;background:var(--marigold);z-index:-1;transform:rotate(3deg)}
+.omr-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px dashed var(--line);padding-bottom:14px;margin-bottom:14px}
+.omr-head h3{font-family:var(--serif);font-size:1.15rem;line-height:1.2}
+.omr-head small{display:block;font-size:.75rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.omr-score{text-align:right}
+.omr-score b{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--leaf)}
+.omr-score small{font-size:.7rem}
+.omr-rows{display:grid;gap:9px}
+.omr-row{display:grid;grid-template-columns:30px repeat(4,1fr);align-items:center;gap:6px;font-size:.82rem}
+.omr-row .q{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.bub{width:26px;height:26px;border-radius:50%;border:1.6px solid rgba(20,33,61,.35);display:grid;place-items:center;font-size:.7rem;font-weight:700;color:rgba(20,33,61,.55);position:relative;justify-self:center}
+.bub::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1.4)}
+.bub.on::after{transform:scale(1)}
+.bub.on{border-color:var(--ink)}
+.omr-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line);font-size:.8rem;color:var(--muted)}
+.omr-foot .tag{background:var(--paper-2);padding:6px 10px;border-radius:999px;font-weight:700;color:var(--ink)}
+.stamp{position:absolute;right:-12px;bottom:58px;width:104px;height:104px;border-radius:50%;border:3px solid var(--vermilion);color:var(--vermilion);display:grid;place-items:center;text-align:center;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.15;transform:rotate(14deg) scale(1.6);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1.4),opacity .3s}
+.stamp span{font-family:var(--telugu);font-size:1.1rem;letter-spacing:0;text-transform:none;display:block}
+.stamp.show{transform:rotate(14deg) scale(1);opacity:.9}
+
+/* marquee */
+.marquee{margin-top:56px;border-block:1.5px solid var(--ink);padding:16px 0;overflow:hidden;white-space:nowrap;background:var(--paper)}
+.marquee-track{display:inline-flex;gap:44px;animation:marq 38s linear infinite;font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:600}
+.marquee-track span{display:inline-flex;align-items:center;gap:44px}
+.marquee-track span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--marigold)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(72px,10vw,130px) 0}
+.sec-head{display:grid;gap:14px;margin-bottom:46px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--marigold-deep)}
+.sec h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.08;letter-spacing:-.02em}
+.sec h2 em{font-style:italic;color:var(--vermilion)}
+.sec-head p{color:var(--muted);font-size:1.06rem}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}.reveal[data-d="3"]{transition-delay:.24s}.reveal[data-d="4"]{transition-delay:.32s}.reveal[data-d="5"]{transition-delay:.4s}
+
+/* stats */
+.stats{background:var(--ink);color:var(--paper);border-radius:32px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:repeat(2,1fr);gap:28px 18px;position:relative;overflow:hidden}
+@media(min-width:820px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;top:-180px;background:radial-gradient(circle,rgba(242,165,22,.35),transparent 65%)}
+.stat b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(2.4rem,6vw,4rem);line-height:1;color:var(--marigold);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:10px;font-size:.92rem;opacity:.85;max-width:20ch}
+.stat .src{font-size:.72rem;opacity:.55;margin-top:6px}
+
+/* courses */
+.courses{display:grid;gap:16px}
+@media(min-width:700px){.courses{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.courses{grid-template-columns:repeat(3,1fr)}}
+.course{position:relative;background:#fff;border-radius:var(--radius);padding:28px 26px 26px;border:1px solid var(--line);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;transform-style:preserve-3d}
+.course::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(242,165,22,.16),transparent 45%);opacity:0;transition:opacity .4s}
+.course:hover{box-shadow:var(--shadow)}
+.course:hover::before{opacity:1}
+.course .ico{width:54px;height:54px;border-radius:16px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:20px;transition:transform .5s cubic-bezier(.2,.8,.2,1.4),background .4s}
+.course:hover .ico{transform:rotate(-8deg) scale(1.08);background:var(--marigold)}
+.course .ico svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.course h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;letter-spacing:-.01em}
+.course p{color:var(--muted);font-size:.96rem;margin:8px 0 16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:.78rem;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.course.feature{background:var(--marigold);border-color:transparent}
+.course.feature p{color:rgba(20,33,61,.78)}
+.course.feature .ico{background:rgba(255,255,255,.55)}
+.course.feature .pill{background:rgba(255,255,255,.5);border-color:transparent}
+.course .num{position:absolute;right:22px;top:18px;font-family:var(--serif);font-size:.9rem;color:rgba(20,33,61,.35);font-weight:600}
+
+/* method / timeline */
+.method{display:grid;gap:40px}
+@media(min-width:980px){.method{grid-template-columns:.9fr 1.1fr;align-items:start}}
+@media(min-width:980px){.method-sticky{position:sticky;top:110px}}
+.timeline{position:relative;padding-left:44px}
+.timeline .rail{position:absolute;left:14px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline .rail i{position:absolute;inset:0;background:linear-gradient(var(--marigold),var(--vermilion));transform-origin:top;transform:scaleY(0)}
+.step{position:relative;padding:4px 0 38px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-38px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);transition:background .4s,transform .4s}
+.step.in::before{background:var(--marigold);transform:scale(1.15)}
+.step h3{font-family:var(--serif);font-weight:600;font-size:1.35rem}
+.step p{color:var(--muted);margin-top:6px;max-width:52ch}
+.step .count{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:.8rem;font-weight:700;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.step .count svg{width:14px;height:14px;fill:var(--marigold)}
+
+/* placeholder blocks */
+.ph-note{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--vermilion);background:rgba(217,72,43,.08);border:1px dashed rgba(217,72,43,.5);padding:6px 12px;border-radius:999px}
+.results{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:820px){.results{grid-template-columns:repeat(4,1fr)}}
+.res{border:1.5px dashed rgba(20,33,61,.25);border-radius:var(--radius);padding:22px 18px;background:repeating-linear-gradient(-45deg,transparent 0 12px,rgba(20,33,61,.025) 12px 24px);text-align:center;transition:transform .4s,border-color .4s}
+.res:hover{transform:translateY(-4px);border-color:var(--marigold)}
+.res .av{width:68px;height:68px;border-radius:50%;margin:0 auto 14px;background:var(--paper-2);display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:1.4rem;color:rgba(20,33,61,.4)}
+.res b{display:block;font-family:var(--serif);font-size:1.05rem}
+.res span{display:block;font-size:.85rem;color:var(--muted)}
+
+.faculty{display:grid;gap:16px}
+@media(min-width:760px){.faculty{grid-template-columns:repeat(3,1fr)}}
+.fac{background:#fff;border-radius:var(--radius);padding:24px;border:1px solid var(--line);display:flex;gap:16px;align-items:center}
+.fac .av{flex:none;width:58px;height:58px;border-radius:18px;background:var(--ink);color:var(--marigold);display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:1.3rem}
+.fac b{display:block;font-family:var(--serif);font-size:1.08rem}
+.fac span{font-size:.88rem;color:var(--muted)}
+
+/* reviews */
+.reviews-band{background:var(--ink);color:var(--paper);border-radius:40px 40px 0 0;margin-top:20px}
+.reviews-band .sec-head p{color:rgba(251,246,236,.72)}
+.reviews-band .kicker{color:var(--marigold)}
+.quotes{display:grid;gap:18px}
+@media(min-width:900px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quote{background:var(--ink-2);border:1px solid rgba(251,246,236,.1);border-radius:var(--radius);padding:30px 26px;position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.quote:hover{transform:translateY(-6px);border-color:rgba(242,165,22,.55)}
+.quote .mark{font-family:var(--serif);font-size:4.5rem;line-height:.6;color:var(--marigold);height:34px}
+.quote p{font-family:var(--serif);font-size:1.28rem;line-height:1.38;margin-top:8px}
+.quote small{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:.82rem;opacity:.7}
+.quote small .stars{opacity:1}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.topic{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid rgba(251,246,236,.2);font-weight:600;font-size:.92rem}
+.topic b{background:var(--marigold);color:var(--ink);border-radius:999px;padding:2px 9px;font-size:.78rem}
+.bars{margin-top:46px;display:grid;gap:10px;max-width:520px}
+.bar{display:grid;grid-template-columns:20px 1fr 44px;gap:12px;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.bar .t{height:10px;border-radius:999px;background:rgba(251,246,236,.1);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:999px;background:var(--marigold);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.bars.in .bar .t i{transform:scaleX(var(--v))}
+.src-line{margin-top:20px;font-size:.78rem;opacity:.55}
+
+/* visit */
+.visit-band{background:var(--ink);color:var(--paper);padding-bottom:clamp(72px,10vw,130px)}
+.visit{display:grid;gap:20px}
+@media(min-width:980px){.visit{grid-template-columns:1fr 1fr}}
+.card-light{background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(24px,4vw,40px)}
+.card-light h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.15}
+.addr{margin:16px 0 22px;color:var(--muted)}
+.contact-list{display:grid;gap:10px}
+.contact-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);font-weight:700;transition:transform .3s,border-color .3s}
+.contact-row:hover{transform:translateX(4px);border-color:var(--marigold)}
+.contact-row small{display:block;font-weight:500;font-size:.78rem;color:var(--muted)}
+.contact-row .go{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none}
+.contact-row .go svg{width:16px;height:16px}
+.hours{margin-top:24px;border-top:1.5px dashed var(--line);padding-top:18px}
+.hours h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hours table{width:100%;border-collapse:collapse;font-size:.95rem}
+.hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{font-weight:800}
+.hours tr.today td:first-child::after{content:"Today";margin-left:8px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;background:var(--marigold);padding:2px 8px;border-radius:999px;vertical-align:middle}
+.map{border-radius:28px;overflow:hidden;min-height:340px;background:var(--ink-2);position:relative}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+.map .pinlabel{position:absolute;left:16px;bottom:16px;background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:14px;font-size:.85rem;font-weight:700;box-shadow:var(--shadow);z-index:2}
+
+/* enquiry */
+.enq{margin-top:20px;display:grid;gap:12px}
+.enq label{font-size:.8rem;font-weight:700;color:var(--muted)}
+.enq input,.enq select{width:100%;margin-top:6px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:inherit;color:var(--ink);transition:border-color .25s,box-shadow .25s}
+.enq input:focus,.enq select:focus{outline:none;border-color:var(--marigold);box-shadow:0 0 0 4px rgba(242,165,22,.2)}
+.enq .row2{display:grid;gap:12px}
+@media(min-width:560px){.enq .row2{grid-template-columns:1fr 1fr}}
+
+/* footer */
+footer{background:#0e1830;color:rgba(251,246,236,.7);padding:46px 0 120px;font-size:.88rem}
+@media(min-width:900px){footer{padding-bottom:46px}}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .big{font-family:var(--telugu);font-weight:800;font-size:2.2rem;color:var(--paper)}
+.demo-note{font-size:.78rem;opacity:.6;max-width:56ch}
+
+/* mobile action bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px;border-radius:22px;background:rgba(20,33,61,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mbar.show{transform:none}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:16px;font-weight:800;font-size:.95rem}
+.mbar .c{background:var(--marigold);color:var(--ink)}
+.mbar .w{background:#25d366;color:#08331a}
+.mbar svg{width:18px;height:18px}
+@media(min-width:900px){.mbar{display:none}}
+
+/* cursor ring (desktop) */
+.ring{position:fixed;left:0;top:0;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);pointer-events:none;z-index:90;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,border-color .25s,opacity .3s;opacity:0;mix-blend-mode:multiply}
+.ring.big{width:64px;height:64px;background:rgba(242,165,22,.25);border-color:var(--marigold)}
+@media(hover:none){.ring{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.split .w>span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="ring" id="ring"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Vijetha Competitions home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Vijetha Competitions<small>విజేత · Brodipet, Guntur</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#courses">Courses</a>
+      <a href="#method">How we prepare</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-ink magnetic" href="tel:+919966060132">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span>Call</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot" id="openDot"></span><span id="openText">Bank · Railway · SSC · Police exam coaching</span></span>
+      <div class="telugu-big" lang="te" aria-label="Vijetha">విజేత
+        <svg class="ul" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9 C 90 2, 180 13, 260 6 S 370 4, 396 8"/></svg>
+      </div>
+      <h1 class="split" data-split>The coaching centre Guntur's job aspirants call <em>Vijetha</em>, the winner.</h1>
+      <p class="lead reveal" data-d="2">Daily exams, patient doubt clearing and focused preparation for IBPS, SBI, RRB, SSC, LIC and AP Police recruitment, right opposite the SBI ATM in Brodipet.</p>
+      <div class="hero-ctas reveal" data-d="3">
+        <a class="btn btn-gold magnetic" href="tel:+919966060132">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          Call 99660 60132
+        </a>
+        <a class="btn btn-ghost magnetic" href="#courses">See courses</a>
+      </div>
+      <div class="rating-chip reveal" data-d="4">
+        <span class="g">G</span>
+        <div><span class="stars" aria-hidden="true">★★★★★</span> <b>4.8</b><br><span>537 Google reviews</span></div>
+      </div>
+    </div>
+
+    <div class="reveal" data-d="2">
+      <div class="omr" id="omr" aria-hidden="true">
+        <div class="omr-head">
+          <div><small>Daily test · Quant</small><h3>Today's practice sheet</h3></div>
+          <div class="omr-score"><small>Attempted</small><br><b id="omrScore">0</b><small>/8</small></div>
+        </div>
+        <div class="omr-rows" id="omrRows"></div>
+        <div class="omr-foot"><span>Batch: IBPS PO</span><span class="tag">Doubts cleared</span></div>
+        <div class="stamp" id="stamp"><div><span>విజేత</span>Selected</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>IBPS PO</span><span>IBPS Clerk</span><span>SBI PO &amp; Clerk</span><span>RRB NTPC</span><span>RRB Group D</span><span>SSC CGL</span><span>SSC CHSL</span><span>LIC</span><span>AP Police SI</span><span>Constable</span>
+      <span>IBPS PO</span><span>IBPS Clerk</span><span>SBI PO &amp; Clerk</span><span>RRB NTPC</span><span>RRB Group D</span><span>SSC CGL</span><span>SSC CHSL</span><span>LIC</span><span>AP Police SI</span><span>Constable</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><b data-count="4.8" data-dec="1">0</b><span>average Google rating</span><div class="src">Google Maps</div></div>
+    <div class="stat"><b data-count="537">0</b><span>students have reviewed us</span><div class="src">Google Maps</div></div>
+    <div class="stat"><b data-count="487">0</b><span>of those gave five stars</span><div class="src">Google Maps</div></div>
+    <div class="stat"><b data-count="15" data-suffix="+">0</b><span>years coaching for bank &amp; govt jobs</span><div class="src">Owner to confirm</div></div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="sec" id="courses">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker reveal">Courses</span>
+      <h2 class="split" data-split>One centre for every <em>sarkari</em> exam on your list.</h2>
+      <p class="reveal" data-d="1">Pick your exam. Batch timings and fees are shared over the phone or at the front desk.</p>
+    </div>
+    <div class="courses">
+      <article class="course feature tilt reveal">
+        <span class="num">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8"/><path d="M3 20h18"/></svg></div>
+        <h3>Banking</h3>
+        <p>Prelims and mains preparation for officer and clerk posts, with sectional tests every day.</p>
+        <div class="pills"><span class="pill">IBPS PO</span><span class="pill">IBPS Clerk</span><span class="pill">SBI PO</span><span class="pill">SBI Clerk</span></div>
+      </article>
+      <article class="course tilt reveal" data-d="1">
+        <span class="num">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/><path d="m8 21 2-4M16 21l-2-4"/></svg></div>
+        <h3>Railways</h3>
+        <p>Railway Recruitment Board exams, from NTPC to Group D, with previous papers solved in class.</p>
+        <div class="pills"><span class="pill">RRB NTPC</span><span class="pill">Group D</span><span class="pill">RRB exams</span></div>
+      </article>
+      <article class="course tilt reveal" data-d="2">
+        <span class="num">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5M8 8h4"/></svg></div>
+        <h3>SSC</h3>
+        <p>Staff Selection Commission exams for central government posts.</p>
+        <div class="pills"><span class="pill">SSC CGL</span><span class="pill">SSC CHSL</span></div>
+      </article>
+      <article class="course tilt reveal" data-d="1">
+        <span class="num">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Insurance</h3>
+        <p>Coaching for LIC recruitment alongside the banking batches.</p>
+        <div class="pills"><span class="pill">LIC</span></div>
+      </article>
+      <article class="course tilt reveal" data-d="2">
+        <span class="num">05</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 9 8H3l5 4-2 7 6-4 6 4-2-7 5-4h-6z"/></svg></div>
+        <h3>Police</h3>
+        <p>Written exam preparation for AP Police recruitment.</p>
+        <div class="pills"><span class="pill">Sub-Inspector</span><span class="pill">Constable</span></div>
+      </article>
+      <article class="course tilt reveal" data-d="3">
+        <span class="num">06</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <h3>Interview guidance</h3>
+        <p>Cleared the written exam? Students mention interview classes as part of the support here.</p>
+        <div class="pills"><span class="pill">Interview prep</span><span class="pill">Mock rounds</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sec" id="method" style="padding-top:0">
+  <div class="wrap method">
+    <div class="method-sticky">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="kicker reveal">How we prepare you</span>
+        <h2 class="split" data-split>Test. Clear doubts. <em>Repeat</em> until you're selected.</h2>
+        <p class="reveal" data-d="1">This rhythm comes straight from what our students write about most in their Google reviews.</p>
+      </div>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="rail"><i id="railFill"></i></div>
+      <div class="step">
+        <h3>A test every single day</h3>
+        <p>Daily exams keep speed and accuracy sharp, the way the real paper demands. You see where you lost marks the same day.</p>
+        <span class="count"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .5-5.5 4.6L18 21l-6-3.8L6 21l1.5-6.9L2 9.5 9 9z"/></svg>"daily exams" · 29 reviews</span>
+      </div>
+      <div class="step">
+        <h3>Doubts cleared, patiently</h3>
+        <p>Teachers sit with you until the concept clicks. This is the single thing students praise most.</p>
+        <span class="count"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .5-5.5 4.6L18 21l-6-3.8L6 21l1.5-6.9L2 9.5 9 9z"/></svg>"doubt clarification" · 32 reviews</span>
+      </div>
+      <div class="step">
+        <h3>Experienced faculty and staff</h3>
+        <p>Faculty who have coached batch after batch, and support staff who help with notes, schedules and notifications.</p>
+        <span class="count"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .5-5.5 4.6L18 21l-6-3.8L6 21l1.5-6.9L2 9.5 9 9z"/></svg>"experienced faculty" · 12 reviews</span>
+      </div>
+      <div class="step">
+        <h3>Interview classes, then the job</h3>
+        <p>Guidance for the interview stage, so the written score turns into a joining letter.</p>
+        <span class="count"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .5-5.5 4.6L18 21l-6-3.8L6 21l1.5-6.9L2 9.5 9 9z"/></svg>"job placement" · 27 reviews</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS (placeholder) -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker reveal">Selections</span>
+      <h2 class="split" data-split>Our students, now in <em>banks</em>, railways and the police.</h2>
+      <span class="ph-note reveal" data-d="1">Placeholder · owner to add real names, photos and posts</span>
+    </div>
+    <div class="results">
+      <div class="res reveal"><div class="av">?</div><b>Student name</b><span>Post · Bank · Year</span></div>
+      <div class="res reveal" data-d="1"><div class="av">?</div><b>Student name</b><span>Post · Railway zone · Year</span></div>
+      <div class="res reveal" data-d="2"><div class="av">?</div><b>Student name</b><span>SI / Constable · Year</span></div>
+      <div class="res reveal" data-d="3"><div class="av">?</div><b>Student name</b><span>SSC post · Year</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY (placeholder) -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker reveal">Faculty</span>
+      <h2 class="split" data-split>The people behind the <em>daily test</em>.</h2>
+      <span class="ph-note reveal" data-d="1">Placeholder · owner to add faculty names and subjects</span>
+    </div>
+    <div class="faculty">
+      <div class="fac reveal"><div class="av">Q</div><div><b>Faculty name</b><span>Quantitative Aptitude</span></div></div>
+      <div class="fac reveal" data-d="1"><div class="av">R</div><div><b>Faculty name</b><span>Reasoning</span></div></div>
+      <div class="fac reveal" data-d="2"><div class="av">E</div><div><b>Faculty name</b><span>English &amp; General Awareness</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-band" id="reviews">
+  <div class="sec wrap">
+    <div class="sec-head">
+      <span class="kicker reveal">What students say</span>
+      <h2 class="split" data-split>537 reviews. <em>4.8</em> stars. In their own words.</h2>
+      <p class="reveal" data-d="1">Highlights shown on our Google Maps listing.</p>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <div class="mark">“</div>
+        <p>The staff is very supportive and explains patiently.</p>
+        <small><span class="stars">★★★★★</span> Google review highlight</small>
+      </figure>
+      <figure class="quote reveal" data-d="1">
+        <div class="mark">“</div>
+        <p>Excellent teaching and Good interaction with Teachers and clearing doubts…</p>
+        <small><span class="stars">★★★★★</span> Google review highlight</small>
+      </figure>
+      <figure class="quote reveal" data-d="2">
+        <div class="mark">“</div>
+        <p>Good experience in this coaching centre</p>
+        <small><span class="stars">★★★★★</span> Google review highlight</small>
+      </figure>
+    </div>
+
+    <div class="topics reveal">
+      <span class="topic">Competitive exams <b>98</b></span>
+      <span class="topic">Doubt clarification <b>32</b></span>
+      <span class="topic">Daily exams <b>29</b></span>
+      <span class="topic">Job placement <b>27</b></span>
+      <span class="topic">Experienced faculty <b>12</b></span>
+      <span class="topic">Supporting staff <b>7</b></span>
+      <span class="topic">Interview classes <b>4</b></span>
+    </div>
+
+    <div class="bars" id="bars">
+      <div class="bar"><span>5★</span><span class="t"><i style="--v:.907"></i></span><span>487</span></div>
+      <div class="bar"><span>4★</span><span class="t"><i style="--v:.048"></i></span><span>26</span></div>
+      <div class="bar"><span>3★</span><span class="t"><i style="--v:.013"></i></span><span>7</span></div>
+      <div class="bar"><span>2★</span><span class="t"><i style="--v:.011"></i></span><span>6</span></div>
+      <div class="bar"><span>1★</span><span class="t"><i style="--v:.02"></i></span><span>11</span></div>
+    </div>
+    <p class="src-line">Topic counts and star breakdown as shown on Google Maps, December 2026.</p>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit-band" id="visit">
+  <div class="wrap">
+    <div class="sec-head" style="padding-top:10px">
+      <span class="kicker reveal" style="color:var(--marigold)">Visit us</span>
+      <h2 class="split" data-split style="color:var(--paper)">Walk in to Brodipet. <em>Ask</em> for a demo class.</h2>
+    </div>
+    <div class="visit">
+      <div class="card-light reveal">
+        <h3>Vijetha Competitions</h3>
+        <p class="addr">4/1, opposite SBI ATM, Brodipet, Guntur, Andhra Pradesh 522002</p>
+        <div class="contact-list">
+          <a class="contact-row" href="tel:+919966060132"><span>+91 99660 60132<small>Call the front desk</small></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="contact-row" href="tel:+919440248848"><span>+91 94402 48848<small>Alternate number</small></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="contact-row" href="https://wa.me/919966060132?text=Hi%2C%20I%27d%20like%20to%20know%20about%20batches%20at%20Vijetha%20Competitions." target="_blank" rel="noopener"><span>WhatsApp us<small>Batch timings and fees</small></span><span class="go" style="background:#25d366;color:#08331a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+        <div class="hours">
+          <h4>Opening hours</h4>
+          <table id="hours">
+            <tr data-day="1"><td>Monday</td><td>9 AM – 9 PM</td></tr>
+            <tr data-day="2"><td>Tuesday</td><td>9 AM – 9 PM</td></tr>
+            <tr data-day="3"><td>Wednesday</td><td>9 AM – 9 PM</td></tr>
+            <tr data-day="4"><td>Thursday</td><td>9 AM – 9 PM</td></tr>
+            <tr data-day="5"><td>Friday</td><td>9 AM – 9 PM</td></tr>
+            <tr data-day="6"><td>Saturday</td><td>9 AM – 9 PM</td></tr>
+            <tr data-day="0"><td>Sunday</td><td>9 AM – 2 PM</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:20px">
+        <div class="map reveal" data-d="1">
+          <iframe title="Map to Vijetha Competitions, Brodipet" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=16.3016256,80.4383571&z=17&output=embed"></iframe>
+          <span class="pinlabel">Opposite SBI ATM, Brodipet · near Guntur Junction</span>
+        </div>
+        <form class="card-light enq reveal" data-d="2" id="enq">
+          <h3>Book a free counselling call</h3>
+          <div class="row2">
+            <label>Your name<input name="name" required autocomplete="name" placeholder="Name"></label>
+            <label>Phone<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></label>
+          </div>
+          <label>Exam you're preparing for
+            <select name="exam">
+              <option>Banking (IBPS / SBI)</option><option>Railways (RRB)</option><option>SSC</option><option>LIC</option><option>Police (SI / Constable)</option><option>Not sure yet</option>
+            </select>
+          </label>
+          <button class="btn btn-ink magnetic" type="submit" style="justify-content:center">Send on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="big" lang="te">విజేత</div>
+      <div>Vijetha Competitions · Brodipet, Guntur</div>
+    </div>
+    <p class="demo-note">Demo concept prepared to show what a website for Vijetha Competitions could look like. Rating and review details are from the public Google Maps listing; sections marked placeholder are for the owner to fill in.</p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="c" href="tel:+919966060132"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a class="w" href="https://wa.me/919966060132?text=Hi%2C%20I%27d%20like%20to%20know%20about%20batches%20at%20Vijetha%20Competitions." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* split headings into words */
+  document.querySelectorAll('[data-split]').forEach(el => {
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const s = document.createElement('span'); s.textContent = part;
+            w.appendChild(s); frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    walk(el);
+    el.querySelectorAll('.w>span').forEach((s, i) => s.style.transitionDelay = (i * 0.045) + 's');
+  });
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal,[data-split],.step,#bars').forEach(el => io.observe(el));
+
+  /* counters */
+  const countIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, suf = el.dataset.suffix || '';
+      const dur = reduce ? 1 : 1600, t0 = performance.now();
+      const tick = t => {
+        const p = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - p, 4);
+        el.textContent = (end * ease).toFixed(dec) + (p === 1 ? suf : '');
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick); countIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => countIO.observe(el));
+
+  /* OMR sheet animation */
+  const rows = document.getElementById('omrRows'), scoreEl = document.getElementById('omrScore'), stamp = document.getElementById('stamp');
+  const N = 8;
+  for (let i = 0; i < N; i++) {
+    const r = document.createElement('div'); r.className = 'omr-row';
+    r.innerHTML = `<span class="q">${String(i + 1).padStart(2, '0')}</span>` + ['A','B','C','D'].map(l => `<span class="bub">${l}</span>`).join('');
+    rows.appendChild(r);
+  }
+  const runSheet = () => {
+    const bubs = rows.querySelectorAll('.omr-row');
+    bubs.forEach(r => r.querySelectorAll('.bub').forEach(b => b.classList.remove('on')));
+    stamp.classList.remove('show'); scoreEl.textContent = '0';
+    let i = 0;
+    const step = () => {
+      if (i < N) {
+        const pick = Math.floor(Math.random() * 4);
+        bubs[i].querySelectorAll('.bub')[pick].classList.add('on');
+        scoreEl.textContent = String(i + 1);
+        i++; setTimeout(step, reduce ? 0 : 420);
+      } else {
+        setTimeout(() => stamp.classList.add('show'), reduce ? 0 : 250);
+        if (!reduce) setTimeout(runSheet, 5200);
+      }
+    };
+    setTimeout(step, reduce ? 0 : 900);
+  };
+  runSheet();
+
+  /* open / closed now (Asia/Kolkata) */
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t).value;
+    const days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const d = days[get('weekday')], mins = (+get('hour') % 24) * 60 + (+get('minute'));
+    const close = d === 0 ? 14 * 60 : 21 * 60, open = mins >= 9 * 60 && mins < close;
+    document.querySelector(`#hours tr[data-day="${d}"]`)?.classList.add('today');
+    const dot = document.getElementById('openDot'), txt = document.getElementById('openText');
+    if (open) { txt.textContent = 'Open now · ' + (d === 0 ? 'till 2 PM' : 'till 9 PM'); }
+    else { dot.classList.add('closed'); txt.textContent = 'Closed now · opens 9 AM'; }
+  } catch (e) {}
+
+  /* nav, progress, mobile bar, timeline rail */
+  const nav = document.getElementById('nav'), prog = document.getElementById('progress'), mbar = document.getElementById('mbar');
+  const tl = document.getElementById('timeline'), rail = document.getElementById('railFill');
+  const onScroll = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 20);
+    prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    mbar.classList.toggle('show', y > innerHeight * 0.6);
+    const r = tl.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+    rail.style.transform = `scaleY(${p})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* pointer effects (desktop only) */
+  if (matchMedia('(hover:hover)').matches && !reduce) {
+    const ring = document.getElementById('ring');
+    let rx = 0, ry = 0, tx = 0, ty = 0;
+    addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; ring.style.opacity = 1; });
+    (function loop() { rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
+    document.querySelectorAll('a,button,.course').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('big'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('big'));
+    });
+    document.querySelectorAll('.magnetic').forEach(b => {
+      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px,${(e.clientY - r.top - r.height / 2) * 0.28}px)`; });
+      b.addEventListener('mouseleave', () => b.style.transform = '');
+    });
+    document.querySelectorAll('.tilt').forEach(c => {
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+        c.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 8}deg) translateY(-4px)`;
+      });
+      c.addEventListener('mouseleave', () => c.style.transform = '');
+    });
+  }
+
+  /* enquiry -> WhatsApp */
+  document.getElementById('enq').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const msg = `Hi Vijetha Competitions, I'm ${f.get('name')} (${f.get('phone')}). I'm preparing for ${f.get('exam')}. Please share batch timings and fees.`;
+    window.open('https://wa.me/919966060132?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
