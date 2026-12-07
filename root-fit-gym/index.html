@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Root Fit Gym · Concept</title>
+<meta name="description" content="Concept website for Root Fit Gym, Lakshmipuram, Guntur. Design demo, not the gym's official site.">
+<meta name="theme-color" content="#0e100f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small, coach-led training floor in Guntur that members love
+   IDEA the interval clock: the work/rest timer that runs every HIIT class drives the page
+   PICTURE a boxer at the bag, with a live 40/20 interval ring ticking over the photo
+   COLOUR night charcoal ground, chalk ink, electric lime accent, one warm bone band for contrast
+   TYPE Anton (gym-wall poster lettering) + Manrope
+   LAYOUT laptop: name + actions left, photo + timer right; phone: name, photo, actions */
+:root{--bg:#0e100f;--bg2:#151816;--card:#1a1e1c;--ink:#eef2e8;--soft:#9ba596;--lime:#c6f432;--lime2:#a5d10f;--bone:#eceee4;--boneInk:#141614;--line:rgba(238,242,232,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.95;margin:0}
+h2{font-size:clamp(40px,6vw,76px)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--lime);color:#111;font-size:13px;font-weight:500;text-align:center;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{font-family:Anton,sans-serif;font-size:26px;text-decoration:none;text-transform:uppercase;letter-spacing:.02em}
+.logo i{font-style:normal;color:var(--lime)}
+.navlinks{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.navlinks a{text-decoration:none;opacity:.75}
+.navlinks a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.solid{background:var(--lime);border-color:var(--lime);color:#111}
+.btn.solid:hover{background:#d8ff5a;border-color:#d8ff5a}
+.btn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+/* hero */
+.hero{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(40px,6vw,80px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 420px at 85% 20%,rgba(198,244,50,.10),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;gap:clamp(28px,4vw,56px);align-items:center;position:relative}
+@media(min-width:880px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+.kicker{font-size:15px;color:var(--soft);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--lime)}
+.hero h1{font-size:clamp(88px,16vw,200px);line-height:.84;letter-spacing:-.01em}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s;color:var(--lime)}
+.hero .lede{font-size:clamp(18px,2vw,21px);max-width:31em;margin:24px 0 28px;color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.proof b{display:block;font:400 44px/1 Anton,sans-serif}
+.proof small{color:var(--soft);font-size:14px}
+.stars{color:var(--lime);letter-spacing:2px;font-size:15px}
+.shot{position:relative;aspect-ratio:4/5;max-height:640px;width:100%;margin-inline:auto;border-radius:28px;overflow:hidden;background:var(--card);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:settle 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,10,9,.75))}
+.timer{position:absolute;right:18px;top:18px;z-index:2;width:clamp(120px,16vw,150px);aspect-ratio:1;border-radius:50%;background:rgba(14,16,15,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;text-align:center}
+.timer svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:6}
+.timer .trk{stroke:rgba(238,242,232,.14)}
+.timer .arc{stroke:var(--lime);stroke-linecap:round;transition:stroke .3s}
+.timer.rest .arc{stroke:#7fd6ff}
+.timer b{display:block;font:400 clamp(40px,5vw,52px)/1 Anton,sans-serif}
+.timer small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.timer .ph{color:var(--lime);font-weight:800}
+.timer.rest .ph{color:#7fd6ff}
+.floor{position:absolute;left:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:14px;color:#fff}
+.lift{width:56px;height:56px;border-radius:14px;background:#050605;border:1px solid rgba(238,242,232,.2);display:grid;place-items:center;font:400 28px Anton,sans-serif;color:var(--lime);text-shadow:0 0 12px rgba(198,244,50,.6)}
+.floor b{display:block;font-size:16px}
+.floor span{font-size:13px;opacity:.8}
+@keyframes up{to{transform:none}}
+@keyframes settle{to{transform:scale(1)}}
+/* marquee */
+.marquee{background:var(--lime);color:#111;overflow:hidden;padding:16px 0}
+.track{display:flex;gap:44px;width:max-content;animation:slide 34s linear infinite;font:400 clamp(26px,3.2vw,38px) Anton,sans-serif;text-transform:uppercase;white-space:nowrap}
+.track i{font-style:normal;opacity:.5}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* sessions */
+.head{display:grid;gap:16px;margin-bottom:clamp(32px,4vw,56px)}
+@media(min-width:880px){.head{grid-template-columns:1fr 1fr;align-items:end}}
+.head p{color:var(--soft);max-width:34em}
+.sess{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{position:relative;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(198,244,50,.45)}
+.card .ph{aspect-ratio:16/10;position:relative;overflow:hidden;background:#222}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .body{padding:22px 24px 26px}
+.card h3{font-size:34px;margin-bottom:8px}
+.card p{color:var(--soft);font-size:15px}
+.chip{position:absolute;left:14px;top:14px;background:var(--lime);color:#111;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.note{margin-top:20px;font-size:14px;color:var(--soft)}
+/* coaches + reviews (bone band) */
+.bone{background:var(--bone);color:var(--boneInk)}
+.bone .head p,.bone .soft{color:#565c52}
+.score{display:grid;gap:clamp(28px,4vw,64px);align-items:start}
+@media(min-width:880px){.score{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.big{font:400 clamp(120px,17vw,220px)/.8 Anton,sans-serif}
+.big small{font-size:.3em;color:#5f7d00}
+.themes{display:grid}
+.theme{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:20px 0;border-top:1px solid rgba(20,22,20,.14)}
+.theme .n{font:400 22px/1.2 Anton,sans-serif;color:#5f7d00}
+.theme h3{font-size:28px}
+.theme p{grid-column:2;color:#565c52;font-size:15px}
+.coaches{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:clamp(40px,6vw,72px)}
+.coach{background:#fff;border-radius:24px;padding:26px;border:1px solid rgba(20,22,20,.1);display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start}
+.av{width:64px;height:64px;border-radius:50%;background:var(--boneInk);color:var(--lime);display:grid;place-items:center;font:400 28px Anton,sans-serif}
+.coach h3{font-size:30px}
+.coach p{color:#565c52;font-size:15px;margin-top:6px}
+.coach q{display:block;margin-top:10px;font-style:italic;color:var(--boneInk)}
+/* planner */
+.planner{display:grid;gap:clamp(24px,4vw,48px)}
+@media(min-width:880px){.planner{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
+.goals{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.goal{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.goal:hover{border-color:var(--lime)}
+.goal[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#111}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:118px;display:flex;flex-direction:column;gap:6px;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.day small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.day b{font:400 24px/1 Anton,sans-serif;text-transform:uppercase}
+.day span{font-size:13px;color:var(--soft)}
+.day.on{border-color:rgba(198,244,50,.5)}
+.day.on b{color:var(--lime)}
+.day.flip{opacity:0;transform:translateY(10px)}
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.look{flex:0 0 min(78vw,320px);scroll-snap-align:start;aspect-ratio:3/4;border-radius:24px;position:relative;overflow:hidden;color:#fff;margin:0;background:#222}
+.look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.look figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px;background:linear-gradient(transparent,rgba(6,8,7,.8))}
+.look b{font:400 28px Anton,sans-serif;text-transform:uppercase;display:block}
+.look small{opacity:.8;font-size:13px}
+.galnav{display:flex;gap:10px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;font-size:20px;color:var(--ink)}
+.galnav button:hover{background:var(--lime);border-color:var(--lime);color:#111}
+/* join + visit */
+.visit{display:grid;gap:20px}
+@media(min-width:880px){.visit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px)}
+form{display:grid;gap:14px;margin-top:20px}
+.row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+input,select{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px rgba(198,244,50,.15)}
+.ok{font-size:14px;color:var(--lime);min-height:1.4em}
+.hours{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.hours td{padding:10px 0;border-top:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{color:var(--lime);font-weight:700}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(198,244,50,.12);color:var(--lime);margin-top:14px}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.open.shut{background:rgba(238,242,232,.08);color:var(--soft)}
+.map{margin-top:20px;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--bg)}
+.map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.35) contrast(1.05)}
+.addr{font-size:17px;margin-top:14px}
+.how{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:15px;color:var(--soft)}
+.how li{display:flex;gap:10px}
+.how li::before{content:"→";color:var(--lime)}
+/* cta + footer */
+.cta{background:var(--lime);color:#111}
+.cta .wrap{display:grid;gap:24px;align-items:end}
+@media(min-width:880px){.cta .wrap{grid-template-columns:1.3fr 1fr}}
+.cta h2{font-size:clamp(48px,8vw,104px)}
+.cta .btn{border-color:#111;color:#111}
+.cta .btn.solid{background:#111;color:var(--lime)}
+footer{background:#080908;color:#8c9488;font-size:14px;padding:24px max(5vw,16px);padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.credits{flex-basis:100%;font-size:12.5px;line-height:1.6;opacity:.9}
+.credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;justify-content:center}
+.dock .btn{flex:1;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media(min-width:880px){.dock{display:none}footer{padding-bottom:24px}}
+@media(max-width:879px){.navlinks{display:none}nav .btn{margin-left:auto}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .card.rv.in:hover{transform:translateY(-4px);transition-delay:0s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .ln span{transform:none}.shot img{transform:none}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="ribbon">Concept design by Althaf for Root Fit Gym. Not the gym's official website.</div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">Root<i>Fit</i></a>
+  <div class="navlinks"><a href="#sessions">Sessions</a><a href="#coaches">Coaches</a><a href="#plan">Your week</a><a href="#visit">Visit</a></div>
+  <a class="btn solid" href="#join">Book a trial</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="kicker">Coach-led training · Lakshmipuram, Guntur</p>
+    <h1 aria-label="Root Fit"><span class="ln"><span>Root</span></span><span class="ln"><span>Fit</span></span></h1>
+    <p class="lede">Boxing, HIIT, functional training, Zumba and yoga, run by coaches who know your name. Show up, and someone pushes you, corrects your form and keeps you coming back.</p>
+    <div class="actions">
+      <a class="btn solid" href="tel:+919059098180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Call 090590 98180</a>
+      <a class="btn wa" href="https://wa.me/919059098180?text=Hi%20Root%20Fit%2C%20I%27d%20like%20to%20know%20about%20joining." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .8-.2 1.4z"/></svg>WhatsApp</a>
+    </div>
+    <div class="proof">
+      <div><b id="heroScore">4.9</b><span class="stars">★★★★★</span><br><small>Google rating</small></div>
+      <div><b>331</b><small>Google reviews</small></div>
+      <div><b>6–9</b><small>Open every day, am to pm</small></div>
+    </div>
+  </div>
+  <div class="shot">
+    <img src="https://images.pexels.com/photos/7992141/pexels-photo-7992141.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Boxer in a hoodie training on a heavy bag in a gym (stock photo)" fetchpriority="high">
+    <div class="timer" id="timer" role="img" aria-label="Interval timer: 40 seconds work, 20 seconds rest">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="45"/><circle class="arc" id="arc" cx="50" cy="50" r="45" stroke-dasharray="282.74" stroke-dashoffset="0"/></svg>
+      <div><small class="ph" id="phase">Work</small><b id="secs">40</b><small>Round <span id="round">1</span>/8</small></div>
+    </div>
+    <div class="floor"><div class="lift" id="lift" aria-hidden="true">1</div><div><b>4th floor</b><span>Above the Royal Enfield showroom</span></div></div>
+  </div>
+</div></header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band" id="sessions"><div class="wrap">
+  <div class="head rv"><h2>Sessions that change every day</h2><p>Members talk most about the variety. One day it's gloves and pads, the next it's a sweaty HIIT round or a Zumba hour. A coach runs every session, so beginners are never left guessing.</p></div>
+  <div class="sess" id="sess"></div>
+  <p class="note rv">Timings and fees are shared on call or WhatsApp. This concept leaves room for the gym's own schedule and price list.</p>
+</div></section>
+
+<section class="band bone" id="coaches"><div class="wrap">
+  <div class="score">
+    <div class="rv">
+      <div class="big"><span id="bigScore">4.9</span><small> / 5</small></div>
+      <p class="soft" style="margin-top:18px;font-size:17px">Rated 4.9 on Google from 331 reviews. Here's what members keep saying, summarised from those public reviews.</p>
+      <a class="btn" style="margin-top:24px;border-color:var(--boneInk);color:var(--boneInk)" href="https://www.google.com/maps/search/?api=1&amp;query=Root+Fit+Gym+Lakshmipuram+Guntur" target="_blank" rel="noopener">Read reviews on Google</a>
+    </div>
+    <div class="themes" id="themes"></div>
+  </div>
+  <div class="coaches">
+    <article class="coach rv"><div class="av" aria-hidden="true">S</div><div><h3>Shiva</h3><p>Coach and fitness instructor, named by members in their reviews.</p><q>A top-notch fitness instructor.</q></div></article>
+    <article class="coach rv" style="--d:.1s"><div class="av" aria-hidden="true">K</div><div><h3>Kim</h3><p>Coach, praised by members for help with diet and the stretch after a workout.</p></div></article>
+  </div>
+  <p class="note rv" style="color:#565c52">Review lines are paraphrased from public Google reviews, apart from the short quote. The final site would carry the coaches' own photos and profiles.</p>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap planner">
+  <div class="rv">
+    <h2>What would your week look like?</h2>
+    <p style="color:var(--soft);margin-top:16px;max-width:30em">Pick a goal to see a sample week of sessions. Your coach sets the real plan on day one, around your timings.</p>
+    <div class="goals" id="goals" role="group" aria-label="Choose a goal"></div>
+  </div>
+  <div class="week rv" id="week" style="--d:.1s" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="gallery" style="background:var(--bg2)"><div class="wrap">
+  <div class="head rv" style="grid-template-columns:1fr auto"><h2>On the floor</h2><div class="galnav"><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button></div></div>
+  <div class="gal rv" id="gal" tabindex="0" aria-label="Photo gallery"></div>
+  <p class="note">Free stock photos from Pexels, not the gym's own. The final site would show Root Fit's own floor and members.</p>
+</div></section>
+
+<section class="band" id="visit"><div class="wrap visit">
+  <div class="panel rv" id="join">
+    <h2 style="font-size:clamp(38px,4.4vw,56px)">Book a trial session</h2>
+    <p style="color:var(--soft);margin-top:8px">Tell us when you can come. We'll open WhatsApp with your request ready to send.</p>
+    <form id="joinForm">
+      <label for="jName">Your name<input id="jName" required autocomplete="name" placeholder="Ravi"></label>
+      <label for="jSess">Session<select id="jSess"></select></label>
+      <div class="row">
+        <label for="jDate">Day<input id="jDate" type="date" required></label>
+        <label for="jTime">Time<select id="jTime"></select></label>
+      </div>
+      <button class="btn solid" type="submit" style="justify-content:center">Send request on WhatsApp</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+  <div class="panel rv" style="--d:.12s">
+    <h2 style="font-size:clamp(38px,4.4vw,56px)">Find us</h2>
+    <p class="addr">4th Floor, above Royal Enfield Showroom,<br>Lakshmipuram, Koritepadu, Guntur 522007</p>
+    <span class="open" id="openNow">Open now</span>
+    <ul class="how">
+      <li>Look for the Royal Enfield showroom, then head up to the 4th floor</li>
+      <li>Under a kilometre from Guntur Junction</li>
+    </ul>
+    <table class="hours" id="hours"></table>
+    <div class="map"><iframe title="Map to Root Fit Gym" loading="lazy" src="https://maps.google.com/maps?q=Root%20Fit%20Gym%20Lakshmipuram%20Guntur&amp;z=16&amp;output=embed"></iframe></div>
+    <div class="actions" style="margin-top:18px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Root+Fit+Gym+Lakshmipuram+Guntur" target="_blank" rel="noopener">Get directions</a><a class="btn" href="tel:+919059098180">090590 98180</a></div>
+  </div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <h2 class="rv">Your first round starts on the 4th floor.</h2>
+  <div class="actions rv" style="--d:.1s"><a class="btn solid" href="tel:+919059098180">Call to join</a><a class="btn" href="#join">Book a trial</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Root Fit Gym · Lakshmipuram, Guntur · 090590 98180</span>
+  <span>Concept design by Althaf. Not affiliated with or endorsed by the gym.</span>
+  <p class="credits">Photo credits: <a href="https://www.pexels.com/photo/7992141/">Annushka Ahuja</a> (boxer at the bag), <a href="https://www.pexels.com/photo/7991660/">Annushka Ahuja</a> (boxing pair), <a href="https://www.pexels.com/photo/7991668/">Annushka Ahuja</a> (coach and kickboxing), <a href="https://www.pexels.com/photo/7991915/">Annushka Ahuja</a> (planks), <a href="https://www.pexels.com/photo/6339342/">Pavel Danilyuk</a> (HIIT), <a href="https://www.pexels.com/photo/6339488/">Pavel Danilyuk</a> (dumbbell circuit), <a href="https://www.pexels.com/photo/6339347/">Pavel Danilyuk</a> (yoga and stretching), <a href="https://www.pexels.com/photo/7928480/">Ron Lach</a> (dance). All from <a href="https://www.pexels.com">Pexels</a>, used under the free Pexels licence.</p>
+</div></footer>
+
+<div class="dock"><a class="btn solid" href="tel:+919059098180">Call</a><a class="btn wa" href="https://wa.me/919059098180?text=Hi%20Root%20Fit%2C%20I%27d%20like%20to%20know%20about%20joining." target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const px = id => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
+
+/* marquee */
+const words = ['Boxing','HIIT','Functional','Lean workout','Zumba','Dance','Yoga','Stretching','Diet guidance'];
+const line = words.map(w => `<span>${w}</span><i>●</i>`).join('');
+$('#track').innerHTML = line + line;
+
+/* sessions (from what members describe in public reviews) */
+const sess = [
+  ['Boxing','Gloves, pads and the heavy bag. Footwork and combinations, coached from the first jab.',7991668,'Coach showing kickboxing technique to a member at the bag','Coach-led'],
+  ['HIIT','Fast intervals that leave you soaked. Members mention an early-morning HIIT batch.',6339342,'Group doing high knees in an indoor gym','Morning batch'],
+  ['Functional','Dumbbells, bodyweight and circuits that build strength you use every day.',6339488,'Group workout with dumbbells on mats',''],
+  ['Lean workout','Sessions built around fat loss, with diet help from the coaches alongside.',7991915,'Two people holding a plank face to face in a gym',''],
+  ['Zumba & dance','Cardio that feels like a party. The hour goes by before you notice.',7928480,'Two women dancing back to back in a studio',''],
+  ['Yoga & stretch','Mobility, breathing and the post-workout stretch members say they now can’t skip.',6339347,'Group stretching on mats in a studio','']
+];
+$('#sess').innerHTML = sess.map((s,i)=>`<article class="card rv" style="--d:${(i%3)*.08}s"><div class="ph"><img src="${px(s[2])}" alt="${s[3]} (stock photo)" loading="lazy" decoding="async">${s[4]?`<span class="chip">${s[4]}</span>`:''}</div><div class="body"><h3>${s[0]}</h3><p>${s[1]}</p></div></article>`).join('');
+
+/* review themes, paraphrased from public reviews */
+const themes = [
+  ['Coaches who know their stuff','Friendly, patient and very knowledgeable, the line members repeat most.'],
+  ['Something new every day','Boxing, HIIT, functional, dance and yoga keep the week from getting boring.'],
+  ['Results you can see','One member wrote about losing 4.5 kg in two months.'],
+  ['A floor that feels friendly','Easy to walk into as a beginner, and easy to keep coming back to.'],
+  ['Fair prices','One member called it the best gym with the best prices.']
+];
+$('#themes').innerHTML = themes.map((t,i)=>`<div class="theme rv" style="--d:${i*.07}s"><span class="n">0${i+1}</span><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+
+/* sample week planner */
+const goals = {
+  'Lose weight':['HIIT','Lean workout','Zumba','HIIT','Functional','Yoga'],
+  'Get stronger':['Functional','Boxing','Functional','HIIT','Functional','Yoga'],
+  'Learn boxing':['Boxing','HIIT','Boxing','Functional','Boxing','Stretch'],
+  'Feel fit again':['Functional','Zumba','Yoga','HIIT','Dance','Stretch']
+};
+const notes = {HIIT:'Intervals',Boxing:'Pads & bag',Functional:'Strength circuit','Lean workout':'Fat-loss focus',Zumba:'Cardio dance',Dance:'Cardio dance',Yoga:'Mobility',Stretch:'Recovery'};
+const wd = ['Mon','Tue','Wed','Thu','Fri','Sat'];
+const gEl = $('#goals'), wEl = $('#week');
+gEl.innerHTML = Object.keys(goals).map((g,i)=>`<button class="goal" type="button" aria-pressed="${i===0}">${g}</button>`).join('');
+const render = g => {
+  const plan = goals[g];
+  wEl.innerHTML = wd.map((d,i)=>`<div class="day${i%2===0?' on':''}${reduce?'':' flip'}" style="transition-delay:${i*.05}s"><small>${d}</small><b>${plan[i]}</b><span>${notes[plan[i]]}</span></div>`).concat(`<div class="day" style="opacity:.6"><small>Sun</small><b>Rest</b><span>Recover</span></div>`).join('');
+  if(!reduce) requestAnimationFrame(()=>requestAnimationFrame(()=>wEl.querySelectorAll('.flip').forEach(x=>x.classList.remove('flip'))));
+};
+gEl.addEventListener('click', e => {
+  const b = e.target.closest('.goal'); if(!b) return;
+  gEl.querySelectorAll('.goal').forEach(x=>x.setAttribute('aria-pressed', x===b));
+  render(b.textContent);
+});
+render('Lose weight');
+
+/* gallery: stock photos from Pexels (credited in the footer) */
+const shots = [
+  ['Boxing','Bag work in pairs',7991660,'Man and woman punching a heavy bag in a gym'],
+  ['HIIT','High knees, full effort',6339342,'Group doing high knees in an indoor gym'],
+  ['Coaching','Technique first',7991668,'Coach correcting a member’s kickboxing technique'],
+  ['Dance','Zumba and dance hour',7928480,'Two women dancing in a studio'],
+  ['Core','Planks and partner work',7991915,'Two people holding a plank face to face'],
+  ['Stretch','Cool down together',6339347,'Group stretching on mats']
+];
+$('#gal').innerHTML = shots.map(l=>`<figure class="look"><img src="${px(l[2])}" alt="${l[3]}" loading="lazy" decoding="async"><figcaption><b>${l[0]}</b><small>${l[1]} · stock photo</small></figcaption></figure>`).join('');
+const gal = $('#gal');
+const step = d => { const f = gal.querySelector('.look'); gal.scrollBy({left:d*(f.offsetWidth+16),behavior:reduce?'auto':'smooth'}); };
+$('#prev').onclick = () => step(-1);
+$('#next').onclick = () => step(1);
+gal.addEventListener('keydown', e => { if(e.key==='ArrowRight'){e.preventDefault();step(1)} if(e.key==='ArrowLeft'){e.preventDefault();step(-1)} });
+
+/* hours + open now (6 am to 9 pm, every day, India time) */
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const ist = new Date(Date.now() + (330 + new Date().getTimezoneOffset())*60000);
+const today = ist.getDay(), hr = ist.getHours();
+$('#hours').innerHTML = [1,2,3,4,5,6,0].map(d=>`<tr class="${d===today?'today':''}"><td>${days[d]}${d===today?' · today':''}</td><td>6:00 am – 9:00 pm</td></tr>`).join('');
+const isOpen = hr >= 6 && hr < 21;
+const on = $('#openNow');
+on.textContent = isOpen ? 'Open now · till 9 pm' : 'Closed now · opens 6 am';
+on.classList.toggle('shut', !isOpen);
+
+/* trial request -> WhatsApp */
+$('#jSess').innerHTML = ['Boxing','HIIT','Functional training','Lean workout','Zumba / dance','Yoga & stretching','Not sure yet, guide me'].map(s=>`<option>${s}</option>`).join('');
+const slots = []; for(let h=6; h<21; h++){ const hh = h>12?h-12:h; slots.push(`${hh}:00 ${h>=12?'pm':'am'}`); }
+$('#jTime').innerHTML = slots.map(s=>`<option${s==='6:00 pm'?' selected':''}>${s}</option>`).join('');
+const pad = n => String(n).padStart(2,'0');
+$('#jDate').value = `${ist.getFullYear()}-${pad(ist.getMonth()+1)}-${pad(ist.getDate())}`;
+$('#jDate').min = $('#jDate').value;
+$('#joinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = `Hi Root Fit, I'm ${$('#jName').value.trim()}. I'd like to try a ${$('#jSess').value} session on ${$('#jDate').value} around ${$('#jTime').value}. Is that possible?`;
+  const a = document.createElement('a'); a.href = 'https://wa.me/919059098180?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  $('#ok').textContent = 'WhatsApp should open with your request. If it doesn’t, call 090590 98180.';
+});
+
+/* reveals */
+const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* count-up on the scores */
+const countIO = new IntersectionObserver(es => es.forEach(en => {
+  if(!en.isIntersecting) return; countIO.unobserve(en.target);
+  if(reduce) return; const el = en.target, t0 = performance.now();
+  const tick = t => { const p = Math.min(1,(t-t0)/1400); el.textContent = (4.9*(1-Math.pow(1-p,3))).toFixed(1); if(p<1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}), {threshold:.5});
+countIO.observe($('#bigScore')); countIO.observe($('#heroScore'));
+
+/* lift indicator climbs to the 4th floor */
+const lift = $('#lift');
+if(reduce){ lift.textContent = '4'; } else { [2,3,4].forEach((f,i)=>setTimeout(()=>lift.textContent=f, 700 + i*550)); }
+
+/* 40/20 interval timer */
+const C = 282.74, arc = $('#arc'), timer = $('#timer'), secsEl = $('#secs'), phase = $('#phase'), roundEl = $('#round');
+const WORK = 40, REST = 20, CYCLE = WORK + REST;
+let t0 = performance.now(), visible = true;
+new IntersectionObserver(es => visible = es[0].isIntersecting).observe(timer);
+const frame = now => {
+  if(visible){
+    const e = ((now - t0)/1000) % (CYCLE*8);
+    const inCycle = e % CYCLE, work = inCycle < WORK;
+    const left = work ? WORK - inCycle : CYCLE - inCycle, len = work ? WORK : REST;
+    arc.setAttribute('stroke-dashoffset', (C*(1 - left/len)).toFixed(2));
+    secsEl.textContent = Math.ceil(left);
+    phase.textContent = work ? 'Work' : 'Rest';
+    timer.classList.toggle('rest', !work);
+    roundEl.textContent = Math.floor(e/CYCLE) + 1;
+  }
+  requestAnimationFrame(frame);
+};
+if(!reduce) requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
