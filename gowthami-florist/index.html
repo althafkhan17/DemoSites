@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gowthami Florist · Concept</title>
+<meta name="description" content="Concept website for Gowthami Florist, a flower shop in HSR Layout, Bengaluru. Hand bouquets, arrangements and decorative baskets, open 24 hours, since 2009. Design demo, not the shop's official site.">
+<meta name="theme-color" content="#24412f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a 24-hour neighbourhood florist in HSR Layout, trusted for last-minute deliveries
+   IDEA build your own bouquet stem by stem, priced from the shop's own per-stem list
+   COLOUR blush, sage, deep forest green
+   TYPE Cormorant Garamond + Manrope */
+:root{--bl:#fbf1ee;--bl2:#f6e2dc;--bl3:#efd0c7;--ro:#c9566f;--ro2:#de7088;--sa:#a9bba2;--sa2:#dfe7d9;--fo:#24412f;--fo2:#335a42;--ink:#1f2a22;--soft:#5f6b62;--line:rgba(31,42,34,.14)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bl);color:var(--ink);font:17px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:.98;margin:0;letter-spacing:-.01em;color:var(--fo)}
+h2{font-size:clamp(40px,5.6vw,70px)}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--ro)}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(60px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ro);margin-bottom:14px;display:block}
+.lede{color:var(--soft);max-width:58ch;margin-top:16px}
+.ribbon{background:var(--fo);color:#e9f0e4;font-size:13px;font-weight:600;text-align:center;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.ribbon .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fd19b;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 rgba(127,209,155,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(127,209,155,0)}100%{box-shadow:0 0 0 0 rgba(127,209,155,0)}}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bl) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px "Cormorant Garamond",serif;text-decoration:none;color:var(--fo);line-height:1}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font:600 10px "Manrope",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:3px}
+.navlinks{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:600}
+.navlinks a{text-decoration:none;opacity:.7}
+.navlinks a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:15px;text-decoration:none;background:#fff;color:var(--ink);cursor:pointer;transition:transform .2s,background .2s,border-color .2s;font-family:inherit}
+.btn:hover{transform:translateY(-1px);border-color:var(--ro)}
+.btn.solid{background:var(--fo);border-color:var(--fo);color:#fff}
+.btn.solid:hover{background:var(--fo2);border-color:var(--fo2)}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.btn svg{width:18px;height:18px}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:820px){.navlinks{display:none}nav .btn{margin-left:auto}}
+
+/* falling petals */
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petals i{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;opacity:.75;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--sway,40px),55vh) rotate(180deg)}100%{transform:translate(0,calc(100vh + 60px)) rotate(var(--r,360deg))}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(64px,9.6vw,132px)}
+.hero .since{display:inline-block;font:italic 500 22px "Cormorant Garamond",serif;color:var(--soft);margin-bottom:10px}
+.hero .sub{font-size:clamp(18px,1.6vw,21px);color:var(--soft);margin-top:20px;max-width:34ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.facts span{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--soft)}
+.facts b{color:var(--fo)}
+.hero .photo{position:relative}
+.hero .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 26px 26px;box-shadow:0 30px 60px -30px rgba(36,65,47,.45)}
+.hero .tag{position:absolute;left:-18px;bottom:34px;background:var(--fo);color:#fff;border-radius:18px;padding:14px 18px;font-size:14px;max-width:220px;box-shadow:0 18px 36px -18px rgba(0,0,0,.4)}
+.hero .tag b{display:block;font:700 26px "Cormorant Garamond",serif;line-height:1.1}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero .photo{order:-1;max-width:460px}.hero .tag{left:12px}}
+
+/* counters */
+.counters{background:var(--fo);color:#eef3ea}
+.counters .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.counters b{display:block;font:700 clamp(44px,5vw,64px) "Cormorant Garamond",serif;line-height:1;color:#fff}
+.counters span{font-size:14px;opacity:.8}
+@media(max-width:700px){.counters .wrap{grid-template-columns:repeat(2,1fr);row-gap:34px}}
+
+/* what they make */
+.make{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.make article{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.make img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.make article:hover img{transform:scale(1.04)}
+.make .ph{overflow:hidden}
+.make .body{padding:22px 22px 26px}
+.make h3{font-size:30px}
+.make p{color:var(--soft);margin-top:8px;font-size:16px}
+@media(max-width:860px){.make{grid-template-columns:1fr}}
+
+/* prices */
+.prices{background:var(--sa2)}
+.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:40px}
+.plist div{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px dashed rgba(36,65,47,.3)}
+.plist .n{font:600 24px "Cormorant Garamond",serif;color:var(--fo)}
+.plist .dots{flex:1;border-bottom:1px dotted rgba(36,65,47,.35);transform:translateY(-5px)}
+.plist .p{font-weight:700;color:var(--ro);white-space:nowrap}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+@media(max-width:700px){.plist{grid-template-columns:1fr}}
+
+/* builder */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:44px;align-items:start}
+.stems{display:grid;gap:10px}
+.stem{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px 10px 14px}
+.stem .sw{width:22px;height:22px;border-radius:50%}
+.stem .nm{font-weight:600;line-height:1.25}
+.stem .nm small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bl);font-size:20px;line-height:1;cursor:pointer;color:var(--fo)}
+.qty button:hover{border-color:var(--ro)}
+.qty output{min-width:24px;text-align:center;font-weight:700}
+.preview{position:sticky;top:90px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;display:grid;gap:16px}
+.preview svg{width:100%;height:auto;background:radial-gradient(circle at 50% 40%,var(--bl2),#fff 70%);border-radius:20px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sum b{font:700 34px "Cormorant Garamond",serif;color:var(--fo)}
+.sum span{color:var(--soft);font-size:14px}
+.field{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.field input,.field select,.field textarea{font:inherit;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--bl);width:100%}
+.field textarea{resize:vertical;min-height:70px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wraps{display:flex;gap:8px;flex-wrap:wrap}
+.wraps label{cursor:pointer}
+.wraps input{position:absolute;opacity:0}
+.wraps span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;color:var(--ink);background:#fff}
+.wraps span i{width:14px;height:14px;border-radius:50%}
+.wraps input:checked+span{border-color:var(--fo);box-shadow:0 0 0 2px var(--fo) inset}
+.wraps input:focus-visible+span{outline:2px solid var(--ro);outline-offset:2px}
+.empty{color:var(--soft);font-size:14px;text-align:center}
+@media(max-width:900px){.builder{grid-template-columns:1fr}.preview{position:static}}
+
+/* why */
+.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.why .photo img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:26px}
+.points{display:grid;gap:18px;margin-top:30px}
+.points div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.points svg{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--bl2);color:var(--ro)}
+.points b{display:block;font:700 24px "Cormorant Garamond",serif;color:var(--fo);line-height:1.1}
+.points p{color:var(--soft);font-size:16px;margin-top:4px}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:170px;gap:14px;margin-top:40px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.gal .a{grid-column:span 3;grid-row:span 2}.gal .b{grid-column:span 3}.gal .c{grid-column:span 3}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gal .a{grid-column:span 2}.gal .b,.gal .c{grid-column:span 1}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+.info{display:grid;gap:18px;margin-top:28px}
+.info small{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ro)}
+.info a{text-decoration:none;font-weight:600}
+.visit .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.map{border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--sa2)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);background:var(--bl2);color:var(--soft);font-size:14px;padding:40px max(5vw,16px) calc(110px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;gap:10px}
+footer b{color:var(--fo)}
+.credits{font-size:13px}
+.credits a{color:var(--ro)}
+@media(min-width:821px){footer{padding-bottom:40px}}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bl) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.dock .btn{flex:1}
+@media(max-width:820px){.dock{display:flex}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.petals{display:none}.ribbon .dot{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><span class="dot" aria-hidden="true"></span>Open 24 hours in HSR Layout · Fresh flowers, delivered on time, even at the last minute</div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Gowthami Florist, home">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 31V17" stroke="#24412f" stroke-width="2" stroke-linecap="round"/><path d="M17 24c-4-1-6-4-6-7 3 0 6 2 6 7zM17 22c3-1 5-3 5-6-3 0-5 2-5 6z" fill="#a9bba2"/><g fill="#c9566f"><ellipse cx="17" cy="8" rx="3.4" ry="5"/><ellipse cx="17" cy="8" rx="3.4" ry="5" transform="rotate(72 17 12)"/><ellipse cx="17" cy="8" rx="3.4" ry="5" transform="rotate(144 17 12)"/><ellipse cx="17" cy="8" rx="3.4" ry="5" transform="rotate(216 17 12)"/><ellipse cx="17" cy="8" rx="3.4" ry="5" transform="rotate(288 17 12)"/></g><circle cx="17" cy="12" r="2.6" fill="#f6e2dc"/></svg>
+    <span>Gowthami Florist<small>HSR Layout · Bengaluru</small></span>
+  </a>
+  <div class="navlinks"><a href="#flowers">Flowers</a><a href="#prices">Prices</a><a href="#build">Build a bouquet</a><a href="#visit">Visit</a></div>
+  <a class="btn solid" href="tel:+919535162222">Call</a>
+</div></nav>
+
+<section class="band" id="top">
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <div class="copy">
+      <span class="since">HSR Layout, Bengaluru · since 2009</span>
+      <h1>Gowthami <em>Florist</em></h1>
+      <p class="sub">Hand bouquets, arrangements and flower baskets, made fresh and delivered on time, any hour of the day or night.</p>
+      <div class="actions">
+        <a class="btn wa" href="https://wa.me/919535162222?text=Hi%20Gowthami%20Florist%2C%20I%27d%20like%20to%20order%20flowers." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Order on WhatsApp</a>
+        <a class="btn" href="#build">Build your bouquet</a>
+      </div>
+      <div class="facts">
+        <span>One of Bengaluru's <b>top 3</b> flower shops on ThreeBestRated</span>
+        <span><b>4.8</b> score</span>
+        <span>Inspection <b>116/120</b></span>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="https://images.unsplash.com/photo-1623406795110-99f1c4325084?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="A bouquet of pink and white flowers resting on lace (stock photo)" fetchpriority="high">
+      <div class="tag"><b>Open 24 hours</b>Call or message any time for a same-day bouquet.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band counters" aria-label="Gowthami Florist in numbers">
+  <div class="wrap">
+    <div><b data-count="2009" data-plain>2009</b><span>Making bouquets since</span></div>
+    <div><b data-count="24">24</b><span>Hours open, every day</span></div>
+    <div><b data-count="116">116</b><span>Out of 120 on ThreeBestRated's inspection</span></div>
+    <div><b data-count="4.8" data-dec>4.8</b><span>ThreeBestRated score</span></div>
+  </div>
+</section>
+
+<section class="band" id="flowers"><div class="wrap">
+  <span class="eyebrow reveal">What they make</span>
+  <h2 class="reveal">Flowers for every <em>reason</em></h2>
+  <p class="lede reveal">Birthdays, anniversaries, apologies, hospital visits, house-warmings and the gift you remembered at 11 PM. Tell the shop the occasion and the budget, and they'll put it together.</p>
+  <div class="make">
+    <article class="reveal"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1680563094046-5d846e2c59d1?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Pink roses wrapped in pink paper (stock photo)"></div><div class="body"><h3>Hand bouquets</h3><p>Roses, gerberas, carnations and lilies, wrapped and tied by hand. Pick the flowers yourself or leave it to the florist.</p></div></article>
+    <article class="reveal"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1589100534833-475e31a17b4e?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Red gerbera daisies and roses in an arrangement (stock photo)"></div><div class="body"><h3>Arrangements</h3><p>Fuller pieces for a table, a stage or a reception desk, made to suit the colours of the day.</p></div></article>
+    <article class="reveal"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1469317835793-6d02c2392778?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Mixed flowers in a wicker basket (stock photo)"></div><div class="body"><h3>Decorative baskets</h3><p>Flower baskets that stand on their own as a gift, for weddings, poojas, openings and celebrations.</p></div></article>
+  </div>
+</div></section>
+
+<section class="band prices" id="prices"><div class="wrap">
+  <span class="eyebrow reveal">Per-stem prices</span>
+  <h2 class="reveal">Honest prices, <em>stem by stem</em></h2>
+  <p class="lede reveal">The shop's listed price for each flower, so you can plan a bouquet to your budget before you call.</p>
+  <div class="plist reveal" id="plist"></div>
+  <p class="note">Prices in rupees per stem, from the shop's public listing. Final price, wrapping and delivery are confirmed by the shop when you order.</p>
+</div></section>
+
+<section class="band" id="build"><div class="wrap">
+  <span class="eyebrow reveal">Bouquet builder</span>
+  <h2 class="reveal">Build your <em>bouquet</em></h2>
+  <p class="lede reveal">Add stems and watch your bouquet come together. When it looks right, send it to the shop on WhatsApp with the date and your card message.</p>
+  <div class="builder">
+    <div class="stems" id="stems"></div>
+    <div class="preview">
+      <svg id="bq" viewBox="0 0 400 380" role="img" aria-label="Preview of your bouquet"></svg>
+      <p class="empty" id="empty">Add a few stems to start your bouquet.</p>
+      <div class="sum"><div><span>Flowers estimate</span><br><b id="est">₹0</b></div><span id="count">0 stems</span></div>
+      <div class="field">Wrapping colour
+        <div class="wraps" id="wraps">
+          <label><input type="radio" name="wrap" value="Blush pink" checked><span><i style="background:#f3c9c9"></i>Blush</span></label>
+          <label><input type="radio" name="wrap" value="Kraft brown"><span><i style="background:#c9a27a"></i>Kraft</span></label>
+          <label><input type="radio" name="wrap" value="Sage green"><span><i style="background:#a9bba2"></i>Sage</span></label>
+          <label><input type="radio" name="wrap" value="Ivory white"><span><i style="background:#f5f0e6;border:1px solid #ccc"></i>Ivory</span></label>
+        </div>
+      </div>
+      <div class="row2">
+        <label class="field">Delivery date<input type="date" id="date"></label>
+        <label class="field">Time<select id="time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Midnight surprise</option></select></label>
+      </div>
+      <label class="field">Area or address<input id="area" placeholder="e.g. HSR Sector 2, Koramangala"></label>
+      <label class="field">Card message<textarea id="msg" maxlength="160" placeholder="Happy birthday, Amma!"></textarea></label>
+      <button class="btn wa" id="send" type="button">Send to Gowthami Florist on WhatsApp</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--bl2)"><div class="wrap why">
+  <div class="photo reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1685613858397-64f79a0f3603?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Red roses, pink lilies and white daisies at a flower market (stock photo)"></div>
+  <div>
+    <span class="eyebrow reveal">Why people come back</span>
+    <h2 class="reveal">What customers <em>mention</em></h2>
+    <div class="points">
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>On time, even last minute</b><p>Reviews on ThreeBestRated keep coming back to fresh flowers delivered on time, including orders placed at the last minute.</p></div></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg><div><b>Attention to detail</b><p>Customers mention how carefully each bouquet is put together.</p></div></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 5h10M7 9h10M9 5c3 0 5 2 5 4s-2 4-5 4H7l7 7"/></svg><div><b>Fair prices</b><p>People say the prices are reasonable, and the per-stem list above keeps it simple.</p></div></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><div><b>Updates along the way</b><p>Customers like being kept in the loop until the flowers arrive.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="eyebrow reveal">Fresh every day</span>
+  <h2 class="reveal">A little <em>colour</em></h2>
+  <div class="gal reveal">
+    <img class="a" loading="lazy" src="https://images.unsplash.com/photo-1557925923-6885735abfb1?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="White and beige rose bouquet (stock photo)">
+    <img class="b" loading="lazy" src="https://images.unsplash.com/photo-1589100534833-475e31a17b4e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Red gerbera and rose bouquet (stock photo)">
+    <img class="c" loading="lazy" src="https://images.unsplash.com/photo-1680563094046-5d846e2c59d1?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Wrapped pink roses (stock photo)">
+  </div>
+</div></section>
+
+<section class="band" id="visit" style="background:var(--sa2)"><div class="wrap visit">
+  <div>
+    <span class="eyebrow">Visit or call</span>
+    <h2>Find the <em>shop</em></h2>
+    <div class="info">
+      <div><small>Address</small>Foodays Circle #647, next to Samsung and Mobicom, 27th Main Rd, Sector 1, 13th Cross, HSR Layout, Bengaluru 560102</div>
+      <div><small>Hours</small>Open 24 hours, every day</div>
+      <div><small>Phone</small><a href="tel:+919535162222">+91 95351 62222</a> · <a href="tel:+919980992276">+91 99809 92276</a></div>
+      <div><small>Email</small><a href="mailto:gowthamiflorist@gmail.com">gowthamiflorist@gmail.com</a></div>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=27th%20Main%20Rd%2C%20Sector%201%2C%20HSR%20Layout%2C%20Bengaluru%20560102" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn" href="tel:+919535162222">Call</a>
+    </div>
+  </div>
+  <div class="map"><iframe title="Map to Gowthami Florist" loading="lazy" src="https://maps.google.com/maps?q=27th%20Main%20Rd%2C%20Sector%201%2C%20HSR%20Layout%2C%20Bengaluru%20560102&amp;z=16&amp;output=embed"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>Gowthami Florist</b> · HSR Layout, Bengaluru · +91 95351 62222</span>
+  <span>Concept design by Althaf. Not affiliated with or endorsed by the shop.</span>
+  <p class="credits">Photo credits (Unsplash, free to use): <a href="https://unsplash.com/photos/Zk453U_xIuA">Olga Shashkina</a> (pink and white bouquet), <a href="https://unsplash.com/photos/3h5kKCsa9us">Amelia Cui</a> (wrapped pink roses), <a href="https://unsplash.com/photos/ckyGhu5efWU">Hugo Kruip</a> (gerbera and rose bouquet), <a href="https://unsplash.com/photos/KQ6sO8m1ZDE">Annie Spratt</a> (flower basket), <a href="https://unsplash.com/photos/0tSdTCEadTE">Salah Darwish</a> (flower market), <a href="https://unsplash.com/photos/WCkWGoHHNOM">Alina Karpenko</a> (white and beige roses).</p>
+</div></footer>
+
+<div class="dock"><a class="btn solid" href="tel:+919535162222">Call</a><a class="btn wa" href="https://wa.me/919535162222?text=Hi%20Gowthami%20Florist%2C%20I%27d%20like%20to%20order%20flowers." target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+{
+const PHONE = '919535162222';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* flowers with per-stem prices (rupees, low and high) and drawing colours */
+const FLOWERS = [
+  {id:'rose',      name:'Rose',          lo:30,  hi:60,  col:'#c9364f', kind:'rose'},
+  {id:'gerbera',   name:'Gerbera',       lo:30,  hi:30,  col:'#f28a3c', kind:'daisy'},
+  {id:'carnation', name:'Carnation',     lo:40,  hi:40,  col:'#ef8fb0', kind:'ruffle'},
+  {id:'tuberose',  name:'Tuberose',      lo:50,  hi:50,  col:'#fbf7ee', kind:'spike'},
+  {id:'asiatic',   name:'Asiatic lily',  lo:100, hi:100, col:'#f6b93b', kind:'lily'},
+  {id:'oriental',  name:'Oriental lily', lo:200, hi:250, col:'#f1a7c0', kind:'lily'},
+  {id:'lavender',  name:'Sea lavender',  lo:200, hi:300, col:'#a68bd6', kind:'mist'},
+  {id:'hydrangea', name:'Hydrangea',     lo:450, hi:800, col:'#8fb3e0', kind:'cluster'}
+];
+const rupees = (lo, hi) => lo === hi ? `₹${lo}` : `₹${lo}–${hi}`;
+const qty = Object.fromEntries(FLOWERS.map(f => [f.id, 0]));
+
+/* price list */
+document.getElementById('plist').innerHTML = FLOWERS.map(f =>
+  `<div><span class="n">${f.name}</span><span class="dots"></span><span class="p">${rupees(f.lo, f.hi)}</span></div>`).join('');
+
+/* builder rows */
+const stemsEl = document.getElementById('stems');
+stemsEl.innerHTML = FLOWERS.map(f => `
+  <div class="stem">
+    <span class="sw" style="background:${f.col};${f.id==='tuberose'?'border:1px solid #ccc':''}"></span>
+    <span class="nm">${f.name}<small>${rupees(f.lo, f.hi)} a stem</small></span>
+    <span class="qty"><button type="button" data-id="${f.id}" data-d="-1" aria-label="Remove one ${f.name}">−</button><output id="q-${f.id}">0</output><button type="button" data-id="${f.id}" data-d="1" aria-label="Add one ${f.name}">+</button></span>
+  </div>`).join('');
+stemsEl.addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  const id = b.dataset.id;
+  qty[id] = Math.max(0, Math.min(30, qty[id] + Number(b.dataset.d)));
+  document.getElementById('q-' + id).value = qty[id];
+  draw();
+});
+
+const wrapCols = {'Blush pink':'#f3c9c9','Kraft brown':'#c9a27a','Sage green':'#a9bba2','Ivory white':'#f5f0e6'};
+const wrapVal = () => document.querySelector('input[name=wrap]:checked').value;
+document.getElementById('wraps').addEventListener('change', draw);
+
+/* draw one flower head */
+function head(f, x, y, s) {
+  const c = f.col, st = 'stroke="rgba(0,0,0,.12)" stroke-width="1"';
+  switch (f.kind) {
+    case 'rose': return `<g transform="translate(${x} ${y}) scale(${s})"><circle r="14" fill="${c}" ${st}/><path d="M-8 0a8 8 0 0116 0M-5 -3a5 5 0 0110 0M-3 3a4 4 0 006 0" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.6"/></g>`;
+    case 'daisy': { let p=''; for (let i=0;i<12;i++) p+=`<ellipse rx="4" ry="12" cy="-11" fill="${c}" transform="rotate(${i*30})"/>`; return `<g transform="translate(${x} ${y}) scale(${s})">${p}<circle r="6" fill="#5b3a1e"/></g>`; }
+    case 'ruffle': { let p=''; for (let i=0;i<8;i++) p+=`<circle r="7" cx="0" cy="-7" fill="${c}" transform="rotate(${i*45})" ${st}/>`; return `<g transform="translate(${x} ${y}) scale(${s})">${p}<circle r="6" fill="${c}"/></g>`; }
+    case 'spike': { let p=''; for (let i=0;i<5;i++) p+=`<ellipse cx="${i%2?4:-4}" cy="${-i*9}" rx="5" ry="6" fill="${c}" ${st}/>`; return `<g transform="translate(${x} ${y}) scale(${s})">${p}</g>`; }
+    case 'lily': { let p=''; for (let i=0;i<6;i++) p+=`<path d="M0 0C-6 -8 -4 -18 0 -22C4 -18 6 -8 0 0z" fill="${c}" transform="rotate(${i*60})" ${st}/>`; return `<g transform="translate(${x} ${y}) scale(${s})">${p}<circle r="3" fill="#7a3b1e"/></g>`; }
+    case 'mist': { let p=''; for (let i=0;i<14;i++){const a=i*2.4,r=4+i*.9;p+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="2.6" fill="${c}"/>`;} return `<g transform="translate(${x} ${y}) scale(${s})">${p}</g>`; }
+    case 'cluster': { let p=''; for (let i=0;i<11;i++){const a=i*0.62,r=i?12+(i%3)*3:0;p+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="7" fill="${c}" ${st}/>`;} return `<g transform="translate(${x} ${y}) scale(${s})">${p}</g>`; }
+  }
+}
+
+/* place stems in a fan above the wrap, biggest flowers in the middle */
+function draw() {
+  const list = [];
+  FLOWERS.forEach(f => { for (let i=0;i<qty[f.id];i++) list.push(f); });
+  const n = list.length;
+  const order = [...list].sort((a,b) => b.lo - a.lo);
+  const placed = [];
+  const cx = 200, base = 300;
+  order.slice(0, 36).forEach((f, i) => {   /* draw up to 36 heads, the estimate counts every stem */
+    const ring = Math.floor(Math.sqrt(i));               /* 1,3,5,... per ring */
+    const inRing = i - ring*ring, perRing = 2*ring + 1;
+    const ang = perRing === 1 ? 0 : (-0.9 + 1.8 * inRing/(perRing-1)) * Math.min(1, 0.45 + ring*0.2);
+    const len = 130 + ring*24 - Math.abs(ang)*30;
+    placed.push({f, x: cx + Math.sin(ang)*len*0.95, y: base - Math.cos(ang)*len, ang});
+  });
+  const wc = wrapCols[wrapVal()];
+  let stems = '', heads = '';
+  placed.forEach(p => { stems += `<path d="M${cx} ${base+30}Q${cx} ${base-40} ${p.x.toFixed(1)} ${p.y.toFixed(1)}" stroke="#4f7a52" stroke-width="2.4" fill="none"/>`; });
+  const leaves = n ? `<path d="M175 250c-30-10-50-40-48-60 25 6 42 30 48 60zM225 250c30-10 50-40 48-60-25 6-42 30-48 60z" fill="#6f9a6a"/>` : '';
+  [...placed].reverse().forEach(p => { heads += head(p.f, p.x, p.y, p.f.kind === 'cluster' ? 1.25 : 1.05); });
+  const wrap = `<path d="M130 245L200 360L270 245Q200 270 130 245z" fill="${wc}" stroke="rgba(0,0,0,.15)"/><path d="M130 245L200 360L160 250z" fill="rgba(0,0,0,.06)"/><path d="M182 318q18 10 36 0l-4 14q-14 6-28 0z" fill="#c9566f"/>`;
+  document.getElementById('bq').innerHTML = n ? `${stems}${leaves}${heads}${wrap}` : `<g opacity=".35">${wrap}</g>`;
+
+  const lo = list.reduce((s,f) => s + f.lo, 0), hi = list.reduce((s,f) => s + f.hi, 0);
+  document.getElementById('est').textContent = n ? rupees(lo, hi) : '₹0';
+  document.getElementById('count').textContent = `${n} stem${n===1?'':'s'}`;
+  document.getElementById('empty').hidden = n > 0;
+}
+
+/* default date: today in Bengaluru */
+const today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Kolkata'}).format(new Date());
+const dateEl = document.getElementById('date');
+dateEl.min = today; dateEl.value = today;
+
+function message() {
+  const lines = FLOWERS.filter(f => qty[f.id]).map(f => `- ${qty[f.id]} × ${f.name} (${rupees(f.lo, f.hi)} each)`);
+  const list = FLOWERS.flatMap(f => Array(qty[f.id]).fill(f));
+  const lo = list.reduce((s,f) => s + f.lo, 0), hi = list.reduce((s,f) => s + f.hi, 0);
+  const d = dateEl.value ? new Date(dateEl.value + 'T00:00').toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'}) : 'Not set';
+  const out = ['Hi Gowthami Florist, I\'d like to order a bouquet.', ''];
+  if (lines.length) { out.push('Flowers:', ...lines, `Estimate for flowers: ${rupees(lo, hi)}`); }
+  else out.push('Flowers: please suggest a bouquet for me.');
+  out.push(`Wrapping: ${wrapVal()}`, `Delivery: ${d}, ${document.getElementById('time').value}`);
+  const area = document.getElementById('area').value.trim(); if (area) out.push(`Area: ${area}`);
+  const msg = document.getElementById('msg').value.trim(); if (msg) out.push(`Card message: "${msg}"`);
+  out.push('', 'Please confirm the final price and delivery. Thank you!');
+  return out.join('\n');
+}
+document.getElementById('send').addEventListener('click', () => {
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
+});
+
+/* falling petals */
+if (!reduce) {
+  const box = document.getElementById('petals');
+  const cols = ['#f3c9c9','#e8a3b0','#f6e2dc','#c9566f','#dfe7d9'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random()*100 + '%';
+    p.style.background = cols[i % cols.length];
+    p.style.animationDuration = (9 + Math.random()*9) + 's';
+    p.style.animationDelay = (-Math.random()*16) + 's';
+    p.style.setProperty('--sway', (Math.random()*80 - 40) + 'px');
+    p.style.setProperty('--r', (Math.random()*540 + 180) + 'deg');
+    p.style.transform = `scale(${0.6 + Math.random()*0.7})`;
+    box.appendChild(p);
+  }
+}
+
+/* counters */
+const counters = document.querySelectorAll('[data-count]');
+const runCount = el => {
+  const end = Number(el.dataset.count), dec = 'dec' in el.dataset, from = 'plain' in el.dataset ? end - 40 : 0;
+  if (reduce) { el.textContent = dec ? end.toFixed(1) : end; return; }
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0)/1400), v = from + (end - from)*(1 - Math.pow(1-k, 3));
+    el.textContent = dec ? v.toFixed(1) : Math.round(v); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  if (e.target.dataset.count) runCount(e.target); else e.target.classList.add('in');
+  io.unobserve(e.target);
+}), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+counters.forEach(el => io.observe(el));
+
+draw();
+}
+</script>
+</body>
+</html>
