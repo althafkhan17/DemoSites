@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>MB Stories Guntur · Concept</title>
+<meta name="description" content="Concept website for MB Stories Guntur, a wedding and family photography and cinematography team in Brindavan Gardens, Guntur, since 2009. Design demo, not the studio's official site.">
+<meta name="theme-color" content="#0f0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE a Guntur wedding and family photo + film team, since 2009
+   IDEA the site looks through their camera: shutter opens, viewfinder over the hero, film strip gallery
+   COLOUR night black, ivory, old gold
+   TYPE Cormorant Garamond (cinematic serif) + Manrope, mono for camera readouts */
+:root{--bk:#0f0d0b;--bk2:#17140f;--bk3:#211c15;--iv:#f6efe2;--iv2:#d9cfbd;--mut:#a39780;--gd:#c9a45c;--gd2:#e2c27f;--line:rgba(246,239,226,.14)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bk);color:var(--iv);font:17px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:.98;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(42px,6vw,76px)}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--gd2)}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.eyebrow{font:500 12px "JetBrains Mono",monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--gd);margin-bottom:16px;display:block}
+.lede{color:var(--iv2);max-width:58ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;background:transparent;color:var(--iv);font-family:inherit;transition:transform .15s,background .2s,border-color .2s,color .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--gd)}
+.btn.gold{background:var(--gd);border-color:var(--gd);color:#1a140a}
+.btn.gold:hover{background:var(--gd2);border-color:var(--gd2)}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.btn svg{width:18px;height:18px}
+
+/* shutter intro */
+.shutter{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center}
+.shutter .iris{position:absolute;left:50%;top:50%;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%) rotate(0deg);box-shadow:0 0 0 200vmax #070605;outline:1px solid rgba(201,164,92,.5);transition:width 1.1s cubic-bezier(.7,0,.2,1),height 1.1s cubic-bezier(.7,0,.2,1),transform 1.1s}
+.shutter.open .iris{width:260vmax;height:260vmax;transform:translate(-50%,-50%) rotate(60deg)}
+.shutter .ring{position:relative;z-index:2;width:120px;height:120px;border:1px solid rgba(201,164,92,.6);border-radius:50%;display:grid;place-items:center;font:500 11px "JetBrains Mono",monospace;letter-spacing:.3em;color:var(--gd);transition:opacity .5s}
+.shutter.open .ring{opacity:0}
+.shutter.gone{display:none}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px max(5vw,16px);padding-top:calc(14px + env(safe-area-inset-top,0px));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(15,13,11,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.logo b{display:block;font:600 24px/1 "Cormorant Garamond",serif;letter-spacing:.02em}
+.logo small{display:block;font:500 10px "JetBrains Mono",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--gd);margin-top:3px}
+.navlinks{display:flex;gap:24px;margin-left:auto;font-size:14px;font-weight:600}
+.navlinks a{text-decoration:none;opacity:.75}
+.navlinks a:hover{opacity:1;color:var(--gd2)}
+nav .btn{min-height:40px;padding:0 18px}
+@media(max-width:860px){.navlinks{display:none}nav .btn{margin-left:auto}}
+
+/* hero with viewfinder */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:120px max(5vw,16px) clamp(48px,7vw,90px)}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1.6s ease}
+.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,11,.55) 0,rgba(15,13,11,.1) 35%,rgba(15,13,11,.35) 60%,rgba(15,13,11,.95) 100%);pointer-events:none}
+.vf{position:absolute;inset:clamp(70px,9vw,96px) clamp(14px,4vw,48px) clamp(14px,3vw,34px);z-index:2;pointer-events:none;font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:rgba(246,239,226,.85)}
+.vf .c{position:absolute;width:34px;height:34px;border:2px solid rgba(246,239,226,.8)}
+.vf .tl{left:0;top:0;border-right:0;border-bottom:0}.vf .tr{right:0;top:0;border-left:0;border-bottom:0}
+.vf .bl{left:0;bottom:0;border-right:0;border-top:0}.vf .br{right:0;bottom:0;border-left:0;border-top:0}
+.vf .thirds{position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(246,239,226,.12) 33.33%,transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(246,239,226,.12) 66.66%,transparent calc(66.66% + .5px)),linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(246,239,226,.12) 33.33%,transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(246,239,226,.12) 66.66%,transparent calc(66.66% + .5px))}
+.vf .rec{position:absolute;left:48px;top:10px;display:flex;align-items:center;gap:8px}
+.vf .rec i{width:10px;height:10px;border-radius:50%;background:#e0453a;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.vf .tc{position:absolute;right:48px;top:10px}
+.vf .focus{position:absolute;left:50%;top:42%;width:64px;height:44px;transform:translate(-50%,-50%);border:1.5px solid var(--gd2);animation:af 3s ease-in-out infinite}
+@keyframes af{0%,100%{transform:translate(-50%,-50%) scale(1)}12%{transform:translate(-50%,-50%) scale(1.18)}22%{transform:translate(-50%,-50%) scale(1)}}
+.vf .read{position:absolute;right:48px;bottom:10px;display:flex;gap:18px;opacity:.85}
+.vf .frame{position:absolute;left:48px;bottom:10px;opacity:.85}
+.hero .copy{position:relative;z-index:3;max-width:820px}
+.hero .since{font:italic 500 22px "Cormorant Garamond",serif;color:var(--gd2);display:block;margin-bottom:12px}
+.hero h1{font-size:clamp(64px,11vw,150px)}
+.hero p.sub{font-size:19px;color:var(--iv2);max-width:48ch;margin-top:20px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:var(--iv2)}
+.facts b{color:var(--gd2)}
+@media(max-width:700px){.vf .read,.vf .frame{display:none}.vf .rec{left:42px}.vf .tc{right:42px}.vf .focus{top:30%}}
+
+/* shoots */
+.shoots{background:var(--bk2)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.shoot{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:var(--bk3);isolation:isolate}
+.shoot img{width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .6s;filter:saturate(.9)}
+.shoot:hover img{transform:scale(1.06);filter:saturate(1.05)}
+.shoot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,9,7,.88));z-index:1}
+.shoot div{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
+.shoot .n{font:500 11px "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--gd)}
+.shoot h3{font-size:34px;margin-top:6px}
+.shoot p{font-size:14px;color:var(--iv2);margin-top:6px}
+.dest{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;border:1px solid var(--line);border-radius:6px;padding:20px 24px}
+.dest strong{font:600 26px "Cormorant Garamond",serif;color:var(--gd2)}
+.dest span{color:var(--iv2);font-size:15px;flex:1 1 320px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.shoot{aspect-ratio:4/3.6}}
+
+/* film strip */
+.strip-wrap{margin-top:44px;margin-inline:calc(-1 * max(5vw,16px));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--gd) transparent}
+.strip{display:flex;gap:0;width:max-content;background:#050403;padding:30px max(5vw,16px);position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle at 50% 50%,#2a241b 0 4.5px,transparent 5px) 0 0/26px 14px repeat-x}
+.strip::before{top:8px}.strip::after{bottom:8px}
+.strip button{all:unset;cursor:pointer;flex:none;width:clamp(220px,28vw,320px);aspect-ratio:3/2;margin-right:10px;position:relative;scroll-snap-align:start;background:var(--bk3);overflow:hidden}
+.strip button img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) saturate(.85);transition:filter .4s,transform .6s}
+.strip button:hover img,.strip button:focus-visible img{filter:none;transform:scale(1.04)}
+.strip button:focus-visible{outline:2px solid var(--gd2);outline-offset:-2px}
+.strip button span{position:absolute;left:8px;bottom:6px;font:500 10px "JetBrains Mono",monospace;letter-spacing:.14em;color:#e8c37a;text-shadow:0 1px 2px #000}
+.hint{font-size:13px;color:var(--mut);margin-top:14px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(5,4,3,.94);display:grid;grid-template-rows:1fr auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.lb figure{margin:0;display:grid;place-items:center;min-height:0}
+.lb img{max-width:min(1200px,100%);max-height:78vh;object-fit:contain;border:1px solid var(--line)}
+.lb .bar{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:14px;flex-wrap:wrap}
+.lb .cap{font-size:14px;color:var(--iv2);text-align:center;flex:1 1 100%}
+.lb .btn{min-height:44px}
+
+/* praise */
+.praise{background:linear-gradient(180deg,var(--bk) 0,var(--bk2) 100%)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.cols div{border-top:1px solid var(--gd);padding-top:20px}
+.cols h3{font-size:30px;color:var(--gd2)}
+.cols p{color:var(--iv2);margin-top:10px;font-size:15px}
+.src{font-size:13px;color:var(--mut);margin-top:28px;max-width:70ch}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+
+/* planner */
+.planner{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start;margin-top:44px}
+.slate{position:sticky;top:96px;background:var(--bk2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.slate .top{height:44px;background:repeating-linear-gradient(-45deg,#f6efe2 0 18px,#0f0d0b 18px 36px);transform-origin:0 100%;transition:transform .25s}
+.slate.clap .top{transform:rotate(-12deg)}
+.slate .body{padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em}
+.slate .body div small{display:block;color:var(--mut);font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:4px}
+.slate .body div b{display:block;font:600 22px/1.1 "Cormorant Garamond",serif;color:var(--iv);letter-spacing:0}
+.slate .body .wide{grid-column:1/-1}
+form.card{background:var(--bk2);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px);display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0}
+legend,.lab{font:500 11px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);margin-bottom:10px;display:block;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:15px;font-weight:500;transition:background .15s,border-color .15s,color .15s}
+.chips label:hover{border-color:var(--gd)}
+.chips input:checked+label{background:var(--gd);border-color:var(--gd);color:#1a140a}
+.chips input:focus-visible+label{outline:2px solid var(--gd2);outline-offset:2px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:16px;color:var(--iv);background:var(--bk);border:1px solid var(--line);border-radius:8px;padding:13px 14px;color-scheme:dark}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--gd);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.preview{background:var(--bk);border:1px dashed rgba(201,164,92,.45);border-radius:8px;padding:14px 16px;font-size:14px;white-space:pre-wrap;min-height:60px;color:var(--iv2)}
+.err{color:#f08a7e;font-size:14px;font-weight:700}
+@media(max-width:900px){.planner{grid-template-columns:1fr}.slate{position:static}}
+
+/* visit */
+.visit{background:var(--bk2)}
+.vgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.info{display:grid;gap:18px;margin-top:28px}
+.info small{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);margin-bottom:4px}
+.info a{text-decoration:none;border-bottom:1px solid var(--gd)}
+.vgrid .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.map{border-radius:8px;overflow:hidden;border:1px solid var(--line);min-height:380px;background:var(--bk3)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.3) contrast(1.05)}
+@media(max-width:820px){.vgrid{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:40px max(5vw,16px) calc(110px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;gap:10px}
+footer b{color:var(--iv)}
+.credits{font-size:13px}
+.credits a{color:var(--gd2)}
+@media(min-width:861px){footer{padding-bottom:40px}}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:none;gap:10px}
+.dock .btn{flex:1;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+@media(max-width:860px){.dock{display:flex}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.shutter{display:none}.slides img.on{animation:none}.vf .rec i,.vf .focus{animation:none}.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="shutter" id="shutter" aria-hidden="true"><div class="ring">MB · 2009</div></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="MB Stories Guntur, home">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#c9a45c" stroke-width="1.4"/><g fill="none" stroke="#e2c27f" stroke-width="1.3"><path d="M17 6.5l5.5 9.5"/><path d="M26.1 11.8l-5.5 9.5"/><path d="M26.1 22.2H15.1"/><path d="M17 27.5l-5.5-9.5"/><path d="M7.9 22.2l5.5-9.5"/><path d="M7.9 11.8h11"/></g></svg>
+    <span><b>MB Stories</b><small>Guntur</small></span>
+  </a>
+  <div class="navlinks"><a href="#shoots">Shoots</a><a href="#reel">Film strip</a><a href="#plan">Plan a shoot</a><a href="#visit">Studio</a></div>
+  <a class="btn gold" href="tel:+918688485868">Call</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="slides" id="slides"></div>
+  <div class="vf" aria-hidden="true">
+    <div class="thirds"></div>
+    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    <div class="rec"><i></i>REC</div>
+    <div class="tc" id="tc">00:00:00:00</div>
+    <div class="focus"></div>
+    <div class="frame" id="frameNo">SCENE 01 · TAKE 1</div>
+    <div class="read"><span>4K</span><span>f/1.8</span><span>1/250</span><span>ISO 400</span></div>
+  </div>
+  <div class="copy">
+    <span class="since">Brindavan Gardens, Guntur · since 2009</span>
+    <h1>MB <em>Stories</em></h1>
+    <p class="sub">Wedding, family and portrait photography and films, made by a team that keeps you comfortable and catches the moments you'll want to watch again.</p>
+    <div class="actions">
+      <a class="btn gold" href="#plan">Plan your shoot</a>
+      <a class="btn wa" href="https://wa.me/918688485868?text=Hi%20MB%20Stories%2C%20I%27d%20like%20to%20ask%20about%20a%20shoot." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>WhatsApp</a>
+    </div>
+    <div class="facts">
+      <span>Ranked <b>#2</b> of Guntur's top 3 photographers on ThreeBestRated</span>
+      <span><b>4.8</b> score</span>
+      <span>Inspection <b>116/120</b></span>
+    </div>
+  </div>
+</header>
+
+<section class="band shoots reveal" id="shoots"><div class="wrap">
+  <span class="eyebrow">What we shoot</span>
+  <h2>Every chapter, <em>on camera.</em></h2>
+  <p class="lede">Photos and films for the big days and the quiet ones, indoors or out, at budgets that work for you.</p>
+  <div class="grid" id="grid"></div>
+  <div class="dest">
+    <strong>Destination shoots</strong>
+    <span>MB Stories works as a destination photography and cinematography team, so they can travel with you to the venue or the backdrop you have in mind.</span>
+    <a class="btn" href="#plan">Ask about a date</a>
+  </div>
+</div></section>
+
+<section class="band reveal" id="reel"><div class="wrap">
+  <span class="eyebrow">The film strip</span>
+  <h2>Moments, <em>frame by frame.</em></h2>
+  <p class="lede">A taste of the looks they shoot: rituals, portraits, haldi colour and the small details in between.</p>
+  <div class="strip-wrap"><div class="strip" id="strip"></div></div>
+  <p class="hint">Scroll the strip and tap a frame to open it. Stock photos for this concept; the studio's own work is on their Instagram.</p>
+</div></section>
+
+<section class="band praise reveal"><div class="wrap">
+  <span class="eyebrow">What clients say</span>
+  <h2>Comfortable on set, <em>proud of the album.</em></h2>
+  <div class="cols">
+    <div><h3>The quality</h3><p>Reviewers call the photography excellent and the work quality high.</p></div>
+    <div><h3>The team</h3><p>A cooperative crew that makes people comfortable and offers useful suggestions during the shoot.</p></div>
+    <div><h3>The budget</h3><p>Pricing that reviewers say stayed within their budget, with good teamwork across all kinds of events.</p></div>
+  </div>
+  <p class="src">A summary of customer reviews shown on ThreeBestRated, where MB Stories Guntur is ranked #2 of the top 3 photographers in Guntur with a 4.8 score.</p>
+</div></section>
+
+<section class="band reveal" id="plan"><div class="wrap">
+  <span class="eyebrow">Shoot planner</span>
+  <h2>Plan it here, <em>send it in one message.</em></h2>
+  <p class="lede">Pick the shoot, the date and what you need. Your request opens in WhatsApp, ready to send, and the team replies with packages and availability.</p>
+  <div class="planner">
+    <div class="slate" id="slate" aria-live="polite">
+      <div class="top"></div>
+      <div class="body">
+        <div class="wide"><small>Production</small><b id="sProd">Wedding</b></div>
+        <div><small>Date</small><b id="sDate">To be set</b></div>
+        <div><small>Coverage</small><b id="sCov">Photo + Video</b></div>
+        <div><small>Location</small><b id="sLoc">Guntur</b></div>
+        <div><small>Length</small><b id="sLen">Full day</b></div>
+        <div class="wide"><small>Director</small><b id="sName">You</b></div>
+      </div>
+    </div>
+    <form class="card" id="planner" novalidate>
+      <fieldset><legend>Shoot</legend><div class="chips" id="type"></div></fieldset>
+      <fieldset><legend>Coverage</legend><div class="chips" id="cov"></div></fieldset>
+      <fieldset><legend>Length</legend><div class="chips" id="len"></div></fieldset>
+      <div class="two">
+        <div><label class="lab" for="date">Shoot date</label><input type="date" id="date"></div>
+        <div><label class="lab" for="loc">Venue or city</label><input type="text" id="loc" maxlength="60" placeholder="e.g. Guntur, Vijayawada, Araku"></div>
+      </div>
+      <div><label class="lab" for="name">Your name</label><input type="text" id="name" autocomplete="name" maxlength="60"></div>
+      <div><label class="lab" for="notes">Anything else</label><textarea id="notes" maxlength="400" placeholder="e.g. Muhurtham at 10:30, need a pre-wedding shoot the month before, drone if possible"></textarea></div>
+      <div><span class="lab">Your message</span><div class="preview" id="preview"></div></div>
+      <p class="err" id="err" hidden></p>
+      <button class="btn wa" type="submit">Send on WhatsApp</button>
+      <p class="hint">Nothing is sent until you press send in WhatsApp. Prices aren't listed publicly, so the team shares packages with you there.</p>
+    </form>
+  </div>
+</div></section>
+
+<section class="band visit reveal" id="visit"><div class="wrap vgrid">
+  <div>
+    <span class="eyebrow">The studio</span>
+    <h2>Brindavan <em>Gardens.</em></h2>
+    <div class="info">
+      <div><small>Address</small>Balaji Street, 6th Line, opposite Capital Hotel, Brindavan Gardens, Guntur, Andhra Pradesh 522006</div>
+      <div><small>Hours</small>Open 24 hours</div>
+      <div><small>Phone</small><a href="tel:+918688485868">+91 86884 85868</a></div>
+      <div><small>Instagram</small><a href="https://www.instagram.com/mb_stories_guntur/" target="_blank" rel="noopener">@mb_stories_guntur</a></div>
+    </div>
+    <div class="actions">
+      <a class="btn gold" href="https://www.google.com/maps/search/?api=1&amp;query=Balaji%20Street%206th%20Line%20Brindavan%20Gardens%20Guntur" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn" href="tel:+918688485868">Call</a>
+    </div>
+  </div>
+  <div class="map"><iframe title="Map to MB Stories Guntur" loading="lazy" src="https://maps.google.com/maps?q=Balaji%20Street%206th%20Line%2C%20Brindavan%20Gardens%2C%20Guntur&amp;z=16&amp;output=embed"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>MB Stories Guntur</b> · Brindavan Gardens, Guntur · +91 86884 85868</span>
+  <span>Concept design by Althaf. Not affiliated with or endorsed by the studio.</span>
+  <p class="credits">Photo credits (Pexels, free to use): <a href="https://www.pexels.com/photo/35069916/">Ankush Chaure</a> (couple embracing outdoors), <a href="https://www.pexels.com/photo/38922738/">STAR FILM PRODUCTION</a> (bride and groom embrace), <a href="https://www.pexels.com/photo/8804917/">Manik Mandal</a> (couple close-up), <a href="https://www.pexels.com/photo/4128977/">Rani Sahu</a> (wedding ritual), <a href="https://www.pexels.com/photo/39625024/">Akshay Patil</a> (engagement portrait), <a href="https://www.pexels.com/photo/38079974/">Krishna Kids Photography</a> (maternity portrait), <a href="https://www.pexels.com/photo/36753647/">the Amritdev</a> (newborn portrait), <a href="https://www.pexels.com/photo/25489380/">Rahul Pandit</a> (bridal portrait), <a href="https://www.pexels.com/photo/27960941/">Kewal Nagda</a> (haldi), <a href="https://www.pexels.com/photo/38259809/">Photographer Gyanu</a> (henna and bangles). Stock photos, not the studio's own work.</p>
+</div></footer>
+
+<div class="dock"><a class="btn gold" href="tel:+918688485868">Call</a><a class="btn wa" href="https://wa.me/918688485868?text=Hi%20MB%20Stories%2C%20I%27d%20like%20to%20ask%20about%20a%20shoot." target="_blank" rel="noopener">WhatsApp</a></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <figure><img id="lbImg" alt=""></figure>
+  <div class="bar">
+    <p class="cap" id="lbCap"></p>
+    <button class="btn" type="button" id="lbPrev">Previous</button>
+    <button class="btn" type="button" id="lbNext">Next</button>
+    <button class="btn gold" type="button" id="lbClose">Close</button>
+  </div>
+</div>
+
+<script>
+{
+const PHONE = '918688485868';
+const px = (id, w = 1400) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+/* photos: free on Pexels, credited in the footer */
+const P = {
+  hug:     {id: 35069916, alt: 'Couple in traditional Indian wedding clothes embracing outdoors', by: 'Ankush Chaure'},
+  embrace: {id: 38922738, alt: 'Smiling bride and groom embracing at their wedding', by: 'STAR FILM PRODUCTION'},
+  close:   {id: 8804917,  alt: 'Close-up of a couple in traditional wedding clothes', by: 'Manik Mandal'},
+  ritual:  {id: 4128977,  alt: 'Groom putting an ornament on the bride during a wedding ritual', by: 'Rani Sahu'},
+  engage:  {id: 39625024, alt: 'Couple in traditional clothes at an outdoor engagement shoot', by: 'Akshay Patil'},
+  mat:     {id: 38079974, alt: 'Maternity portrait of a smiling woman in a flowing red gown', by: 'Krishna Kids Photography'},
+  baby:    {id: 36753647, alt: 'Black and white portrait of a sleeping newborn', by: 'the Amritdev'},
+  bride:   {id: 25489380, alt: 'Portrait of a bride in traditional jewellery', by: 'Rahul Pandit'},
+  haldi:   {id: 27960941, alt: 'Bride laughing during a haldi ceremony', by: 'Kewal Nagda'},
+  henna:   {id: 38259809, alt: 'Hands with henna and red bangles at a wedding ritual', by: 'Photographer Gyanu'}
+};
+
+/* shutter intro */
+const sh = $('#shutter');
+if (!reduce && sh) {
+  const iris = document.createElement('div');
+  iris.className = 'iris';
+  sh.prepend(iris);
+  const open = () => {
+    if (sh.classList.contains('open')) return;
+    sh.classList.add('open');
+    setTimeout(() => sh.classList.add('gone'), 1200);
+  };
+  setTimeout(open, 700);
+  addEventListener('pointerdown', open, {once: true});
+  addEventListener('keydown', open, {once: true});
+} else if (sh) { sh.classList.add('gone'); }
+
+/* nav background */
+const nav = $('#nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+onScroll(); addEventListener('scroll', onScroll, {passive: true});
+
+/* hero slides with Ken Burns */
+const slideKeys = ['hug', 'embrace', 'close'];
+const slides = $('#slides');
+slideKeys.forEach((k, i) => {
+  const img = document.createElement('img');
+  img.src = px(P[k].id, 1900);
+  img.alt = i === 0 ? P[k].alt + ' (stock photo)' : '';
+  if (i === 0) { img.className = 'on'; img.fetchPriority = 'high'; } else { img.loading = 'lazy'; img.setAttribute('aria-hidden', 'true'); }
+  slides.appendChild(img);
+});
+let si = 0;
+const frameNo = $('#frameNo');
+if (!reduce) setInterval(() => {
+  const imgs = slides.children;
+  imgs[si].classList.remove('on');
+  si = (si + 1) % imgs.length;
+  imgs[si].classList.add('on');
+  frameNo.textContent = `SCENE 0${si + 1} · TAKE ${Math.floor(Math.random() * 3) + 1}`;
+}, 6500);
+
+/* running timecode */
+const tc = $('#tc');
+const t0 = performance.now();
+const pad = n => String(n).padStart(2, '0');
+const tick = () => {
+  const ms = performance.now() - t0;
+  const f = Math.floor(ms / (1000 / 24)) % 24, s = Math.floor(ms / 1000);
+  tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f)}`;
+  if (!reduce) requestAnimationFrame(tick);
+};
+tick();
+
+/* shoots */
+const shoots = [
+  ['Weddings', 'ritual', 'Muhurtham to send-off, in photos and a film.'],
+  ['Pre-wedding', 'close', 'A shoot of the two of you before the big day.'],
+  ['Engagement', 'engage', 'Rings, families and the first big celebration.'],
+  ['Maternity', 'mat', 'Calm, elegant portraits while you wait.'],
+  ['Baby', 'baby', 'Newborn and little-one portraits, gently done.'],
+  ['Modelling', 'bride', 'Portfolio and portrait sessions, indoors or out.']
+];
+$('#grid').innerHTML = shoots.map(([t, k, d], i) =>
+  `<article class="shoot"><img loading="lazy" src="${px(P[k].id, 900)}" alt="${P[k].alt} (stock photo)"><div><span class="n">0${i + 1}</span><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+
+/* film strip + lightbox */
+const reel = ['embrace', 'haldi', 'ritual', 'henna', 'bride', 'engage', 'hug', 'mat', 'baby', 'close'];
+const strip = $('#strip');
+strip.innerHTML = reel.map((k, i) =>
+  `<button type="button" data-i="${i}" aria-label="Open photo ${i + 1}: ${P[k].alt}"><img loading="lazy" src="${px(P[k].id, 700)}" alt=""><span>${pad(i + 1)}A · MB</span></button>`).join('');
+const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+let li = 0, lastFocus = null;
+const show = i => {
+  li = (i + reel.length) % reel.length;
+  const p = P[reel[li]];
+  lbImg.src = px(p.id, 1800);
+  lbImg.alt = p.alt + ' (stock photo)';
+  lbCap.textContent = `${li + 1} / ${reel.length} · ${p.alt}. Photo: ${p.by} on Pexels.`;
+};
+const openLb = i => { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('#lbClose').focus(); };
+const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+strip.addEventListener('click', e => { const b = e.target.closest('button'); if (b) openLb(+b.dataset.i); });
+$('#lbPrev').onclick = () => show(li - 1);
+$('#lbNext').onclick = () => show(li + 1);
+$('#lbClose').onclick = closeLb;
+lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') closeLb(); });
+addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowRight') show(li + 1);
+  else if (e.key === 'ArrowLeft') show(li - 1);
+  else if (e.key === 'Tab') {
+    const f = [...lb.querySelectorAll('button')];
+    const idx = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(idx + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+});
+
+/* planner */
+const opts = {
+  type: ['Wedding', 'Pre-wedding', 'Engagement', 'Maternity', 'Baby', 'Modelling', 'Event'],
+  cov: ['Photo + Video', 'Photos only', 'Video only'],
+  len: ['Full day', 'Half day', 'Two or more days', 'A couple of hours']
+};
+const chips = (id, list) => {
+  $('#' + id).innerHTML = list.map((v, i) =>
+    `<input type="radio" name="${id}" id="${id}${i}" value="${v}"${i === 0 ? ' checked' : ''}><label for="${id}${i}">${v}</label>`).join('');
+};
+Object.entries(opts).forEach(([k, v]) => chips(k, v));
+const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+const today = new Date();
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+$('#date').min = iso(today);
+const niceDate = v => { if (!v) return ''; const [y, mo, d] = v.split('-').map(Number); return new Date(y, mo - 1, d).toLocaleDateString('en-IN', {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'}); };
+const slate = $('#slate');
+let clapT;
+const build = () => {
+  const type = val('type'), cov = val('cov'), len = val('len');
+  const date = $('#date').value, loc = $('#loc').value.trim(), name = $('#name').value.trim(), notes = $('#notes').value.trim();
+  $('#sProd').textContent = type;
+  $('#sDate').textContent = date ? niceDate(date) : 'To be set';
+  $('#sCov').textContent = cov;
+  $('#sLoc').textContent = loc || 'Guntur';
+  $('#sLen').textContent = len;
+  $('#sName').textContent = name || 'You';
+  const lines = [
+    `Hi MB Stories, I'd like to book a ${type.toLowerCase()} shoot.`,
+    `Coverage: ${cov}`,
+    `Length: ${len}`,
+    `Date: ${date ? niceDate(date) : 'not fixed yet'}`,
+    `Venue or city: ${loc || 'Guntur'}`
+  ];
+  if (notes) lines.push(`Notes: ${notes}`);
+  lines.push('Could you share packages and availability?');
+  if (name) lines.push(`- ${name}`);
+  return lines.join('\n');
+};
+const refresh = (clap) => {
+  $('#preview').textContent = build();
+  if (clap && !reduce) { slate.classList.add('clap'); clearTimeout(clapT); clapT = setTimeout(() => slate.classList.remove('clap'), 220); }
+};
+const form = $('#planner');
+form.addEventListener('change', () => refresh(true));
+form.addEventListener('input', () => refresh(false));
+refresh(false);
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('#err');
+  if (!$('#name').value.trim()) { err.textContent = 'Please add your name so the team knows who is asking.'; err.hidden = false; $('#name').focus(); return; }
+  err.hidden = true;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(build())}`, '_blank', 'noopener');
+});
+
+/* reveal on scroll */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold: .12}) : null;
+document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+}
+</script>
+</body>
+</html>
