@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ujjayi Yoga Fitness · Concept</title>
+<meta name="description" content="Concept website for Ujjayi Yoga Fitness, a yoga studio on Sarjapur Main Road, Bengaluru, since 2021. Design demo, not the studio's official site.">
+<meta name="theme-color" content="#f4ead9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm neighbourhood yoga studio on Sarjapur Road, since 2021
+   IDEA the page breathes: a sun glow that swells and settles, and an orb you can breathe with
+   COLOUR warm sand, deep teal, saffron
+   TYPE Fraunces (soft serif) + DM Sans */
+:root{--sand:#f4ead9;--sand2:#ebdcc3;--sand3:#e2cfae;--ink:#1e2a29;--soft:#5d6a67;--teal:#1f5c5a;--teal2:#2d7a76;--teal3:#0f3a39;--saf:#e8922e;--saf2:#f3b35f;--line:rgba(30,42,41,.14);--card:#fbf6ec}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.02;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(36px,5.2vw,62px)}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--saf)}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,116px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal2);margin-bottom:14px;display:block}
+.lede{color:var(--soft);max-width:60ch;margin-top:16px;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;border:1.5px solid currentColor;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;background:transparent;color:inherit;font-family:inherit;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.btn.saf{background:var(--saf);border-color:var(--saf);color:#2a1500}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.wa{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+:focus-visible{outline:3px solid var(--saf);outline-offset:3px}
+
+/* nav */
+nav.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);transition:background .3s,box-shadow .3s;color:#fff}
+nav.top.solid{background:rgba(244,234,217,.94);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Fraunces",serif;font-size:21px;font-weight:600}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 60%,var(--saf2),var(--saf) 55%,transparent 56%),radial-gradient(circle,rgba(232,146,46,.35),transparent 70%);display:block}
+nav.top ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+nav.top ul a{text-decoration:none;opacity:.88}
+nav.top ul a:hover{opacity:1}
+nav.top .btn{padding:9px 18px;font-size:15px}
+@media(max-width:860px){nav.top ul{display:none}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden;padding-top:120px}
+.hero .bg{position:absolute;inset:0;overflow:hidden;background:var(--teal3)}
+.hero .bg img{width:100%;height:100%;object-fit:cover;animation:zoom 26s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.14)}}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,58,57,.35) 0%,rgba(15,58,57,.25) 40%,rgba(15,40,39,.88) 100%)}
+.sun{position:absolute;right:8%;top:16%;width:min(46vw,480px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(243,179,95,.55) 0%,rgba(232,146,46,.22) 38%,transparent 68%);mix-blend-mode:screen;animation:breathe 10s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{transform:scale(.82);opacity:.65}40%{transform:scale(1.08);opacity:1}}
+.hero .in{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(46px,8vw,104px);max-width:13ch}
+.hero h1 em{color:var(--saf2)}
+.hero p.sub{max-width:52ch;margin-top:20px;font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.88)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .acts .btn:not(.saf):not(.wa){color:#fff}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);font-size:14px;font-weight:600;margin-bottom:22px}
+.badge b{width:9px;height:9px;border-radius:50%;background:#9aa;display:block}
+.badge.open b{background:#58d68d;box-shadow:0 0 0 0 rgba(88,214,141,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(88,214,141,0)}100%{box-shadow:0 0 0 0 rgba(88,214,141,0)}}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:46px;border-top:1px solid rgba(255,255,255,.22)}
+.facts div{padding:18px 28px 6px 0;margin-right:28px}
+.facts strong{display:block;font-family:"Fraunces",serif;font-size:clamp(30px,3.4vw,42px);font-weight:600;line-height:1}
+.facts span{font-size:14px;color:rgba(255,255,255,.78)}
+
+/* breath orb */
+.breath{background:var(--teal3);color:#f3ece0;text-align:center;overflow:hidden}
+.breath h2 em{color:var(--saf2)}
+.breath .lede{color:rgba(243,236,224,.78);margin-inline:auto}
+.orbbox{position:relative;width:min(78vw,360px);aspect-ratio:1;margin:44px auto 26px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(243,179,95,.35)}
+.orb{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe1ae,var(--saf2) 35%,var(--saf) 70%,#b9651a);box-shadow:0 0 60px 10px rgba(232,146,46,.35);transition:transform 4s cubic-bezier(.45,0,.4,1),box-shadow 4s;transform:scale(.7)}
+.orb.in{transform:scale(1.9);box-shadow:0 0 110px 34px rgba(232,146,46,.45)}
+.orb.out{transform:scale(.7);transition-duration:6s}
+.orbtext{position:absolute;inset:0;display:grid;place-items:center;font-family:"Fraunces",serif;font-size:26px;color:#2a1500;pointer-events:none;font-weight:600}
+.dots{display:flex;justify-content:center;gap:10px;margin-bottom:22px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--saf2);display:block;transition:background .4s}
+.dots i.on{background:var(--saf2)}
+.cue{min-height:28px;margin-bottom:22px;color:rgba(243,236,224,.86)}
+.breath .btn{color:#f3ece0}
+
+/* classes */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:44px}
+.cls{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.cls:hover{transform:translateY(-4px);border-color:var(--saf);box-shadow:0 18px 40px -22px rgba(31,92,90,.45)}
+.cls svg{width:38px;height:38px;color:var(--teal);margin-bottom:14px}
+.cls h3{font-size:24px;margin-bottom:8px}
+.cls p{color:var(--soft);font-size:15.5px}
+.cls .tag{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--saf)}
+
+/* prenatal */
+.pre{background:var(--sand2)}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.photo{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:relative;background:var(--sand3)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.tri button{font:inherit;text-align:left;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;color:inherit}
+.tri button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+.tri b{display:block;font-family:"Fraunces",serif;font-size:20px}
+.tri span{font-size:13.5px;opacity:.75}
+.trinote{margin-top:16px;background:var(--card);border-radius:16px;padding:18px 20px;border-left:4px solid var(--saf);min-height:96px}
+.small{font-size:14px;color:var(--soft);margin-top:14px}
+
+/* teachers */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:40px}
+.teacher{display:flex;gap:20px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.mono{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:"Fraunces",serif;font-size:30px;color:#fff;background:linear-gradient(135deg,var(--teal2),var(--teal3))}
+.teacher:nth-child(2) .mono{background:linear-gradient(135deg,var(--saf2),#c46f16);color:#2a1500}
+.teacher h3{font-size:26px}
+.teacher .role{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal2);margin:4px 0 10px}
+.teacher p{color:var(--soft);font-size:15.5px}
+
+/* reviews */
+.rev{background:var(--teal);color:#f3ece0}
+.rev .kicker{color:var(--saf2)}
+.rev h2 em{color:var(--saf2)}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px}
+.theme{border:1px solid rgba(243,236,224,.2);border-radius:18px;padding:22px}
+.theme b{display:block;font-family:"Fraunces",serif;font-size:22px;margin-bottom:6px}
+.theme span{color:rgba(243,236,224,.78);font-size:15px}
+.tagline{margin-top:44px;font-family:"Fraunces",serif;font-style:italic;font-size:clamp(22px,2.6vw,32px);max-width:36ch;line-height:1.3}
+.tagline small{display:block;font-family:"DM Sans",sans-serif;font-style:normal;font-size:14px;color:rgba(243,236,224,.7);margin-top:10px}
+
+/* planner */
+.plan{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
+@media(max-width:900px){.plan{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:700;font-size:15px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:15px;transition:all .2s}
+.chips input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--saf);outline-offset:2px}
+.field{display:grid;gap:6px;margin-bottom:18px}
+.field input{font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
+.slip{position:sticky;top:90px;background:var(--card);border-radius:22px;padding:26px;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(31,92,90,.5)}
+.slip h3{font-size:24px;margin-bottom:14px}
+.slip dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 20px;font-size:15px}
+.slip dt{color:var(--soft)}
+.slip dd{margin:0;font-weight:600}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:180px;gap:12px;margin-top:40px}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;background:var(--sand3);position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figure:nth-child(1){grid-column:span 3;grid-row:span 2}
+.gal figure:nth-child(2),.gal figure:nth-child(3){grid-column:span 3}
+.gal figure:nth-child(4),.gal figure:nth-child(5){grid-column:span 3}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gal figure:nth-child(n){grid-column:span 1;grid-row:span 1}.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}}
+
+/* visit */
+.visit{background:var(--sand2)}
+.vgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,56px);margin-top:40px}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:15.5px}
+td{padding:10px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right}
+tr.today td{font-weight:700;color:var(--teal)}
+.contact{display:grid;gap:6px;font-size:16px}
+.contact a{text-decoration-color:var(--saf);text-underline-offset:4px}
+.vacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.map{border-radius:22px;overflow:hidden;min-height:380px;background:var(--sand3)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0}
+
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding:40px max(5vw,16px) calc(110px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;gap:10px}
+footer b{color:var(--ink)}
+footer a{text-underline-offset:3px}
+@media(min-width:861px){footer{padding-bottom:40px}}
+
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px;border-radius:999px;background:rgba(15,58,57,.92);backdrop-filter:blur(10px)}
+.dock .btn{justify-content:center;padding:12px}
+@media(min-width:861px){.dock{display:none}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.seen{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="top" id="nav">
+  <a class="logo" href="#top"><i></i>Ujjayi Yoga Fitness</a>
+  <ul><li><a href="#breathe">Breathe</a></li><li><a href="#classes">Classes</a></li><li><a href="#prenatal">Prenatal</a></li><li><a href="#teachers">Teachers</a></li><li><a href="#plan">Plan a class</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a class="btn saf" href="tel:+919583340780">Call</a>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="bg"><img id="heroImg" alt="A yoga class sitting on mats in a sunlit studio" fetchpriority="high"></div>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="in">
+    <span class="badge" id="badge"><b></b><span id="badgeText">Checking today's hours</span></span>
+    <h1>Breathe in. <em>Slow down.</em> Come home to yourself.</h1>
+    <p class="sub">Yoga for every body on Sarjapur Main Road since 2021. Beginner and group classes, Ashtanga and Vinyasa, prenatal and postnatal training, kids, seniors and more, in the studio or online.</p>
+    <div class="acts">
+      <a class="btn wa" href="https://wa.me/919583340780?text=Hi%20Ujjayi%20Yoga%20Fitness%2C%20I%27d%20like%20to%20know%20more%20about%20your%20classes." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Ask on WhatsApp</a>
+      <a class="btn" href="#plan">Plan your first class</a>
+    </div>
+    <div class="facts">
+      <div><strong data-count="4.9" data-dec="1">4.9</strong><span>ThreeBestRated score</span></div>
+      <div><strong data-count="117">117</strong><span>of 120 inspection points</span></div>
+      <div><strong>Top 3</strong><span>yoga classes in Bengaluru</span></div>
+      <div><strong data-count="2021">2021</strong><span>teaching since</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band breath" id="breathe">
+  <div class="wrap">
+    <span class="kicker">The studio's namesake</span>
+    <h2>Six breaths of <em>Ujjayi</em></h2>
+    <p class="lede">Ujjayi is the soft, ocean-sounding breath used through many yoga practices. Breathe in through the nose as the sun grows, then out slowly as it settles. Six rounds take about a minute.</p>
+    <div class="orbbox"><div class="ring"></div><div class="orb" id="orb"></div><div class="orbtext" id="orbText" aria-hidden="true"></div></div>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="cue" id="cue" aria-live="polite">Sit tall, relax your shoulders, and press start when you're ready.</p>
+    <button class="btn saf" type="button" id="breathBtn">Start breathing</button>
+  </div>
+</section>
+
+<section class="band" id="classes">
+  <div class="wrap">
+    <span class="kicker">Classes</span>
+    <h2>Something for <em>everyone</em> in the family</h2>
+    <p class="lede">The classes and sessions the studio lists. Message them to ask about batches, timings and fees.</p>
+    <div class="grid" id="classGrid"></div>
+  </div>
+</section>
+
+<section class="band pre" id="prenatal">
+  <div class="wrap split">
+    <div class="photo reveal"><img id="preImg" alt="Pregnant women sitting on yoga mats during a class" loading="lazy"></div>
+    <div class="reveal">
+      <span class="kicker">Prenatal and postnatal</span>
+      <h2>Planned <em>trimester by trimester</em></h2>
+      <p class="lede">Reviewers who came for prenatal sessions mention exercises planned for each trimester, a patient teacher, and timings that fit around them. After the baby comes, postnatal training helps you ease back in.</p>
+      <div class="tri" role="group" aria-label="Pick a trimester">
+        <button type="button" data-t="0" aria-pressed="true"><b>First</b><span>Weeks 1 to 12</span></button>
+        <button type="button" data-t="1" aria-pressed="false"><b>Second</b><span>Weeks 13 to 27</span></button>
+        <button type="button" data-t="2" aria-pressed="false"><b>Third</b><span>Week 28 on</span></button>
+      </div>
+      <p class="trinote" id="triNote"></p>
+      <p class="small">A general idea of what each stage tends to focus on, not medical advice. Talk to your doctor before you start, and tell your teacher how far along you are.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="teachers">
+  <div class="wrap">
+    <span class="kicker">Teachers</span>
+    <h2>The people <em>students name</em></h2>
+    <div class="tgrid">
+      <div class="teacher reveal"><div class="mono">A</div><div><h3>Arya</h3><p class="role">Yoga teacher</p><p>Students who started with very little flexibility say she explains every asana clearly. Prenatal students mention her patience and sessions planned for each trimester.</p></div></div>
+      <div class="teacher reveal"><div class="mono">A</div><div><h3>Anshul</h3><p class="role">Yoga teacher</p><p>Long-time members mention his daily themed sessions that keep classes enjoyable, and his help with flexible scheduling.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rev" id="reviews">
+  <div class="wrap">
+    <span class="kicker">What students say</span>
+    <h2>Calm, clean and <em>personal</em></h2>
+    <div class="themes">
+      <div class="theme reveal"><b>A calm, positive space</b><span>A peaceful atmosphere that people look forward to.</span></div>
+      <div class="theme reveal"><b>Personal attention</b><span>Well-run classes where each student gets noticed and corrected.</span></div>
+      <div class="theme reveal"><b>Good for beginners</b><span>People who joined with zero idea about yoga felt at home.</span></div>
+      <div class="theme reveal"><b>Clean and hygienic</b><span>A tidy studio, mentioned again and again.</span></div>
+      <div class="theme reveal"><b>Themed sessions</b><span>Something different each day, so it never feels repetitive.</span></div>
+    </div>
+    <p class="tagline">"A holistic yoga experience that transcends physical, emotional and spiritual benefits."<small>How the studio describes itself. Review themes above are paraphrased from reviews on ThreeBestRated.</small></p>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <span class="kicker">Plan a class</span>
+    <h2>Tell them what <em>you're after</em></h2>
+    <p class="lede">Pick a few options and your message is ready to send on WhatsApp. The studio replies with batches and fees.</p>
+    <div class="plan">
+      <form id="planForm" onsubmit="return false">
+        <fieldset><legend>Who is it for?</legend><div class="chips" data-name="who"></div></fieldset>
+        <fieldset><legend>Which class?</legend><div class="chips" data-name="cls"></div></fieldset>
+        <fieldset><legend>Where?</legend><div class="chips" data-name="mode"></div></fieldset>
+        <fieldset><legend>When suits you?</legend><div class="chips" data-name="slot"></div></fieldset>
+        <label class="field"><span><b>Your name</b> (optional)</span><input id="pName" type="text" autocomplete="given-name" placeholder="e.g. Priya"></label>
+        <label class="field"><span><b>Anything they should know?</b> (optional)</span><input id="pNote" type="text" placeholder="e.g. back pain, 20 weeks pregnant, total beginner"></label>
+      </form>
+      <aside class="slip" aria-live="polite">
+        <h3>Your request</h3>
+        <dl id="slip"></dl>
+        <button class="btn wa" type="button" id="sendPlan">Send on WhatsApp</button>
+        <p class="small">Opens WhatsApp with this message. Nothing is sent until you press send there.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">A feel for the practice</span>
+    <h2>Mats out, <em>phones away</em></h2>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band visit" id="visit">
+  <div class="wrap">
+    <span class="kicker">Visit</span>
+    <h2>On <em>Sarjapur Main Road</em></h2>
+    <div class="vgrid">
+      <div>
+        <table id="hours" aria-label="Opening hours"></table>
+        <div class="contact">
+          <span>Sarjapur Main Road, Bengaluru 560035</span>
+          <a href="tel:+919583340780">+91 95833 40780</a>
+          <a href="mailto:ujjayiyogafitness@gmail.com">ujjayiyogafitness@gmail.com</a>
+          <a href="https://www.facebook.com/UYFSARJAPURAROAD" target="_blank" rel="noopener">Facebook: UYFSARJAPURAROAD</a>
+        </div>
+        <div class="vacts">
+          <a class="btn teal" href="https://www.google.com/maps/search/?api=1&amp;query=Ujjayi%20Yoga%20Fitness%20Sarjapur%20Main%20Road%20Bengaluru%20560035" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn" href="tel:+919583340780">Call the studio</a>
+        </div>
+      </div>
+      <div class="map"><iframe title="Map to Ujjayi Yoga Fitness" loading="lazy" src="https://maps.google.com/maps?q=Ujjayi%20Yoga%20Fitness%2C%20Sarjapur%20Main%20Road%2C%20Bengaluru%20560035&amp;z=14&amp;output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span><b>Ujjayi Yoga Fitness</b> · Sarjapur Main Road, Bengaluru · +91 95833 40780</span>
+  <span>Concept design by Althaf. Not affiliated with or endorsed by the studio.</span>
+  <p class="credits">Photo credits (Pexels, free to use): <a href="https://www.pexels.com/photo/8436741/">Yan Krukau</a> (yoga class on mats), <a href="https://www.pexels.com/photo/3984351/">Gustavo Fring</a> (prenatal yoga), <a href="https://www.pexels.com/photo/8436754/">Yan Krukau</a> (teacher with a class), <a href="https://www.pexels.com/photo/8436554/">Yan Krukau</a> (seniors meditating), <a href="https://www.pexels.com/photo/8436845/">Yan Krukau</a> (group poses), <a href="https://www.pexels.com/photo/8436727/">Yan Krukau</a> (yoga indoors), <a href="https://www.pexels.com/photo/8436718/">Yan Krukau</a> (seated yoga). Stock photos, not the studio's own.</p>
+</div></footer>
+
+<div class="dock"><a class="btn saf" href="tel:+919583340780">Call</a><a class="btn wa" href="https://wa.me/919583340780?text=Hi%20Ujjayi%20Yoga%20Fitness%2C%20I%27d%20like%20to%20know%20more%20about%20your%20classes." target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+{
+const PHONE = '919583340780';
+const px = (id, w = 1400) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+/* photos: free on Pexels, credited in the footer */
+$('#heroImg').src = px(8436741, 2000);
+$('#preImg').src = px(3984351, 1100);
+const gallery = [
+  [8436754, 'A teacher guiding a class on mats'],
+  [8436554, 'Two seniors meditating with a teacher'],
+  [8436845, 'A group holding yoga poses indoors'],
+  [8436727, 'A mixed group practising yoga'],
+  [8436718, 'Women in seated yoga in a bright studio']
+];
+$('#gal').innerHTML = gallery.map(([id, alt]) => `<figure class="reveal"><img src="${px(id, 1000)}" alt="${alt}" loading="lazy"></figure>`).join('');
+
+/* nav */
+const nav = $('#nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 60);
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+/* hours, in India time */
+const WEEK = [[360, 720], [1020, 1260]];      // Mon to Fri: 6am to 12pm, 5pm to 9pm
+const WKND = [[390, 720], [1050, 1260]];      // Sat, Sun: 6:30am to 12pm, 5:30pm to 9pm
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const slotsFor = d => (d === 0 || d === 6) ? WKND : WEEK;
+const fmt = m => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return `${h12}${mm ? ':' + String(mm).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const nowIST = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Kolkata', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return {day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: (+p.hour % 24) * 60 + +p.minute};
+};
+const status = () => {
+  const {day, min} = nowIST();
+  const open = slotsFor(day).find(([a, b]) => min >= a && min < b);
+  if (open) return {open: true, text: `Open now · until ${fmt(open[1])}`};
+  const later = slotsFor(day).find(([a]) => min < a);
+  if (later) return {open: false, text: `Closed now · opens ${fmt(later[0])} today`};
+  const next = (day + 1) % 7;
+  return {open: false, text: `Closed now · opens ${fmt(slotsFor(next)[0][0])} tomorrow`};
+};
+const paintStatus = () => { const s = status(); $('#badge').classList.toggle('open', s.open); $('#badgeText').textContent = s.text; };
+paintStatus(); setInterval(paintStatus, 60000);
+const today = nowIST().day;
+$('#hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<tr class="${d === today ? 'today' : ''}"><td>${DAYS[d]}${d === today ? ' (today)' : ''}</td><td>${slotsFor(d).map(([a, b]) => `${fmt(a)} to ${fmt(b)}`).join(', ')}</td></tr>`).join('');
+
+/* count-up */
+const countUp = el => {
+  const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), start = end > 1000 ? end - 40 : 0;
+  if (reduce) { el.textContent = end.toFixed(dec); return; }
+  const t0 = performance.now(), dur = 1600;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = (start + (end - start) * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+document.querySelectorAll('[data-count]').forEach(countUp);
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* breath orb: 4s in, 6s out, six rounds */
+const orb = $('#orb'), orbText = $('#orbText'), cue = $('#cue'), dots = [...document.querySelectorAll('#dots i')], bBtn = $('#breathBtn');
+let timers = [], running = false;
+const clearAll = () => { timers.forEach(clearTimeout); timers = []; };
+const resetOrb = () => { orb.className = 'orb'; orbText.textContent = ''; dots.forEach(d => d.classList.remove('on')); };
+const stopBreath = (msg) => { clearAll(); running = false; bBtn.textContent = 'Start breathing'; resetOrb(); cue.textContent = msg; };
+bBtn.addEventListener('click', () => {
+  if (running) { stopBreath('Paused. Press start whenever you want to go again.'); return; }
+  running = true; bBtn.textContent = 'Stop'; resetOrb();
+  const IN = 4000, OUT = 6000;
+  for (let i = 0; i < 6; i++) {
+    const t = i * (IN + OUT);
+    timers.push(setTimeout(() => { orb.className = 'orb in'; orbText.textContent = 'In'; cue.textContent = `Breath ${i + 1} of 6 · in through the nose, a soft sound at the back of the throat`; }, t));
+    timers.push(setTimeout(() => { orb.className = 'orb out'; orbText.textContent = 'Out'; cue.textContent = `Breath ${i + 1} of 6 · slowly out, longer than the in-breath`; dots[i].classList.add('on'); }, t + IN));
+  }
+  timers.push(setTimeout(() => { running = false; bBtn.textContent = 'Go again'; orb.className = 'orb'; orbText.textContent = ''; cue.textContent = 'Six breaths done. Imagine a whole hour of that.'; }, 6 * (IN + OUT)));
+});
+
+/* classes */
+const icon = p => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I = {
+  sprout: icon('<path d="M24 42V22"/><path d="M24 26c0-8-6-12-14-12 0 8 6 12 14 12z"/><path d="M24 22c0-7 5-11 13-11 0 7-5 11-13 11z"/>'),
+  group: icon('<circle cx="16" cy="16" r="5"/><circle cx="32" cy="16" r="5"/><path d="M6 38c0-6 4-10 10-10s10 4 10 10"/><path d="M22 38c0-6 4-10 10-10s10 4 10 10"/>'),
+  hand: icon('<path d="M14 26v-9a3 3 0 016 0v7"/><path d="M20 24V12a3 3 0 016 0v12"/><path d="M26 24v-9a3 3 0 016 0v13c0 8-5 14-12 14s-10-5-12-10l-2-6a3 3 0 015-3l3 5"/>'),
+  moon: icon('<path d="M34 30A14 14 0 0118 12a14 14 0 1016 18z"/><circle cx="30" cy="38" r="2"/>'),
+  kid: icon('<circle cx="24" cy="12" r="5"/><path d="M24 17v12"/><path d="M14 22l10 3 10-3"/><path d="M18 42l6-13 6 13"/>'),
+  leaf: icon('<path d="M10 38C10 20 22 10 40 10c0 18-10 30-28 30"/><path d="M10 38L28 20"/>'),
+  office: icon('<rect x="8" y="14" width="32" height="24" rx="3"/><path d="M18 14v-4h12v4"/><path d="M8 24h32"/>'),
+  music: icon('<path d="M18 36V12l20-4v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/>'),
+  flow: icon('<path d="M6 30c6-10 12-10 18 0s12 10 18 0"/><path d="M6 20c6-10 12-10 18 0s12 10 18 0"/>')
+};
+const CLASSES = [
+  ['sprout', 'Beginner yoga', 'Never done yoga, or stiff as a board? Start with the basics, one pose at a time.', 'Start here'],
+  ['group', 'Group classes', 'Practise alongside others in the studio, or join from home online.', 'Studio or online'],
+  ['hand', 'Therapeutic personal training', 'One-to-one sessions shaped around your body and what you need from yoga.', 'One to one'],
+  ['moon', 'Prenatal and postnatal', 'Gentle, safe practice through pregnancy and back into strength after the baby.', 'For mums'],
+  ['kid', 'Kids yoga', 'Balance, focus and a lot of fun for young ones.', 'Children'],
+  ['leaf', 'Senior citizen yoga', 'Easy on the joints, good for balance, breathing and staying mobile.', 'Seniors'],
+  ['office', 'Corporate yoga', 'Sessions for teams, at work or online, to undo the hours at a desk.', 'Teams'],
+  ['music', 'Zumba', 'High-energy dance workouts when you want to sweat and smile.', 'Cardio'],
+  ['flow', 'Ashtanga and Vinyasa', 'Breath-linked flowing sequences for those ready to build heat and strength.', 'Flow']
+];
+$('#classGrid').innerHTML = CLASSES.map(([ic, t, d, tag]) => `<article class="cls reveal">${I[ic]}<h3>${t}</h3><p>${d}</p><span class="tag">${tag}</span></article>`).join('');
+document.querySelectorAll('#classGrid .reveal').forEach(el => io.observe(el));
+
+/* trimester picker */
+const TRI = [
+  'First trimester: a gentle start. Breathing, easy stretches and relaxation while your body adjusts, with nothing that strains the belly.',
+  'Second trimester: often the most comfortable stretch. Supported standing poses, hip openers and work on posture as the bump grows.',
+  'Third trimester: slower and softer. Props, side-lying rest, pelvic floor awareness and breathing that helps you prepare for birth.'
+];
+const triBtns = [...document.querySelectorAll('.tri button')];
+const pickTri = i => { triBtns.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); $('#triNote').textContent = TRI[i]; };
+triBtns.forEach(b => b.addEventListener('click', () => pickTri(+b.dataset.t)));
+pickTri(0);
+
+/* planner */
+const OPTS = {
+  who: ['Myself', 'Pregnant or new mum', 'My child', 'A parent or senior', 'My team at work'],
+  cls: ['Beginner yoga', 'Group class', 'Personal training', 'Prenatal / postnatal', 'Kids yoga', 'Senior yoga', 'Corporate yoga', 'Zumba', 'Ashtanga / Vinyasa'],
+  mode: ['At the studio', 'Online'],
+  slot: ['Early morning', 'Late morning', 'Evening', 'Weekends']
+};
+const SUGGEST = {'Pregnant or new mum': 'Prenatal / postnatal', 'My child': 'Kids yoga', 'A parent or senior': 'Senior yoga', 'My team at work': 'Corporate yoga'};
+const LABEL = {who: 'For', cls: 'Class', mode: 'Where', slot: 'When'};
+document.querySelectorAll('.chips').forEach(box => {
+  const name = box.dataset.name;
+  box.innerHTML = OPTS[name].map((o, i) => `<label><input type="radio" name="${name}" value="${o}" ${i === 0 ? 'checked' : ''}><span>${o}</span></label>`).join('');
+});
+const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+const build = () => {
+  const name = $('#pName').value.trim(), note = $('#pNote').value.trim();
+  let m = `Hi Ujjayi Yoga Fitness${name ? `, this is ${name}` : ''}. I'd like to join a class.\n`;
+  m += `For: ${val('who')}\nClass: ${val('cls')}\nWhere: ${val('mode')}\nWhen: ${val('slot')}\n`;
+  if (note) m += `Note: ${note}\n`;
+  return m + 'Could you share the batch timings and fees?';
+};
+const paintSlip = () => {
+  const rows = Object.keys(LABEL).map(k => `<dt>${LABEL[k]}</dt><dd>${val(k)}</dd>`);
+  const n = $('#pNote').value.trim();
+  if (n) rows.push(`<dt>Note</dt><dd></dd>`);
+  $('#slip').innerHTML = rows.join('');
+  if (n) $('#slip').lastElementChild.textContent = n;
+};
+$('#planForm').addEventListener('change', e => {
+  if (e.target.name === 'who' && SUGGEST[e.target.value]) { const r = document.querySelector(`input[name="cls"][value="${SUGGEST[e.target.value]}"]`); if (r) r.checked = true; }
+  paintSlip();
+});
+$('#planForm').addEventListener('input', paintSlip);
+paintSlip();
+$('#sendPlan').addEventListener('click', () => window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(build())}`, '_blank', 'noopener'));
+}
+</script>
+</body>
+</html>
