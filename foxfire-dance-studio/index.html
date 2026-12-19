@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>FoxFire Dance Studio · Concept</title>
+<meta name="description" content="Concept website for FoxFire Dance Studio, a dance school at Kundanahalli Gate, Marathahalli, Bengaluru, since 2017. Design demo, not the studio's official site.">
+<meta name="theme-color" content="#0d0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a Marathahalli dance school, since 2017: Bollywood to kathak, kids to sangeet
+   IDEA the site is a stage: spotlight follows you, beams sweep, the count goes 5-6-7-8
+   COLOUR stage black, ember, fire orange, hot pink
+   TYPE Archivo Black (loud headings) + Archivo, mono for counts */
+:root{--ink:#0d0a0c;--ink2:#151014;--ink3:#1f171c;--tx:#fbf3ee;--tx2:#d8c9c2;--mut:#9d8d88;--em:#ff5a1f;--fire:#ffb02e;--pink:#ff2e7e;--line:rgba(251,243,238,.13);--grad:linear-gradient(100deg,var(--fire),var(--em) 45%,var(--pink))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--tx);font:17px/1.6 "Archivo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;line-height:.95;margin:0;letter-spacing:-.02em;text-transform:uppercase}
+h2{font-size:clamp(40px,6.4vw,84px)}
+.hot{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.eyebrow{font:700 12px "Space Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--fire);margin-bottom:16px;display:block}
+.lede{color:var(--tx2);max-width:58ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;background:transparent;color:var(--tx);font-family:inherit;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--em)}
+.btn.fire{background:var(--grad);border:0;color:#1a0a05;box-shadow:0 10px 30px -12px rgba(255,90,31,.8)}
+.btn.fire:hover{box-shadow:0 14px 34px -10px rgba(255,46,126,.8)}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px max(5vw,16px);padding-top:calc(14px + env(safe-area-inset-top,0px));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(13,10,12,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.logo b{display:block;font:400 20px/1 "Archivo Black",sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.logo small{display:block;font:700 9px "Space Mono",monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--fire);margin-top:4px}
+.navlinks{display:flex;gap:24px;margin-left:auto;font-size:14px;font-weight:700}
+.navlinks a{text-decoration:none;opacity:.75}
+.navlinks a:hover{opacity:1;color:var(--fire)}
+nav .btn{min-height:40px;padding:0 18px}
+@media(max-width:860px){.navlinks{display:none}nav .btn{margin-left:auto}}
+
+/* hero: a stage */
+.hero{--x:50%;--y:40%;position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:120px max(5vw,16px) clamp(48px,7vw,90px);isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-3}
+.hero .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.05);transform:scale(1.04)}
+.hero .dark{position:absolute;inset:0;z-index:-2;background:radial-gradient(circle 360px at var(--x) var(--y),rgba(13,10,12,0) 0,rgba(13,10,12,.55) 55%,rgba(13,10,12,.88) 100%);transition:background .08s}
+.hero .floor{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,10,12,.6) 0,rgba(13,10,12,0) 30%,rgba(13,10,12,0) 50%,rgba(13,10,12,.96) 100%);pointer-events:none}
+.beams{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;overflow:hidden}
+.beam{position:absolute;top:-12%;width:30vmax;height:130%;transform-origin:50% 0;opacity:.32;filter:blur(6px)}
+.beam.a{left:8%;background:linear-gradient(180deg,rgba(255,176,46,.85),rgba(255,176,46,0) 85%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:sweepA 9s ease-in-out infinite}
+.beam.b{right:6%;background:linear-gradient(180deg,rgba(255,46,126,.8),rgba(255,46,126,0) 85%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:sweepB 11s ease-in-out infinite}
+@keyframes sweepA{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(14deg)}}
+@keyframes sweepB{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-16deg)}}
+.count{position:absolute;right:max(5vw,16px);top:calc(96px + env(safe-area-inset-top,0px));display:flex;gap:10px;font:700 clamp(18px,2.4vw,26px) "Space Mono",monospace;color:rgba(251,243,238,.35)}
+.count span{transition:color .12s,transform .12s,text-shadow .12s}
+.count span.on{color:var(--fire);transform:scale(1.25);text-shadow:0 0 18px rgba(255,90,31,.9)}
+.hero .copy{position:relative;max-width:880px}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;background:rgba(13,10,12,.6);border:1px solid var(--line);font-size:13px;font-weight:700;margin-bottom:18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.badge.open i{background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.hero h1{font-size:clamp(58px,11.5vw,168px)}
+.hero h1 .l2{display:block}
+.hero p.sub{font-size:19px;color:var(--tx2);max-width:50ch;margin-top:20px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:var(--tx2)}
+.facts b{color:var(--fire)}
+@media(max-width:700px){.count{display:none}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:var(--ink2);overflow:hidden;padding:18px 0}
+.track{display:flex;gap:0;width:max-content;animation:roll 38s linear infinite}
+.track span{font:400 clamp(26px,3.4vw,40px)/1 "Archivo Black",sans-serif;text-transform:uppercase;padding:0 22px;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(251,243,238,.55)}
+.track span:nth-child(3n+1){color:var(--tx);-webkit-text-stroke:0}
+.track span.dot{color:var(--em);-webkit-text-stroke:0;padding:0 4px}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* counters */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:linear-gradient(180deg,var(--ink2),var(--ink))}
+.stat b{display:block;font:400 clamp(40px,5vw,62px)/1 "Archivo Black",sans-serif}
+.stat span{display:block;color:var(--tx2);font-size:14px;margin-top:10px}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* classes */
+.classes{background:var(--ink2)}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.cls{position:relative;border-radius:18px;padding:24px 20px 22px;background:var(--ink3);border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s}
+.cls::before{content:"";position:absolute;inset:auto -30% -60% -30%;height:120%;background:radial-gradient(closest-side,var(--c,rgba(255,90,31,.35)),transparent);opacity:0;transition:opacity .35s}
+.cls:hover{transform:translateY(-4px);border-color:rgba(255,90,31,.6)}
+.cls:hover::before{opacity:1}
+.cls *{position:relative}
+.cls .n{font:700 11px "Space Mono",monospace;letter-spacing:.2em;color:var(--mut)}
+.cls h3{font-size:26px;margin-top:10px}
+.cls p{font-size:14px;color:var(--tx2);margin-top:8px}
+.beat{display:flex;gap:6px;margin-top:16px}
+.beat i{width:9px;height:9px;border-radius:50%;background:rgba(251,243,238,.18);animation:bd var(--t,1.2s) infinite}
+.beat i:nth-child(2){animation-delay:calc(var(--t,1.2s)/4)}
+.beat i:nth-child(3){animation-delay:calc(var(--t,1.2s)/2)}
+.beat i:nth-child(4){animation-delay:calc(var(--t,1.2s)*3/4)}
+@keyframes bd{0%,24%{background:var(--fire);transform:scale(1.3)}25%,100%{background:rgba(251,243,238,.18);transform:scale(1)}}
+.extra{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+.extra span{padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--tx2)}
+.extra b{color:var(--tx)}
+@media(max-width:980px){.cgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cgrid{grid-template-columns:1fr}}
+
+/* class finder */
+.finder{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;margin-top:44px;align-items:start}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0}
+legend,.lab{font:700 12px "Space Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;display:block;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{all:unset;cursor:pointer;padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.chips button:hover{border-color:var(--em)}
+.chips button[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#1a0a05}
+.chips button:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input:focus,textarea:focus{outline:2px solid var(--em);outline-offset:1px}
+textarea{min-height:84px;resize:vertical}
+.result{position:sticky;top:92px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--ink3)}
+.result .ph{aspect-ratio:16/10;position:relative;overflow:hidden}
+.result .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.result .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(31,23,28,1))}
+.result .body{padding:0 24px 24px;margin-top:-56px;position:relative}
+.result small{font:700 11px "Space Mono",monospace;letter-spacing:.2em;color:var(--fire);text-transform:uppercase}
+.result h3{font-size:clamp(30px,3.6vw,44px);margin-top:6px}
+.result p{color:var(--tx2);font-size:15px;margin-top:10px}
+.preview{white-space:pre-wrap;font-size:14px;color:var(--tx2);background:var(--ink);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.err{color:#ff8a7a;font-size:14px;font-weight:600}
+.hint{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.finder{grid-template-columns:1fr}.result{position:static}}
+
+/* sangeet */
+.sangeet{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.sangeet .pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5}
+.sangeet .pic img{width:100%;height:100%;object-fit:cover}
+.sangeet .pic::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:22px;background:linear-gradient(200deg,rgba(255,46,126,.25),transparent 50%)}
+.sangeet ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.sangeet li{display:flex;gap:12px;align-items:flex-start;color:var(--tx2)}
+.sangeet li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--grad)}
+.sangeet .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(max-width:860px){.sangeet{grid-template-columns:1fr}.sangeet .pic{aspect-ratio:4/3}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;counter-reset:s}
+.step{border-top:3px solid;border-image:var(--grad) 1;padding-top:22px}
+.step b{font:700 13px "Space Mono",monospace;color:var(--fire);letter-spacing:.14em}
+.step h3{font-size:28px;margin-top:10px}
+.step p{color:var(--tx2);margin-top:10px;font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* reviews */
+.reviews{background:var(--ink2)}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.q{border-radius:20px;padding:28px 24px;background:var(--ink3);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.q blockquote{margin:0;font-size:19px;line-height:1.45}
+.q blockquote::before{content:"\201C";display:block;font:400 56px/0.6 "Archivo Black",sans-serif;margin-bottom:12px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.q span{font-size:13px;color:var(--mut);margin-top:auto}
+.src{font-size:13px;color:var(--mut);margin-top:22px}
+@media(max-width:900px){.qgrid{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(120px,15vw,190px);gap:10px;margin-top:44px}
+.gal figure{margin:0;border-radius:14px;overflow:hidden;background:var(--ink3);position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .5s;filter:saturate(.9)}
+.gal figure:hover img{transform:scale(1.06);filter:saturate(1.1)}
+.gal figcaption{position:absolute;left:10px;bottom:8px;font:700 10px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 3px #000}
+.g1{grid-column:span 3;grid-row:span 2}.g2{grid-column:span 3}.g3{grid-column:span 2;grid-row:span 2}.g4{grid-column:span 1}
+.g5{grid-column:span 2}.g6{grid-column:span 2}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.gal figure{grid-column:span 1!important;grid-row:span 1!important}.gal .g1{grid-column:span 2!important;grid-row:span 2!important}}
+
+/* visit */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:start}
+.info{display:grid;gap:16px;margin-top:28px}
+.info small{display:block;font:700 11px "Space Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.info a{text-decoration:none;border-bottom:1px solid var(--line)}
+.info a:hover{border-color:var(--fire)}
+table.hours{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--tx2)}
+.hours tr.today td{color:var(--fire);font-weight:700}
+.vgrid .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:var(--ink3)}
+.map iframe{width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.6) contrast(.9)}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}.map{aspect-ratio:4/3}}
+
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:40px max(5vw,16px) calc(110px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;gap:10px}
+footer b{color:var(--tx)}
+.credits{font-size:13px}
+.credits a{color:var(--fire)}
+@media(min-width:861px){footer{padding-bottom:40px}}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:none;gap:10px}
+.dock .btn{flex:1;box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
+@media(max-width:860px){.dock{display:flex}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.beam,.track,.beat i,.badge.open i{animation:none}.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="FoxFire Dance Studio, home">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff2e7e"/><stop offset=".5" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb02e"/></linearGradient></defs><path d="M17 2c2 5 8 7.5 8 15.5A8 8 0 0117 32a8 8 0 01-8-8c0-4 2.5-6 3.5-9 1 2.5 2.5 3.5 3.5 3.5C16.5 13 14.5 8 17 2z" fill="url(#lg)"/><path d="M17 20c1.3 2 3 3 3 5.3a3 3 0 01-6 0c0-1.5 1-2.5 1.5-3.8.4 1 .9 1.4 1.5 1.5z" fill="#0d0a0c"/></svg>
+    <span><b>FoxFire</b><small>Dance Studio</small></span>
+  </a>
+  <div class="navlinks"><a href="#classes">Classes</a><a href="#finder">Find a class</a><a href="#sangeet">Sangeet</a><a href="#visit">Studio</a></div>
+  <a class="btn fire" href="tel:+917624874974">Call</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="bg"><img id="heroImg" alt="Instructor leading a dance class in a studio" fetchpriority="high"></div>
+  <div class="dark"></div>
+  <div class="beams" aria-hidden="true"><div class="beam a"></div><div class="beam b"></div></div>
+  <div class="floor"></div>
+  <div class="count" aria-hidden="true"><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="copy">
+    <span class="badge" id="badge"><i></i><span id="badgeText">Checking studio hours</span></span>
+    <h1>Fox<span class="hot">Fire</span><span class="l2">Dance Studio</span></h1>
+    <p class="sub">Bollywood, hip hop, contemporary, salsa, kathak and more at Kundanahalli Gate, Marathahalli. Batches for beginners and intermediates, classes for every age, and a free demo class to start.</p>
+    <div class="actions">
+      <a class="btn fire" href="#finder">Find your class</a>
+      <a class="btn wa" href="https://wa.me/917624874974?text=Hi%20FoxFire%2C%20I%27d%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.5z"/></svg>Free demo on WhatsApp</a>
+    </div>
+    <div class="facts">
+      <span>Ranked <b>#1</b> of Bengaluru's top 3 dance schools on ThreeBestRated</span>
+      <span><b>4.9</b> score</span>
+      <span>Inspection <b>118/120</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band reveal"><div class="wrap stats">
+  <div class="stat"><b class="hot" data-to="2017" data-plain="1">0</b><span>Teaching dance since</span></div>
+  <div class="stat"><b class="hot" data-to="1000" data-suffix="+">0</b><span>People trained, the studio says</span></div>
+  <div class="stat"><b class="hot" data-to="4.9" data-dec="1">0</b><span>ThreeBestRated score</span></div>
+  <div class="stat"><b class="hot" data-to="118" data-suffix="/120">0</b><span>ThreeBestRated inspection</span></div>
+</div></section>
+
+<section class="band classes reveal" id="classes"><div class="wrap">
+  <span class="eyebrow">The classes</span>
+  <h2>Pick your <span class="hot">style.</span></h2>
+  <p class="lede">Eight styles under one roof, in beginner and intermediate batches. Watch the beat on each card, then find a batch that fits your week.</p>
+  <div class="cgrid" id="cgrid"></div>
+  <div class="extra">
+    <span><b>Kids classes</b> for all ages</span>
+    <span><b>Yoga</b> for kids and adults</span>
+    <span><b>Free demo</b> before you join</span>
+  </div>
+</div></section>
+
+<section class="band reveal" id="finder"><div class="wrap">
+  <span class="eyebrow">Class finder</span>
+  <h2>Four taps to your <span class="hot">batch.</span></h2>
+  <p class="lede">Tell us who's dancing, the vibe and when you're free. We'll suggest a style, and your free demo request opens in WhatsApp, ready to send.</p>
+  <div class="finder">
+    <form class="card" id="form" novalidate>
+      <fieldset><legend>Who's dancing</legend><div class="chips" id="who"></div></fieldset>
+      <fieldset><legend>The vibe</legend><div class="chips" id="vibe"></div></fieldset>
+      <fieldset><legend>Level</legend><div class="chips" id="level"></div></fieldset>
+      <fieldset><legend>When</legend><div class="chips" id="when"></div></fieldset>
+      <div><label class="lab" for="name">Your name</label><input type="text" id="name" autocomplete="name" maxlength="60"></div>
+      <div><label class="lab" for="notes">Anything else</label><textarea id="notes" maxlength="300" placeholder="e.g. My daughter is 8, or we're two friends joining together"></textarea></div>
+      <div><span class="lab">Your message</span><div class="preview" id="preview" aria-live="polite"></div></div>
+      <p class="err" id="err" hidden></p>
+      <button class="btn wa" type="submit">Send on WhatsApp</button>
+      <p class="hint">Nothing is sent until you press send in WhatsApp. Fees and batch timings aren't listed publicly, so the studio shares them with you there.</p>
+    </form>
+    <aside class="result" aria-live="polite">
+      <div class="ph"><img id="rImg" alt=""></div>
+      <div class="body">
+        <small>Try this first</small>
+        <h3 id="rName">Bollywood</h3>
+        <p id="rWhy"></p>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band reveal" id="sangeet"><div class="wrap sangeet">
+  <div class="pic"><img id="sgImg" alt="Three dancers performing together on stage" loading="lazy"></div>
+  <div>
+    <span class="eyebrow">Weddings and events</span>
+    <h2>Own the <span class="hot">sangeet.</span></h2>
+    <p class="lede">FoxFire choreographs dances for weddings, sangeet nights and other events, so the family number looks rehearsed, not rushed.</p>
+    <ul>
+      <li>Couple dances, family groups and friends' performances</li>
+      <li>Routines set to the songs you pick, at the level your group is at</li>
+      <li>Practice at the studio in the run-up to the big day</li>
+    </ul>
+    <div class="actions">
+      <a class="btn wa" href="https://wa.me/917624874974?text=Hi%20FoxFire%2C%20I%27d%20like%20to%20ask%20about%20choreography%20for%20a%20wedding%20or%20sangeet." target="_blank" rel="noopener">Ask about a sangeet</a>
+      <a class="btn" href="tel:+917624874974">Call the studio</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band reveal"><div class="wrap">
+  <span class="eyebrow">How to start</span>
+  <h2>From first step to <span class="hot">final pose.</span></h2>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Free demo</h3><p>Come in for a free demo class and get a feel for the studio, the coaches and the style.</p></div>
+    <div class="step"><b>02</b><h3>Pick a batch</h3><p>Join a beginner or intermediate batch at a time that suits your day.</p></div>
+    <div class="step"><b>03</b><h3>Dance it out</h3><p>Learn the moves week by week, and pick up full routines as you go.</p></div>
+  </div>
+</div></section>
+
+<section class="band reviews reveal"><div class="wrap">
+  <span class="eyebrow">What students say</span>
+  <h2>Pushed, taught, <span class="hot">hooked.</span></h2>
+  <div class="qgrid">
+    <div class="q"><blockquote>Kumar who is the dance studio head and coach ensures that each individual is able to learn and enjoy.</blockquote><span>A student review</span></div>
+    <div class="q"><blockquote>The instructors are very much experienced &amp; professional. They will push you to give your best.</blockquote><span>A student review</span></div>
+    <div class="q"><blockquote>Prabhat is amazing instructor and always motivates you.</blockquote><span>A student review</span></div>
+  </div>
+  <p class="src">Review lines as shown on ThreeBestRated, where FoxFire Dance Studio is ranked #1 of the top 3 dance schools in Bengaluru with a 4.9 score.</p>
+</div></section>
+
+<section class="band reveal"><div class="wrap">
+  <span class="eyebrow">On the floor</span>
+  <h2>Feel the <span class="hot">energy.</span></h2>
+  <div class="gal" id="gal"></div>
+  <p class="hint" style="margin-top:14px">Stock photos for this concept. The studio's own videos are on its Instagram and Facebook.</p>
+</div></section>
+
+<section class="band reveal" id="visit"><div class="wrap vgrid">
+  <div>
+    <span class="eyebrow">The studio</span>
+    <h2>Kundanahalli <span class="hot">Gate.</span></h2>
+    <div class="info">
+      <div><small>Address</small>Kundanahalli Gate, Marathahalli Varthur Main Road, Bengaluru, Karnataka 560037</div>
+      <div><small>Phone</small><a href="tel:+917624874974">+91 76248 74974</a></div>
+      <div><small>Social</small><a href="https://www.instagram.com/foxfiredancestudio/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/foxfiredancestudio/" target="_blank" rel="noopener">Facebook</a></div>
+      <div><small>Hours</small>
+        <table class="hours" id="hours"><tbody></tbody></table>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn fire" href="https://www.google.com/maps/search/?api=1&amp;query=FoxFire%20Dance%20Studio%20Kundanahalli%20Gate%20Bengaluru" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn" href="tel:+917624874974">Call</a>
+    </div>
+  </div>
+  <div class="map"><iframe title="Map to FoxFire Dance Studio" loading="lazy" src="https://maps.google.com/maps?q=FoxFire%20Dance%20Studio%2C%20Kundanahalli%20Gate%2C%20Bengaluru%20560037&amp;z=16&amp;output=embed"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>FoxFire Dance Studio</b> · Kundanahalli Gate, Marathahalli, Bengaluru · +91 76248 74974</span>
+  <span>Concept design by Althaf. Not affiliated with or endorsed by the studio.</span>
+  <p class="credits">Photo credits (Pexels, free to use): <a href="https://www.pexels.com/photo/people-dancing-inside-the-room-5935969/">David Awokoya</a> (dance class in a studio), <a href="https://www.pexels.com/photo/people-dancing-at-a-studio-6926606/">Pavel Danilyuk</a> (dancers practising in a mirrored studio), <a href="https://www.pexels.com/photo/people-doing-a-dance-rehearsal-6926543/">Pavel Danilyuk</a> (dance rehearsal), <a href="https://www.pexels.com/photo/kathak-dancer-in-sari-18556557/">M Kamran Arvi</a> (kathak dancer), <a href="https://www.pexels.com/photo/man-in-yellow-sweater-dancing-6332444/">cottonbro studio</a> (hip hop dancer), <a href="https://www.pexels.com/photo/photo-of-three-women-dancing-7974876/">cottonbro studio</a> (three dancers on stage).</p>
+</div></footer>
+
+<div class="dock"><a class="btn fire" href="tel:+917624874974">Call</a><a class="btn wa" href="https://wa.me/917624874974?text=Hi%20FoxFire%2C%20I%27d%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+{
+const PHONE = '917624874974';
+const px = (id, w = 1400) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* photos: free on Pexels, credited in the footer */
+const P = {
+  klass:   {id: 5935969, alt: 'Instructor leading a dance class in a studio', cap: 'Class in session'},
+  mirror:  {id: 6926606, alt: 'Dancers practising contemporary moves in a mirrored studio', cap: 'Contemporary practice'},
+  rehears: {id: 6926543, alt: 'Five dancers stretching and balancing during rehearsal', cap: 'Rehearsal'},
+  kathak:  {id: 18556557, alt: 'Woman performing kathak in a sari', cap: 'Kathak'},
+  hiphop:  {id: 6332444, alt: 'Hip hop dancer in a yellow sweater striking a pose', cap: 'Hip hop'},
+  stage:   {id: 7974876, alt: 'Three dancers performing together on stage', cap: 'On stage'}
+};
+$('#heroImg').src = px(P.klass.id, 2000);
+$('#sgImg').src = px(P.stage.id, 1200);
+
+/* nav */
+const nav = $('#nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+/* spotlight follows the pointer */
+const hero = $('.hero');
+if (!reduce) {
+  let raf = 0;
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      hero.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%');
+      hero.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+  /* the count: 5, 6, 7, 8 */
+  const cs = document.querySelectorAll('.count span');
+  let k = 0;
+  setInterval(() => { cs.forEach((s, i) => s.classList.toggle('on', i === k)); k = (k + 1) % 4; }, 500);
+}
+
+/* open now, in Bengaluru time */
+const HOURS = [ // Sun..Sat, minutes from midnight
+  [630, 840], [540, 1320], [540, 1320], [540, 1320], [540, 1320], [540, 1320], [630, 840]
+];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmt = m => { const h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'PM' : 'AM', h12 = ((h + 11) % 12) + 1; return h12 + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + ap; };
+const ist = () => { const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 330) * 60000); return {day: d.getDay(), min: d.getHours() * 60 + d.getMinutes()}; };
+function status() {
+  const {day, min} = ist(), [o, c] = HOURS[day];
+  if (min >= o && min < c) return {open: true, text: 'Open now, until ' + fmt(c)};
+  if (min < o) return {open: false, text: 'Closed now, opens ' + fmt(o) + ' today'};
+  const nd = (day + 1) % 7;
+  return {open: false, text: 'Closed now, opens ' + fmt(HOURS[nd][0]) + ' ' + (nd === 0 ? 'Sunday' : nd === 6 ? 'Saturday' : 'tomorrow')};
+}
+function paintStatus() {
+  const s = status();
+  $('#badge').classList.toggle('open', s.open);
+  $('#badgeText').textContent = s.text;
+}
+paintStatus(); setInterval(paintStatus, 60000);
+const today = ist().day;
+$('#hours tbody').innerHTML = [1,2,3,4,5,6,0].map(d =>
+  `<tr${d === today ? ' class="today"' : ''}><td>${DAYS[d]}</td><td>${fmt(HOURS[d][0])} to ${fmt(HOURS[d][1])}</td></tr>`).join('');
+
+/* marquee */
+const STY = ['Bollywood','Hip hop','Contemporary','Salsa','Kathak','Belly dance','Freestyle','Zumba','Kids','Yoga','Sangeet'];
+const once = STY.map(s => `<span>${s}</span><span class="dot">●</span>`).join('');
+$('#track').innerHTML = once + once;
+
+/* classes; t = beat speed of the dots on each card */
+const CLS = [
+  {n: 'Bollywood', d: 'Big filmy moves and expressions to the songs everyone knows.', t: .9, c: 'rgba(255,176,46,.35)', img: 'stage'},
+  {n: 'Hip hop', d: 'Grooves, isolations and attitude, built up from the basics.', t: .8, c: 'rgba(255,90,31,.35)', img: 'hiphop'},
+  {n: 'Contemporary', d: 'Floor work, flow and control, with room for expression.', t: 1.5, c: 'rgba(255,46,126,.3)', img: 'mirror'},
+  {n: 'Salsa', d: 'Partner footwork, turns and timing, solo or as a pair.', t: .75, c: 'rgba(255,90,31,.35)', img: 'rehears'},
+  {n: 'Kathak', d: 'Classical footwork, spins and storytelling.', t: 1.1, c: 'rgba(255,176,46,.35)', img: 'kathak'},
+  {n: 'Belly dance', d: 'Hip work, shimmies and posture in a fun, friendly class.', t: 1.2, c: 'rgba(255,46,126,.3)', img: 'rehears'},
+  {n: 'Freestyle', d: 'Find your own way of moving and build confidence on the floor.', t: 1, c: 'rgba(255,90,31,.35)', img: 'klass'},
+  {n: 'Zumba', d: 'A dance workout to high-energy music. You will sweat.', t: .7, c: 'rgba(255,176,46,.35)', img: 'klass'}
+];
+$('#cgrid').innerHTML = CLS.map((c, i) => `<article class="cls" style="--c:${c.c}">
+  <span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${c.n}</h3><p>${c.d}</p>
+  <div class="beat" style="--t:${c.t}s" aria-hidden="true"><i></i><i></i><i></i><i></i></div></article>`).join('');
+
+/* gallery */
+const G = ['klass','kathak','mirror','hiphop','stage','rehears'];
+$('#gal').innerHTML = G.map((k, i) => `<figure class="g${i + 1}"><img src="${px(P[k].id, 1000)}" alt="${esc(P[k].alt)}" loading="lazy"><figcaption>${P[k].cap}</figcaption></figure>`).join('');
+
+/* counters */
+const io2 = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  io2.unobserve(e.target);
+  const el = e.target, to = +el.dataset.to, dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
+  const show = v => el.textContent = (dec ? v.toFixed(dec) : (el.dataset.plain ? Math.round(v) : Math.round(v).toLocaleString('en-IN'))) + suf;
+  if (reduce) return show(to);
+  const from = el.dataset.plain ? to - 9 : 0, t0 = performance.now(), dur = 1400;
+  const step = t => { const p = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - p, 3); show(from + (to - from) * ease); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), {threshold: .5});
+document.querySelectorAll('[data-to]').forEach(el => io2.observe(el));
+
+/* class finder */
+const OPT = {
+  who: ['Adult', 'Teen', 'Kid', 'Group for a wedding'],
+  vibe: ['Desi and filmy', 'Street', 'Graceful', 'Workout', 'Classical', 'Partner'],
+  level: ['Beginner', 'Intermediate'],
+  when: ['Weekday morning', 'Weekday evening', 'Weekend morning']
+};
+const sel = {who: 'Adult', vibe: 'Desi and filmy', level: 'Beginner', when: 'Weekday evening'};
+const PICK = {
+  'Desi and filmy': {n: 'Bollywood', img: 'stage', why: 'Filmy songs, big expressions and moves you can show off at the next family function.'},
+  'Street': {n: 'Hip hop', img: 'hiphop', why: 'Grooves and isolations from the ground up, with freestyle once you have the basics.'},
+  'Graceful': {n: 'Contemporary', img: 'mirror', why: 'Flowing movement, control and floor work, with space for your own expression.'},
+  'Workout': {n: 'Zumba', img: 'klass', why: 'A full dance workout to high-energy music, no dance background needed.'},
+  'Classical': {n: 'Kathak', img: 'kathak', why: 'Classical footwork, spins and storytelling, taught step by step.'},
+  'Partner': {n: 'Salsa', img: 'rehears', why: 'Footwork, turns and timing with a partner, or come solo and pair up in class.'}
+};
+function pick() {
+  if (sel.who === 'Group for a wedding') return {n: 'Sangeet choreography', img: 'stage', why: 'A routine set to your songs for the wedding or sangeet, practised at the studio before the big day.'};
+  const p = {...PICK[sel.vibe]};
+  if (sel.who === 'Kid') p.why += ' The studio runs classes for kids too, so ask about a kids batch.';
+  return p;
+}
+function chips(key) {
+  const box = $('#' + key);
+  box.innerHTML = OPT[key].map(o => `<button type="button" aria-pressed="${o === sel[key]}">${esc(o)}</button>`).join('');
+  box.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+    sel[key] = OPT[key][i];
+    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    paint();
+  }));
+}
+Object.keys(OPT).forEach(chips);
+let lastImg = '';
+function build() {
+  const p = pick(), name = $('#name').value.trim(), notes = $('#notes').value.trim();
+  const lines = [
+    'Hi FoxFire, I found you online and would like a free demo class.',
+    '',
+    'Style: ' + p.n,
+    'For: ' + sel.who,
+    'Level: ' + sel.level,
+    'Preferred time: ' + sel.when
+  ];
+  if (sel.when === 'Weekend morning') lines.push('(I know weekend hours are 10:30 AM to 2 PM)');
+  if (notes) lines.push('Note: ' + notes);
+  lines.push('', 'Could you share the batch timings and fees?');
+  if (name) lines.push('', 'Thanks, ' + name);
+  return lines.join('\n');
+}
+function paint() {
+  const p = pick();
+  $('#rName').textContent = p.n;
+  $('#rWhy').textContent = p.why;
+  if (lastImg !== p.img) {
+    lastImg = p.img;
+    const im = $('#rImg');
+    im.style.opacity = 0;
+    const src = px(P[p.img].id, 1000);
+    const pre = new Image();
+    pre.onload = pre.onerror = () => { im.src = src; im.alt = P[p.img].alt; im.style.opacity = 1; };
+    pre.src = src;
+  }
+  $('#preview').textContent = build();
+  $('#err').hidden = true;
+}
+['name', 'notes'].forEach(id => $('#' + id).addEventListener('input', paint));
+paint();
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!$('#name').value.trim()) { const er = $('#err'); er.textContent = 'Please add your name so the studio knows who to reply to.'; er.hidden = false; $('#name').focus(); return; }
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(build())}`, '_blank', 'noopener');
+});
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
