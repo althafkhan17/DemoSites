@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Jessy Car Driving School · Concept</title>
+<meta name="description" content="Concept website for Jessy Car Driving School on Brodipet Main Road, Guntur. Car driving classes Monday to Saturday, 5 AM to 9 PM. Design demo, not the school's official site.">
+<meta name="theme-color" content="#1d2024">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a patient neighbourhood driving school on Brodipet Main Road, Guntur
+   IDEA the road: lane lines in the hero, a red car that drives down the page as you learn
+   COLOUR asphalt, lane yellow, L-plate red, chalk white
+   TYPE Barlow Condensed (road-sign feel) + Manrope
+   LAYOUT laptop: words left, driver's view right; phone: stacked, sticky call bar */
+:root{--as:#1d2024;--as2:#2a2e33;--as3:#3a3f45;--ln:#ffc928;--ln2:#ffdb66;--rd:#d7262e;--rd2:#ef4b52;--ch:#f6f4ef;--ch2:#ebe7de;--ink:#17191c;--soft:#62666c;--mut:#a9adb3;--line:rgba(23,25,28,.13)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ch);color:var(--ink);font:17px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:.95;margin:0;letter-spacing:.005em;text-transform:uppercase}
+h2{font-size:clamp(40px,5.6vw,70px)}
+h2 em,h1 em{font-style:normal;color:var(--rd)}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(60px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--rd);margin-bottom:14px;display:block}
+.lede{color:var(--soft);max-width:56ch;margin-top:16px}
+.ribbon{background:var(--ln);color:var(--as);font-size:13px;font-weight:700;text-align:center;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--as) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 23px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.logo svg{width:34px;height:34px;flex:none}
+.logo small{display:block;font:700 10px "Manrope",sans-serif;letter-spacing:.2em;color:var(--ln);margin-top:3px}
+.navlinks{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:600}
+.navlinks a{text-decoration:none;opacity:.8}
+.navlinks a:hover{opacity:1;color:var(--ln)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 15px "Manrope",sans-serif;text-decoration:none;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;background:var(--rd);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--rd2)}
+.btn.y{background:var(--ln);color:var(--as)}
+.btn.y:hover{background:var(--ln2)}
+.btn.wa{background:#1fa855}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn svg{width:18px;height:18px}
+nav .btn{padding:10px 18px;font-size:14px}
+@media(max-width:860px){.navlinks{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--as);color:#fff;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;background:var(--as2);border:1px solid var(--as3);border-radius:999px;padding:7px 14px 7px 11px;font-size:14px;font-weight:700;margin-bottom:22px}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--mut);box-shadow:0 0 0 0 rgba(255,255,255,.4)}
+.badge.open i{background:#3ddc84;animation:ping 1.8s infinite}
+.badge.closed i{background:var(--rd2)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}80%,100%{box-shadow:0 0 0 10px rgba(61,220,132,0)}}
+.hero h1{font-size:clamp(52px,7.4vw,98px)}
+.hero h1 em{color:var(--ln)}
+.hero .lede{color:#c9ccd1;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{border:1px solid var(--as3);border-radius:12px;padding:10px 14px;font-size:13px;color:#c9ccd1;line-height:1.3}
+.chip b{display:block;font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--ln);margin-bottom:4px}
+.view{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/4.4;background:var(--as2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.view img{width:100%;height:100%;object-fit:cover;animation:zoom 22s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-2%)}}
+.view::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(29,32,36,.7))}
+.lplate{position:absolute;top:18px;left:18px;z-index:2;width:62px;height:62px;background:#fff;border-radius:8px;display:grid;place-items:center;font:800 46px/1 "Barlow Condensed",sans-serif;color:var(--rd);box-shadow:0 8px 20px rgba(0,0,0,.3);transform:rotate(-6deg)}
+.road{position:relative;height:150px;margin-top:clamp(40px,6vw,70px);perspective:260px;overflow:hidden;margin-inline:calc(-1 * max(5vw,16px))}
+.road .surface{position:absolute;left:50%;bottom:-40px;width:1600px;height:520px;margin-left:-800px;background:linear-gradient(90deg,var(--as2) 0 6%,#e9e6dd 6% 6.6%,var(--as2) 6.6% 93.4%,#e9e6dd 93.4% 94%,var(--as2) 94%);transform:rotateX(64deg);transform-origin:50% 100%}
+.road .dash{position:absolute;left:50%;top:0;width:16px;height:100%;margin-left:-8px;background:repeating-linear-gradient(180deg,var(--ln) 0 60px,transparent 60px 120px);animation:drive 1.1s linear infinite}
+.road .dash.l{left:33%}.road .dash.r{left:67%}
+.road .dash.l,.road .dash.r{width:8px;margin-left:-4px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 40px,transparent 40px 120px)}
+@keyframes drive{from{background-position:0 0}to{background-position:0 120px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.view{aspect-ratio:4/3.2;order:2}}
+
+/* why */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,25,28,.1)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--ln) 0 26px,var(--as) 26px 52px)}
+.card .ic{width:50px;height:50px;border-radius:14px;background:var(--as);color:var(--ln);display:grid;place-items:center;margin-bottom:18px}
+.card .ic svg{width:26px;height:26px}
+.card h3{font-size:28px;margin-bottom:8px}
+.card p{color:var(--soft);font-size:15px}
+.note{font-size:13px;color:var(--soft);margin-top:22px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+
+/* journey */
+.journey{background:var(--as);color:#fff}
+.journey .lede{color:#c9ccd1}
+.trip{display:grid;grid-template-columns:110px 1fr;gap:clamp(18px,4vw,48px);margin-top:50px;position:relative}
+.lane{position:relative;background:var(--as2);border-radius:20px;border-inline:4px solid #e9e6dd;overflow:hidden}
+.lane::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:repeating-linear-gradient(180deg,var(--ln) 0 34px,transparent 34px 68px)}
+.car{position:absolute;left:50%;top:0;width:58px;margin-left:-29px;transition:transform .12s linear;will-change:transform;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.stops{display:grid;gap:22px}
+.stop{background:var(--as2);border:1px solid var(--as3);border-radius:20px;padding:26px 26px 26px 92px;position:relative;opacity:.45;transform:translateX(10px);transition:opacity .4s,transform .4s,border-color .4s}
+.stop.on{opacity:1;transform:none;border-color:var(--ln)}
+.stop .num{position:absolute;left:24px;top:24px;width:46px;height:46px;border-radius:50%;background:var(--as);border:3px solid var(--as3);display:grid;place-items:center;font:800 24px "Barlow Condensed",sans-serif;color:var(--mut);transition:.4s}
+.stop.on .num{background:var(--ln);border-color:var(--ln);color:var(--as)}
+.stop h3{font-size:32px;margin-bottom:8px}
+.stop p{color:#c9ccd1}
+.stop ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.stop li{font-size:13px;font-weight:700;border:1px solid var(--as3);border-radius:999px;padding:5px 12px;color:#e3e5e8}
+@media(max-width:620px){.trip{grid-template-columns:58px 1fr}.car{width:40px;margin-left:-20px}.stop{padding:22px 20px 22px 78px}.stop .num{left:18px;top:20px;width:42px;height:42px}}
+
+/* photos */
+.strip{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:12px;padding:12px}
+.strip figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/4;position:relative;background:var(--ch2)}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.strip figure:hover img{transform:scale(1.06)}
+.strip figcaption{position:absolute;left:12px;bottom:12px;background:rgba(23,25,28,.75);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px}
+@media(max-width:760px){.strip{grid-template-columns:1fr 1fr}.strip figure{aspect-ratio:1}}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.qbox{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3.5vw,38px);box-shadow:0 24px 60px rgba(23,25,28,.08)}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:6px;border-radius:3px;background:var(--ch2)}
+.dots i.ok{background:#2ba55d}.dots i.no{background:var(--rd)}.dots i.cur{background:var(--ln)}
+.sign{width:min(190px,60%);margin:24px auto 22px}
+.sign svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.15))}
+.qq{text-align:center;font-weight:800;font-size:19px;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{font:700 16px "Manrope",sans-serif;text-align:left;background:var(--ch);border:2px solid transparent;border-radius:14px;padding:14px 16px;cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--as)}
+.opt.ok{background:#e3f6ea;border-color:#2ba55d}
+.opt.no{background:#fde6e7;border-color:var(--rd)}
+.opt:disabled{cursor:default}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;min-height:48px}
+.qmsg{font-size:15px;color:var(--soft)}
+.result{text-align:center;padding:10px 0}
+.result b{display:block;font:800 88px/1 "Barlow Condensed",sans-serif;color:var(--rd)}
+.result p{color:var(--soft);margin:10px auto 20px;max-width:34ch}
+@media(max-width:860px){.quiz{grid-template-columns:1fr}}
+
+/* planner */
+.plan{background:var(--ch2)}
+.planner{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);margin-top:44px;align-items:start}
+.fset{margin-bottom:24px}
+.fset > span{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:700 15px "Manrope",sans-serif;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--as);border-color:var(--as);color:var(--ln)}
+.field{width:100%;font:600 16px "Manrope",sans-serif;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--ink)}
+.field:focus{outline:none;border-color:var(--as)}
+.lcard{position:sticky;top:90px;background:var(--as);color:#fff;border-radius:24px;padding:26px;overflow:hidden}
+.lcard::after{content:"L";position:absolute;right:-18px;bottom:-60px;font:800 240px/1 "Barlow Condensed",sans-serif;color:rgba(215,38,46,.18)}
+.lcard h3{font-size:30px;color:var(--ln);margin-bottom:4px}
+.lcard .sub{font-size:13px;color:var(--mut);margin-bottom:18px}
+.lrow{display:flex;justify-content:space-between;gap:14px;border-top:1px dashed var(--as3);padding:11px 0;font-size:15px;position:relative;z-index:1}
+.lrow span{color:var(--mut)}
+.lrow b{text-align:right}
+.lcard .btn{width:100%;margin-top:18px;position:relative;z-index:1}
+.small{font-size:13px;color:var(--mut);margin-top:12px;position:relative;z-index:1}
+@media(max-width:860px){.planner{grid-template-columns:1fr}.lcard{position:relative;top:0}}
+
+/* reviews */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.theme{border-left:6px solid var(--ln);background:#fff;border-radius:6px 20px 20px 6px;padding:24px}
+.theme b{display:block;font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-bottom:10px}
+.theme p{color:var(--soft);font-size:15px}
+.score{display:flex;flex-wrap:wrap;gap:30px;margin-top:34px;align-items:flex-end}
+.score div{font-size:14px;color:var(--soft)}
+.score b{display:block;font:800 60px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+@media(max-width:860px){.themes{grid-template-columns:1fr}}
+
+/* visit */
+.visit{background:var(--as);color:#fff}
+.vgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,56px);margin-top:40px}
+.info{display:grid;gap:18px}
+.info small{display:block;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ln);margin-bottom:4px}
+.info a{text-decoration:none}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:8px 0;border-bottom:1px solid var(--as3)}
+.hours td+td{text-align:right}
+.hours tr.today td{color:var(--ln);font-weight:800}
+.map{border-radius:22px;overflow:hidden;min-height:380px;background:var(--as2)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.3) contrast(1.05)}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
+
+footer{background:var(--ch2);color:var(--soft);font-size:14px;padding:40px max(5vw,16px) calc(110px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;gap:10px}
+footer b{color:var(--ink)}
+.credits{font-size:13px}
+.credits a{color:var(--rd)}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:rgba(29,32,36,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.dock .btn{padding:12px}
+@media(min-width:861px){.dock{display:none}footer{padding-bottom:40px}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Car driving classes · Monday to Saturday, 5 AM to 9 PM · Brodipet Main Road, Guntur</div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="6" fill="#fff"/><path d="M14 9h5v17h9v5H14z" fill="#d7262e"/></svg><span>Jessy<small>Car Driving School</small></span></a>
+  <div class="navlinks"><a href="#why">Why Jessy</a><a href="#journey">Your journey</a><a href="#quiz">Sign quiz</a><a href="#plan">Book a class</a><a href="#visit">Visit</a></div>
+  <a class="btn" href="tel:+919182470699">Call</a>
+</div></nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="badge" id="badge"><i></i><span id="badgeText">Checking Guntur time…</span></div>
+      <h1>Learn to drive<br>in Guntur, <em>one calm<br>step at a time</em></h1>
+      <p class="lede">Jessy Car Driving School runs car driving classes on Brodipet Main Road, with patient instructors who explain each step and early morning slots from 5 AM.</p>
+      <div class="cta">
+        <a class="btn y" href="#plan">Plan my first class</a>
+        <a class="btn wa" href="https://wa.me/919182470699?text=Hi%20Jessy%20Car%20Driving%20School%2C%20I%27d%20like%20to%20ask%20about%20driving%20classes." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>WhatsApp</a>
+      </div>
+      <div class="chips">
+        <div class="chip"><b>4.9</b>ThreeBestRated score</div>
+        <div class="chip"><b>117/120</b>Their inspection</div>
+        <div class="chip"><b>#2</b>Guntur's top 3 driving schools</div>
+      </div>
+    </div>
+    <div class="view">
+      <div class="lplate" aria-hidden="true">L</div>
+      <img id="heroImg" alt="View from the driver's seat, hands on the steering wheel (stock photo)" fetchpriority="high">
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"><div class="surface"><div class="dash l"></div><div class="dash"></div><div class="dash r"></div></div></div>
+</header>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <span class="eyebrow reveal">Why learners pick Jessy</span>
+    <h2 class="reveal">Nervous on day one?<br><em>That's normal here.</em></h2>
+    <p class="lede reveal">These four things come up again and again when learners talk about the school.</p>
+    <div class="cards">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0112 6.7 5.2 5.2 0 0121.3 12C19 16.6 12 21 12 21z"/></svg></div><h3>Patient instructors</h3><p>Friendly teachers who explain each step before you do it, so you never feel rushed behind the wheel.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="19" cy="17" r="3"/></svg></div><h3>Classes with a plan</h3><p>Well-structured lessons that build up one skill at a time, from the basics to real traffic.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M5 12h14"/></svg></div><h3>Cars in good shape</h3><p>Learners mention the training cars being kept in good condition, which matters when you're still learning the clutch.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Timings that fit</h3><p>Flexible timing, with classes Monday to Saturday from 5 AM to 9 PM. Fit a lesson in before college or after work.</p></div>
+    </div>
+    <p class="note reveal">Summed up from the review overview on ThreeBestRated.</p>
+  </div>
+</section>
+
+<section class="band journey" id="journey">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:var(--ln)">Your journey</span>
+    <h2 class="reveal">From first seat<br>to <em style="color:var(--ln)">driving on your own</em></h2>
+    <p class="lede reveal">Scroll down and the red car drives with you. This is how learning to drive usually goes. Ask the school how they plan your classes.</p>
+    <div class="trip" id="trip">
+      <div class="lane" aria-hidden="true">
+        <svg class="car" id="car" viewBox="0 0 60 110"><rect x="6" y="4" width="48" height="102" rx="16" fill="#d7262e"/><rect x="12" y="24" width="36" height="20" rx="6" fill="#1d2024" opacity=".85"/><rect x="12" y="72" width="36" height="16" rx="6" fill="#1d2024" opacity=".85"/><rect x="14" y="48" width="32" height="20" rx="4" fill="#ef4b52"/><rect x="12" y="6" width="10" height="6" rx="3" fill="#ffdb66"/><rect x="38" y="6" width="10" height="6" rx="3" fill="#ffdb66"/><rect x="21" y="51" width="18" height="14" rx="2" fill="#fff"/><path d="M27 54h3v7h4v2h-7z" fill="#d7262e"/></svg>
+      </div>
+      <div class="stops">
+        <div class="stop"><div class="num">1</div><h3>First seat</h3><p>Get comfortable before the car moves. Seat, mirrors, seat belt, and what each pedal and lever does.</p><ul><li>Seat and mirrors</li><li>Pedals</li><li>Starting the car</li></ul></div>
+        <div class="stop"><div class="num">2</div><h3>Quiet roads</h3><p>Moving off smoothly, changing gears and steering on calmer roads, with your instructor beside you the whole time.</p><ul><li>Clutch control</li><li>Gear changes</li><li>Steering</li></ul></div>
+        <div class="stop"><div class="num">3</div><h3>Real traffic</h3><p>Signals, lanes, horns and two-wheelers. Learning to stay calm in Guntur traffic, one junction at a time.</p><ul><li>Signals</li><li>Lane discipline</li><li>Junctions</li></ul></div>
+        <div class="stop"><div class="num">4</div><h3>On your own</h3><p>Parking, reversing and the moves you'll need for your licence test, until you can drive without a second thought.</p><ul><li>Parking</li><li>Reversing</li><li>Test practice</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" id="strip"></div>
+
+<section class="band" id="quiz">
+  <div class="wrap quiz">
+    <div>
+      <span class="eyebrow reveal">Road sign quiz</span>
+      <h2 class="reveal">Know your<br><em>signs?</em></h2>
+      <p class="lede reveal">Five common Indian road signs. You'll need them for your learner's licence test and every drive after it. Tap an answer to see how you do.</p>
+    </div>
+    <div class="qbox reveal" id="qbox" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band plan" id="plan">
+  <div class="wrap">
+    <span class="eyebrow reveal">Book a class</span>
+    <h2 class="reveal">Plan your<br><em>first class</em></h2>
+    <p class="lede reveal">Pick what fits you. Your learner card fills in as you go, and one tap sends it to the school on WhatsApp.</p>
+    <div class="planner">
+      <div>
+        <div class="fset"><span>How much have you driven?</span><div class="pills" data-k="exp"><button class="pill" aria-pressed="true">Never driven</button><button class="pill" aria-pressed="false">A little</button><button class="pill" aria-pressed="false">I have a learner's licence</button><button class="pill" aria-pressed="false">Need a refresher</button></div></div>
+        <div class="fset"><span>Best time for you</span><div class="pills" data-k="time"><button class="pill" aria-pressed="true">Early morning (5 to 8 AM)</button><button class="pill" aria-pressed="false">Morning</button><button class="pill" aria-pressed="false">Afternoon</button><button class="pill" aria-pressed="false">Evening (till 9 PM)</button></div></div>
+        <div class="fset"><span>Which days</span><div class="pills" data-k="days"><button class="pill" aria-pressed="true">Weekdays</button><button class="pill" aria-pressed="false">Saturdays</button><button class="pill" aria-pressed="false">Any day, Mon to Sat</button></div></div>
+        <div class="fset"><span>When do you want to start?</span><div class="pills" data-k="start"><button class="pill" aria-pressed="true">This week</button><button class="pill" aria-pressed="false">Next week</button><button class="pill" aria-pressed="false">Just asking for now</button></div></div>
+        <div class="fset"><span>Your name</span><input class="field" id="nm" maxlength="40" placeholder="Your name" autocomplete="name"></div>
+        <div class="fset"><span>Anything to add? (optional)</span><input class="field" id="extra" maxlength="120" placeholder="e.g. I want to learn on weekdays before college"></div>
+      </div>
+      <div class="lcard">
+        <h3>Learner card</h3>
+        <div class="sub">Jessy Car Driving School · Brodipet, Guntur</div>
+        <div class="lrow"><span>Name</span><b id="cName">Your name</b></div>
+        <div class="lrow"><span>Driving so far</span><b id="cExp"></b></div>
+        <div class="lrow"><span>Time</span><b id="cTime"></b></div>
+        <div class="lrow"><span>Days</span><b id="cDays"></b></div>
+        <div class="lrow"><span>Start</span><b id="cStart"></b></div>
+        <a class="btn wa" id="send" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <p class="small">Opens WhatsApp with your card as a message. Nothing is sent until you press send there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reviews">
+  <div class="wrap">
+    <span class="eyebrow reveal">What learners say</span>
+    <h2 class="reveal">Rated among Guntur's<br><em>best driving schools</em></h2>
+    <div class="score reveal">
+      <div><b>4.9</b>ThreeBestRated score</div>
+      <div><b>117/120</b>ThreeBestRated inspection</div>
+      <div><b>#2</b>of Guntur's top 3 driving schools</div>
+    </div>
+    <div class="themes">
+      <div class="theme reveal"><b>A supportive place to learn</b><p>Learners describe a supportive, friendly environment, the kind that helps when you're nervous about driving.</p></div>
+      <div class="theme reveal"><b>Every step explained</b><p>Instructors are called patient and friendly, and take the time to explain each step.</p></div>
+      <div class="theme reveal"><b>Good cars, flexible timing</b><p>Reviewers mention well-structured classes, cars in good condition and timings that fit around their day.</p></div>
+    </div>
+    <p class="note reveal">Themes summed up from the review overview on ThreeBestRated. No individual reviews are quoted.</p>
+  </div>
+</section>
+
+<section class="band visit" id="visit">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:var(--ln)">Visit</span>
+    <h2 class="reveal">Find us on<br><em style="color:var(--ln)">Brodipet Main Road</em></h2>
+    <div class="vgrid">
+      <div class="info">
+        <div><small>Address</small>6-19-19, Block No. 1, Lodge Center,<br>Father Heyer Road, Brodipet Main Road,<br>Guntur, Andhra Pradesh 522002</div>
+        <div><small>Phone</small><a href="tel:+919182470699">+91 91824 70699</a></div>
+        <div><small>Hours</small><table class="hours" id="hours"></table></div>
+        <div class="cta" style="margin-top:4px">
+          <a class="btn y" href="https://www.google.com/maps/search/?api=1&amp;query=Lodge%20Center%20Father%20Heyer%20Road%20Brodipet%20Guntur" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn ghost" href="tel:+919182470699">Call</a>
+        </div>
+      </div>
+      <div class="map"><iframe title="Map to Jessy Car Driving School" loading="lazy" src="https://maps.google.com/maps?q=Father%20Heyer%20Road%2C%20Brodipet%2C%20Guntur%20522002&amp;z=16&amp;output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span><b>Jessy Car Driving School</b> · Brodipet Main Road, Guntur · +91 91824 70699</span>
+  <span>Concept design by Althaf. Not affiliated with or endorsed by the school.</span>
+  <p class="credits">Photo credits (Pexels, free to use): <a href="https://www.pexels.com/photo/35865326/">the Amritdev</a> (driver's view), <a href="https://www.pexels.com/photo/9518018/">Ron Lach</a> (instructor beside a learner), <a href="https://www.pexels.com/photo/9518021/">Ron Lach</a> (learning to drive), <a href="https://www.pexels.com/photo/9518244/">Ron Lach</a> (at the wheel), <a href="https://www.pexels.com/photo/8550826/">Kindel Media</a> (in the car). Stock photos, not taken at the school.</p>
+</div></footer>
+
+<div class="dock"><a class="btn" href="tel:+919182470699">Call</a><a class="btn wa" href="https://wa.me/919182470699?text=Hi%20Jessy%20Car%20Driving%20School%2C%20I%27d%20like%20to%20ask%20about%20driving%20classes." target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+const px = (id, w) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+document.getElementById('heroImg').src = px(35865326, 1200);
+
+/* photo band: free Pexels photos, credited in the footer */
+const photos = [
+  [9518018, "Instructor beside a learner"],
+  [9518021, "Learning the controls"],
+  [8550826, "Practice with someone beside you"],
+  [9518244, "Hands on the wheel"]
+];
+document.getElementById('strip').innerHTML = photos.map(([id, cap]) =>
+  `<figure class="reveal"><img loading="lazy" src="${px(id, 900)}" alt="${cap} (stock photo)"><figcaption>${cap}</figcaption></figure>`).join('');
+
+/* open now, on Guntur time (IST). Mon-Sat 5:00-21:00, Sunday closed */
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function ist(){ const n = new Date(); return new Date(n.getTime() + n.getTimezoneOffset()*60000 + 330*60000); }
+function fmt(h){ const ap = h >= 12 ? "PM" : "AM"; const hh = h % 12 || 12; return hh + " " + ap; }
+function badge(){
+  const t = ist(), d = t.getDay(), m = t.getHours()*60 + t.getMinutes();
+  const b = document.getElementById('badge'), s = document.getElementById('badgeText');
+  let open = d !== 0 && m >= 300 && m < 1260, msg;
+  if (open) { const left = 1260 - m; msg = left <= 60 ? `Open now · closes at 9 PM (in ${left} min)` : "Open now · classes till 9 PM"; }
+  else if (d !== 0 && m < 300) msg = "Closed now · opens at 5 AM today";
+  else if (d === 6 || d === 0) msg = "Closed now · opens Monday at 5 AM";
+  else msg = "Closed now · opens tomorrow at 5 AM";
+  b.className = "badge " + (open ? "open" : "closed"); s.textContent = msg;
+  document.getElementById('hours').innerHTML = [1,2,3,4,5,6,0].map(i =>
+    `<tr class="${i===d?'today':''}"><td>${DAYS[i]}${i===d?' (today)':''}</td><td>${i===0?'Closed':fmt(5)+' to '+fmt(21)}</td></tr>`).join('');
+}
+badge(); setInterval(badge, 60000);
+
+/* scroll road: the car drives down the lane, stops light up as it passes */
+const trip = document.getElementById('trip'), car = document.getElementById('car'), stops = [...document.querySelectorAll('.stop')];
+function road(){
+  const r = trip.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.min(1, Math.max(0, (vh*0.6 - r.top) / r.height));
+  const lane = trip.querySelector('.lane'), max = lane.clientHeight - car.getBoundingClientRect().height - 8;
+  car.style.transform = `translateY(${Math.max(0, p*max)}px)`;
+  const carY = r.top + p*max + 30;
+  stops.forEach(s => s.classList.toggle('on', s.getBoundingClientRect().top < Math.max(carY, vh*0.62)));
+}
+addEventListener('scroll', road, {passive:true}); addEventListener('resize', road); road();
+
+/* road sign quiz */
+const ring = (inner) => `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff"/><circle cx="100" cy="100" r="80" fill="none" stroke="#d7262e" stroke-width="20"/>${inner}</svg>`;
+const SIGNS = [
+  { svg: `<svg viewBox="0 0 200 200"><polygon points="59,8 141,8 192,59 192,141 141,192 59,192 8,141 8,59" fill="#fff"/><polygon points="63,18 137,18 182,63 182,137 137,182 63,182 18,137 18,63" fill="#d7262e"/><text x="100" y="118" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="58" fill="#fff">STOP</text></svg>`,
+    q: "What does this sign tell you to do?", o: ["Slow down and go if the road is clear","Stop completely, then go when it is safe","Stop only if a police officer is there"], a: 1 },
+  { svg: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff"/><circle cx="100" cy="100" r="84" fill="#d7262e"/><rect x="38" y="86" width="124" height="28" rx="4" fill="#fff"/></svg>`,
+    q: "What does this round red sign with a white bar mean?", o: ["No entry for vehicles","Road closed for repairs ahead","One way, go straight"], a: 0 },
+  { svg: ring(`<text x="100" y="125" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="74" fill="#17191c">50</text>`),
+    q: "What does this sign mean?", o: ["Minimum speed is 50 km/h","Next town is 50 km away","Do not drive faster than 50 km/h"], a: 2 },
+  { svg: `<svg viewBox="0 0 200 200"><polygon points="100,10 192,178 8,178" fill="#fff"/><polygon points="100,34 174,168 26,168" fill="none" stroke="#d7262e" stroke-width="16" stroke-linejoin="round"/><g fill="#17191c"><circle cx="100" cy="84" r="9"/><path d="M95 96h11l7 22 10 6-3 6-13-7-3-8-4 13 9 14-7 4-10-15-6 16-7-3 8-22 2-12-7 6-5-5z"/></g></svg>`,
+    q: "This triangle warns you about…", o: ["A school up ahead","A pedestrian crossing ahead","People walking on the highway is banned"], a: 1 },
+  { svg: ring(`<path d="M78 140V86a22 22 0 0144 0v30" fill="none" stroke="#17191c" stroke-width="13"/><path d="M106 112l16 24 16-24z" fill="#17191c"/><line x1="44" y1="156" x2="156" y2="44" stroke="#d7262e" stroke-width="16"/>`),
+    q: "What does this sign mean?", o: ["U-turn allowed here","Turn right only","No U-turn"], a: 2 }
+];
+const qbox = document.getElementById('qbox');
+let qi = 0, results = [];
+function dots(){ return `<div class="dots">${SIGNS.map((_, i) => `<i class="${results[i]===true?'ok':results[i]===false?'no':i===qi?'cur':''}"></i>`).join('')}</div>`; }
+function showQ(){
+  const s = SIGNS[qi];
+  qbox.innerHTML = `<div class="qtop"><span>Sign ${qi+1} of ${SIGNS.length}</span>${dots()}</div>
+    <div class="sign">${s.svg}</div><p class="qq">${s.q}</p>
+    <div class="opts">${s.o.map((t, i) => `<button class="opt" data-i="${i}">${t}</button>`).join('')}</div>
+    <div class="qfoot"><span class="qmsg" id="qmsg">Pick one answer.</span></div>`;
+  qbox.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => answer(+b.dataset.i)));
+}
+function answer(i){
+  const s = SIGNS[qi], ok = i === s.a; results[qi] = ok;
+  qbox.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (j === s.a) b.classList.add('ok'); else if (j === i) b.classList.add('no'); });
+  qbox.querySelector('.qtop').innerHTML = `<span>Sign ${qi+1} of ${SIGNS.length}</span>${dots()}`;
+  const last = qi === SIGNS.length - 1;
+  qbox.querySelector('.qfoot').innerHTML = `<span class="qmsg">${ok ? 'Correct.' : 'Not quite. The right answer is in green.'}</span><button class="btn" id="next">${last ? 'See my score' : 'Next sign'}</button>`;
+  document.getElementById('next').addEventListener('click', () => { if (last) score(); else { qi++; showQ(); } });
+}
+function score(){
+  const n = results.filter(Boolean).length;
+  const line = n === 5 ? "Full marks. You know your signs. Now let's get you driving." : n >= 3 ? "Good going. A few classes and these will be second nature." : "No worries. Signs come quickly once you're on the road with an instructor.";
+  qbox.innerHTML = `<div class="qtop"><span>Your score</span>${dots()}</div><div class="result"><b>${n}/5</b><p>${line}</p><div class="cta" style="justify-content:center;margin-top:0"><a class="btn y" href="#plan">Plan my first class</a><button class="btn ghost" id="again">Try again</button></div></div>`;
+  document.getElementById('again').addEventListener('click', () => { qi = 0; results = []; showQ(); });
+}
+showQ();
+
+/* lesson planner -> WhatsApp */
+const pick = {};
+document.querySelectorAll('.pills').forEach(g => {
+  const k = g.dataset.k, btns = [...g.querySelectorAll('.pill')];
+  pick[k] = btns.find(b => b.getAttribute('aria-pressed') === 'true').textContent;
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    pick[k] = b.textContent; card();
+  }));
+});
+const nm = document.getElementById('nm'), extra = document.getElementById('extra');
+nm.addEventListener('input', card); extra.addEventListener('input', card);
+function card(){
+  const name = nm.value.trim();
+  document.getElementById('cName').textContent = name || 'Your name';
+  document.getElementById('cExp').textContent = pick.exp;
+  document.getElementById('cTime').textContent = pick.time;
+  document.getElementById('cDays').textContent = pick.days;
+  document.getElementById('cStart').textContent = pick.start;
+  const msg = [
+    `Hi Jessy Car Driving School, I'd like to learn car driving.`,
+    name ? `Name: ${name}` : null,
+    `Driving so far: ${pick.exp}`,
+    `Best time: ${pick.time}`,
+    `Days: ${pick.days}`,
+    `Start: ${pick.start}`,
+    extra.value.trim() ? `Note: ${extra.value.trim()}` : null,
+    `Could you tell me about classes and fees?`
+  ].filter(Boolean).join('\n');
+  document.getElementById('send').href = 'https://wa.me/919182470699?text=' + encodeURIComponent(msg);
+}
+card();
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
